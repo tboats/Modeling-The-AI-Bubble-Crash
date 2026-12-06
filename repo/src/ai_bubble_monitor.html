@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Bubble Crash Monitor — Dec 6, 2026 (Close Dec 4)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-canvas: #060a13;
+            --bg-panel: #0d1424;
+            --bg-subpanel: #111b30;
+            --border: #1e2d47;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --cyan: #38bdf8;
+            --green: #10b981;
+            --amber: #f59e0b;
+            --red: #ef4444;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 15%, rgba(239, 68, 68, 0.08), transparent 35%);
+            color: var(--text-main);
+            line-height: 1.45;
+            padding: 20px;
+        }
+        .infographic {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* TOP BANNER */
+        .banner {
+            background: linear-gradient(135deg, #0f172a 0%, #162036 100%);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .banner-left h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .banner-left p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+        .banner-kpis {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .mini-kpi {
+            background: rgba(6, 10, 19, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            min-width: 135px;
+        }
+        .mini-kpi .lbl {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+        .mini-kpi .val {
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            margin-top: 2px;
+        }
+        .mini-kpi .sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        /* HERO GRID: GAUGE + TRAJECTORY */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 18px;
+        }
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        .panel-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--cyan);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* GAUGE CARD */
+        .gauge-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+        }
+        .gauge-svg {
+            width: 100%;
+            max-width: 295px;
+            height: auto;
+        }
+        .regime-headline {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-top: 2px;
+        }
+        .regime-phase {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .prob-split-box {
+            width: 100%;
+            background: var(--bg-subpanel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 12px;
+            text-align: left;
+        }
+        .prob-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            margin-bottom: 6px;
+        }
+        .prob-bar {
+            height: 12px;
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+            background: #1e293b;
+        }
+        .prob-reset {
+            background: linear-gradient(90deg, #0284c7, #38bdf8);
+        }
+        .prob-bust {
+            background: linear-gradient(90deg, #f97316, #ef4444);
+        }
+        .prob-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            margin-top: 6px;
+            color: var(--text-muted);
+        }
+        .narrative-box {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin-top: 10px;
+            line-height: 1.45;
+            text-align: left;
+        }
+
+        /* TRAJECTORY PANEL */
+        .chart-panel {
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .chart-wrap {
+            position: relative;
+            flex: 1;
+            min-height: 275px;
+            max-height: 315px;
+        }
+
+        /* STOPLIGHT GRID */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+        .section-head h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .section-head span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .stoplight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .stoplight-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .stoplight-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .stoplight-svg {
+            width: 40px;
+            height: 84px;
+        }
+        .weight-tag {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        .stoplight-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .sp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .sp-role {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+        .sp-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 1px;
+        }
+        .sp-score-box {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .sp-pill {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+        }
+        .sp-subscore {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        .mini-meter-track {
+            height: 5px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        .mini-meter-fill {
+            height: 100%;
+            border-radius: 999px;
+        }
+        .sp-bullets {
+            padding-left: 16px;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+        .sp-bullets li {
+            margin-bottom: 3px;
+        }
+        .flip-trigger {
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.2);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* TRANSMISSION PIPELINE */
+        .pipeline-row {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+        }
+        .pipe-node {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .pipe-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .pipe-step {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .pipe-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+        .pipe-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .pipe-desc {
+            font-size: 0.77rem;
+            color: #cbd5e1;
+        }
+        .pipe-arrow {
+            display: flex;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* LOWER 2-COL GRID: COHORT PROGRESS + WATCHLIST */
+        .bottom-grid, .series-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 18px;
+        }
+        .series-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .series-chart-wrap {
+            position: relative;
+            height: 270px;
+        }
+        .cohort-row {
+            margin-bottom: 14px;
+        }
+        .cohort-row:last-child {
+            margin-bottom: 0;
+        }
+        .cohort-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.82rem;
+            margin-bottom: 5px;
+        }
+        .cohort-note {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+        .cohort-nums {
+            font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
+        }
+        .actual-num {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+        .low-num {
+            color: #f87171;
+        }
+        .target-num {
+            color: var(--text-muted);
+            margin-left: 6px;
+        }
+        .bar-track {
+            position: relative;
+            height: 12px;
+            background: #162033;
+            border-radius: 6px;
+            overflow: visible;
+        }
+        .bar-low {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: rgba(239, 68, 68, 0.35);
+            border-radius: 6px;
+        }
+        .bar-actual {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #0284c7, #38bdf8);
+            border-radius: 6px;
+        }
+        .bar-target-marker {
+            position: absolute;
+            top: -3px;
+            width: 3px;
+            height: 18px;
+            background: #f59e0b;
+            border-radius: 2px;
+        }
+        .bar-caption {
+            font-size: 0.71rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            text-align: right;
+        }
+
+        .watch-card {
+            background: var(--bg-subpanel);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--amber);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+        .watch-card:last-child {
+            margin-bottom: 0;
+        }
+        .watch-window {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #fbbf24;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .watch-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin: 2px 0;
+        }
+        .watch-desc {
+            font-size: 0.77rem;
+            color: #cbd5e1;
+        }
+
+        /* HISTORY TABLE */
+        .hist-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        .hist-table th {
+            text-align: left;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .hist-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid rgba(30, 45, 71, 0.55);
+            vertical-align: middle;
+        }
+        .hist-table .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        .hist-table .center {
+            text-align: center;
+        }
+        .muted {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+        .hist-dot {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 4px 6px 12px 6px;
+        }
+        .footer code {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: var(--cyan);
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid, .stoplight-grid, .bottom-grid, .series-grid {
+                grid-template-columns: 1fr;
+            }
+            .pipeline-row {
+                flex-direction: column;
+            }
+            .pipe-arrow {
+                transform: rotate(90deg);
+                justify-content: center;
+            }
+        }
+        
+        .suite-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(13, 20, 36, 0.92);
+            border: 1px solid #1e2d47;
+            border-radius: 12px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+        }
+        .suite-brand {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        .suite-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .suite-link {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid #283548;
+            transition: all 0.15s ease;
+        }
+        .suite-link:hover {
+            color: #ffffff;
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+        }
+        .suite-link.active {
+            color: #ffffff;
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+        }
+        .suite-pill-score {
+            display: inline-block;
+            margin-left: 4px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            background: rgba(245, 158, 11, 0.22);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+        .monitor-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0%, rgba(239, 68, 68, 0.10) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.42);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 18px;
+        }
+        .monitor-banner-text {
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+        .monitor-banner-cta {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 8px;
+            background: #f59e0b;
+            color: #090d16;
+            white-space: nowrap;
+        }
+        .monitor-banner-cta:hover {
+            background: #fbbf24;
+        }
+
+    </style>
+</head>
+<body>
+<div class="infographic">
+    <nav class="suite-nav"><div class="suite-brand">Modeling the AI Bubble Crash</div><div class="suite-links"><a class="suite-link" href="dashboard.html">📊 Core Crash Model</a><a class="suite-link active" href="ai_bubble_monitor.html">🚦 Live Crash Monitor<span class="suite-pill-score">46/100 • 48% Bust</span></a><a class="suite-link" href="anthropic_s1_evaluation.html">📄 Anthropic S-1 Audit</a></div></nav>
+
+    <!-- HEADER BANNER -->
+    <header class="banner">
+        <div class="banner-left">
+            <h1>🚦 AI Bubble Crash Monitor</h1>
+            <p>Live Stoplight Tracking & Regime Risk Assessment vs. First-Principles Crash Model</p>
+        </div>
+        <div class="banner-kpis">
+            <div class="mini-kpi">
+                <div class="lbl">Snapshot Date</div>
+                <div class="val">Dec 6, 2026 (Close Dec 4)</div>
+                <div class="sub">8.4 wks post Oct 6 peak</div>
+            </div>
+            <div class="mini-kpi">
+                <div class="lbl">S&amp;P 500 (^GSPC)</div>
+                <div class="val" style="color: var(--cyan);">7,297.07 <span style="font-size:0.82rem; color:#f87171;">(-7.0%)</span></div>
+                <div class="sub">Peak: 7,845 • Low: 6,883 (-12.3%)</div>
+            </div>
+            <div class="mini-kpi">
+                <div class="lbl">Nasdaq Composite</div>
+                <div class="val" style="color: var(--amber);">24,187 <span style="font-size:0.82rem; color:#f87171;">(-12.8%)</span></div>
+                <div class="sub">Peak: 27,723 • Low: 22,513 (-18.8%)</div>
+            </div>
+            <div class="mini-kpi">
+                <div class="lbl">Macro Backdrop</div>
+                <div class="val" style="color: var(--amber);">Jobs -6k</div>
+                <div class="sub">Core PCE 3.3% • GDP 4.3%</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO ROW: COMPOSITE GAUGE + ACTUAL VS MODEL TRAJECTORY -->
+    <section class="hero-grid">
+        <div class="panel gauge-panel">
+            <div style="width:100%;">
+                <div class="panel-title">Composite Burst Risk Index</div>
+                
+    <svg viewBox="0 0 300 165" class="gauge-svg" aria-label="Composite Bust Risk Gauge">
+        <path d="M 54 132 A 96 96 0 0 1 246 132" fill="none" stroke="#1e293b" stroke-width="20"/>
+        <path d="M 54.0 132.0 A 96.0 96.0 0 0 1 80.4 65.8" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="butt" opacity="0.88"/><path d="M 83.8 62.4 A 96.0 96.0 0 0 1 147.6 36.0" fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="butt" opacity="0.88"/><path d="M 152.4 36.0 A 96.0 96.0 0 0 1 216.2 62.4" fill="none" stroke="#f97316" stroke-width="16" stroke-linecap="butt" opacity="0.88"/><path d="M 219.6 65.8 A 96.0 96.0 0 0 1 246.0 132.0" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="butt" opacity="0.88"/>
+        <text x="34" y="148" fill="#64748b" font-size="10" font-weight="600">0</text>
+        <text x="68" y="53" fill="#64748b" font-size="10" font-weight="600">25</text>
+        <text x="143" y="23" fill="#64748b" font-size="10" font-weight="600">50</text>
+        <text x="219" y="53" fill="#64748b" font-size="10" font-weight="600">75</text>
+        <text x="252" y="148" fill="#64748b" font-size="10" font-weight="600">100</text>
+        <polygon points="139.7,50.6 130.9,24.5 141.8,23.2" fill="#ffffff"/>
+        <circle cx="138.0" cy="36.8" r="9" fill="#fbbf24" stroke="#ffffff" stroke-width="2.5"/>
+        <text x="150" y="114" text-anchor="middle" fill="#fbbf24" font-size="38" font-weight="800" style="font-variant-numeric: tabular-nums;">46<tspan font-size="16" fill="#64748b">/100</tspan></text>
+        <text x="150" y="146" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700" letter-spacing="0.09em">ELEVATED WATCH</text>
+    </svg>
+    
+                <div class="regime-headline">OpenAI Revenue Stall + Payrolls Contraction + NVDA 10-Q Delay</div>
+                <div class="regime-phase">Stage 1.8 — Monetization Cracks & Governance Risk (Approaching Inflection)</div>
+            </div>
+
+            <div class="prob-split-box">
+                <div class="prob-header">
+                    <span><strong>Regime Probability Split</strong></span>
+                    <span style="color:#fbbf24;">+33 pts vs. Oct Peak</span>
+                </div>
+                <div class="prob-bar">
+                    <div class="prob-reset" style="width:52%;"></div>
+                    <div class="prob-bust" style="width:48%;"></div>
+                </div>
+                <div class="prob-legend">
+                    <span><strong style="color:#38bdf8;">52%</strong> Valuation Reset (&lt;25% drop)</span>
+                    <span><strong style="color:#f87171;">48%</strong> Earnings Bust (-30% to -52%)</span>
+                </div>
+            </div>
+
+            <p class="narrative-box">While Meta-backed IG project debt ($4.3B–$4.5B Dalton deal) cleared with >$10B demand, fundamental cracks widened sharply: WSJ reported OpenAI ARR stalled at $50B (~20% below Q4 target), US Nov payrolls contracted -6k, and Nvidia delayed its 10-Q disclosing material internal control weaknesses.</p>
+        </div>
+
+        <div class="panel chart-panel">
+            <div class="panel-title">Where Are We Now? Actual S&amp;P 500 vs. Modeled Crash Corridor</div>
+            <p class="chart-sub">
+                Actual S&amp;P 500 trajectory from the Oct 6, 2026 peak (7,845) overlaid onto our modeled 20-month crash cone (-23.1% Mild to -52.2% Systemic, centered at -40.1% Base).
+            </p>
+            <div class="chart-wrap">
+                <canvas id="actualVsModelChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- STOPLIGHT MATRIX -->
+    <section class="panel">
+        <div class="section-head">
+            <h2>🚥 The Four-Light Signpost Dashboard</h2>
+            <span>Weighted sum of individual stress scores (0–100) drives the Composite Burst Risk Index</span>
+        </div>
+        <div class="stoplight-grid">
+            
+            <div class="stoplight-card" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16, 185, 129, 0.35);">
+                <div class="stoplight-left">
+                    
+    <svg viewBox="0 0 40 84" class="stoplight-svg" aria-label="Stoplight green">
+        <rect x="3" y="2" width="34" height="80" rx="11" fill="#090d16" stroke="#283548" stroke-width="1.5"/>
+        <circle cx="20" cy="18" r="8.5" fill="#ef4444" opacity="0.18" stroke="#334155" stroke-width="1"/><circle cx="20" cy="42" r="8.5" fill="#f59e0b" opacity="0.18" stroke="#334155" stroke-width="1"/><circle cx="20" cy="66" r="13" fill="#10b981" opacity="0.24"/><circle cx="20" cy="66" r="8.5" fill="#10b981" opacity="1.0" stroke="#10b981" stroke-width="1.5"/>
+    </svg>
+    
+                    <div class="weight-tag">Weight: 35%</div>
+                </div>
+                <div class="stoplight-body">
+                    <div class="sp-header">
+                        <div>
+                            <div class="sp-role">SIGNPOST 1 • THE FUNDAMENTAL SPARK</div>
+                            <h3>Hyperscaler CapEx Guidance</h3>
+                        </div>
+                        <div class="sp-score-box">
+                            <span class="sp-pill" style="background:rgba(16, 185, 129, 0.16); color:#34d399; border: 1px solid rgba(16, 185, 129, 0.35);">
+                                GREEN — UNCHANGED, MONETIZATION CRACK
+                            </span>
+                            <div class="sp-subscore">Stress Score: <strong style="color:#34d399;">35/100</strong></div>
+                        </div>
+                    </div>
+                    <div class="mini-meter-track">
+                        <div class="mini-meter-fill" style="width:35%; background:#10b981;"></div>
+                    </div>
+                    <ul class="sp-bullets"><li>No Big-4 2027 CapEx cuts yet (2026 tracking $720B–$740B; 2027 proj. $1.4T–$1.7T)</li><li>WSJ: OpenAI ARR stalled at ~$50B (~20% below Q4 target) on tepid GPT-6.2 demand</li><li>Directly validates our model's Labor Monetization Ceiling (-$163B/yr carrying deficit)</li><li>Oracle fell -9.44% Fri (-42.9% off peak) on heavy OpenAI backlog dependency</li></ul>
+                    <div class="flip-trigger">
+                        <strong>Flip Trigger:</strong> Turns AMBER/RED if any Big-4 announces a 'digestion pause' or cuts 2027 CapEx growth below +10%.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stoplight-card" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16, 185, 129, 0.35);">
+                <div class="stoplight-left">
+                    
+    <svg viewBox="0 0 40 84" class="stoplight-svg" aria-label="Stoplight green">
+        <rect x="3" y="2" width="34" height="80" rx="11" fill="#090d16" stroke="#283548" stroke-width="1.5"/>
+        <circle cx="20" cy="18" r="8.5" fill="#ef4444" opacity="0.18" stroke="#334155" stroke-width="1"/><circle cx="20" cy="42" r="8.5" fill="#f59e0b" opacity="0.18" stroke="#334155" stroke-width="1"/><circle cx="20" cy="66" r="13" fill="#10b981" opacity="0.24"/><circle cx="20" cy="66" r="8.5" fill="#10b981" opacity="1.0" stroke="#10b981" stroke-width="1.5"/>
+    </svg>
+    
+                    <div class="weight-tag">Weight: 30%</div>
+                </div>
+                <div class="stoplight-body">
+                    <div class="sp-header">
+                        <div>
+                            <div class="sp-role">SIGNPOST 2 • THE EARNINGS AMPLIFIER</div>
+                            <h3>Silicon Order Book & Bullwhip</h3>
+                        </div>
+                        <div class="sp-score-box">
+                            <span class="sp-pill" style="background:rgba(16, 185, 129, 0.16); color:#34d399; border: 1px solid rgba(16, 185, 129, 0.35);">
+                                GREEN — GOVERNANCE SHOCK, ORDERS INTACT
+                            </span>
+                            <div class="sp-subscore">Stress Score: <strong style="color:#34d399;">25/100</strong></div>
+                        </div>
+                    </div>
+                    <div class="mini-meter-track">
+                        <div class="mini-meter-fill" style="width:25%; background:#10b981;"></div>
+                    </div>
+                    <ul class="sp-bullets"><li>Physical TSMC CoWoS & HBM4 order books remain booked with no major deferrals reported</li><li>NVDA missed Dec 4 SEC 10-Q deadline (Form NT 10-Q due Dec 9) citing material control weaknesses</li><li>SOX tumbled -6.40% Friday; NVDA -7.81% (-43.0% off peak), AMD -8.01%, AVGO -7.82%</li><li>Board probe & Senate Banking testimony keep governance risk premium elevated</li></ul>
+                    <div class="flip-trigger">
+                        <strong>Flip Trigger:</strong> Turns AMBER/RED if hyperscalers defer TSMC CoWoS wafers or cancel HBM4 allocations at SK Hynix/Micron.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stoplight-card" style="background:rgba(239, 68, 68, 0.10); border-color:rgba(239, 68, 68, 0.45);">
+                <div class="stoplight-left">
+                    
+    <svg viewBox="0 0 40 84" class="stoplight-svg" aria-label="Stoplight red">
+        <rect x="3" y="2" width="34" height="80" rx="11" fill="#090d16" stroke="#283548" stroke-width="1.5"/>
+        <circle cx="20" cy="18" r="13" fill="#ef4444" opacity="0.24"/><circle cx="20" cy="18" r="8.5" fill="#ef4444" opacity="1.0" stroke="#ef4444" stroke-width="1.5"/><circle cx="20" cy="42" r="8.5" fill="#f59e0b" opacity="0.18" stroke="#334155" stroke-width="1"/><circle cx="20" cy="66" r="8.5" fill="#10b981" opacity="0.18" stroke="#334155" stroke-width="1"/>
+    </svg>
+    
+                    <div class="weight-tag">Weight: 25%</div>
+                </div>
+                <div class="stoplight-body">
+                    <div class="sp-header">
+                        <div>
+                            <div class="sp-role">SIGNPOST 3 • THE CONTAGION PIPE</div>
+                            <h3>Credit Spreads & Neocloud Stress</h3>
+                        </div>
+                        <div class="sp-score-box">
+                            <span class="sp-pill" style="background:rgba(239, 68, 68, 0.18); color:#f87171; border: 1px solid rgba(239, 68, 68, 0.45);">
+                                RED — BIFURCATED DISTRESS
+                            </span>
+                            <div class="sp-subscore">Stress Score: <strong style="color:#f87171;">78/100</strong></div>
+                        </div>
+                    </div>
+                    <div class="mini-meter-track">
+                        <div class="mini-meter-fill" style="width:78%; background:#ef4444;"></div>
+                    </div>
+                    <ul class="sp-bullets"><li>Positive Relief: $4.3B–$4.5B CoreWeave Dalton loan (Meta IG-backed) drew >$10B orders at ~7%–7.5%</li><li>CoreWeave equity still sank -12.23% Fri; unsecured 5Y CDS stays distressed (1,300–1,500 bps)</li><li>Oracle 5Y CDS >350 bps (~356 bps) pricing junk risk despite heavy OpenAI contract backlog</li><li>Nvidia 5Y CDS crossed 100 bps on circular-financing & $118B guarantee scrutiny</li></ul>
+                    <div class="flip-trigger">
+                        <strong>Flip Trigger:</strong> Escalates to 95+ if bank warehouse lines freeze or IG hyperscaler debt spreads widen sharply.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stoplight-card" style="background:rgba(245, 158, 11, 0.08); border-color:rgba(245, 158, 11, 0.35);">
+                <div class="stoplight-left">
+                    
+    <svg viewBox="0 0 40 84" class="stoplight-svg" aria-label="Stoplight amber">
+        <rect x="3" y="2" width="34" height="80" rx="11" fill="#090d16" stroke="#283548" stroke-width="1.5"/>
+        <circle cx="20" cy="18" r="8.5" fill="#ef4444" opacity="0.18" stroke="#334155" stroke-width="1"/><circle cx="20" cy="42" r="13" fill="#f59e0b" opacity="0.24"/><circle cx="20" cy="42" r="8.5" fill="#f59e0b" opacity="1.0" stroke="#f59e0b" stroke-width="1.5"/><circle cx="20" cy="66" r="8.5" fill="#10b981" opacity="0.18" stroke="#334155" stroke-width="1"/>
+    </svg>
+    
+                    <div class="weight-tag">Weight: 10%</div>
+                </div>
+                <div class="stoplight-body">
+                    <div class="sp-header">
+                        <div>
+                            <div class="sp-role">SIGNPOST 4 • THE SENTIMENT & LIQUIDITY VICE</div>
+                            <h3>Equity De-Rating & Macro Rates</h3>
+                        </div>
+                        <div class="sp-score-box">
+                            <span class="sp-pill" style="background:rgba(245, 158, 11, 0.16); color:#fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">
+                                AMBER — GROWTH SCARE & DE-RATING
+                            </span>
+                            <div class="sp-subscore">Stress Score: <strong style="color:#fbbf24;">65/100</strong></div>
+                        </div>
+                    </div>
+                    <div class="mini-meter-track">
+                        <div class="mini-meter-fill" style="width:65%; background:#f59e0b;"></div>
+                    </div>
+                    <ul class="sp-bullets"><li>Nov BLS Payrolls contracted -6,000 jobs (vs. +86k–90k est.) with -78k prior revisions</li><li>S&P 500 -1.47% Fri to 7,297.07 (-7.0% off peak); Nasdaq -2.37% to 24,186.78 (-12.8%)</li><li>MSFT slid -3.66% Fri (-19.5% off peak) joining GOOGL (-21.6%) and META (-19.8%)</li><li>Macro policy caught between negative job growth (-6k) and sticky Core PCE (3.3% YoY)</li></ul>
+                    <div class="flip-trigger">
+                        <strong>Flip Trigger:</strong> Turns RED if consecutive negative payrolls confirm recession or SPX breaks below 6,800 (-13.3%).
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- CREDIT CDS & MACRO PAYROLLS TIME SERIES -->
+    <section class="series-grid">
+        <div class="panel">
+            <div class="panel-title">Credit Stress Time Series: 5-Year CDS Spreads (Jan–Dec 2026)</div>
+            <p class="chart-sub">
+                Dual scale: Left axis = CoreWeave (high-yield neocloud distress); Right axis = Oracle &amp; Nvidia (IG tech widening). OTC 5-Year CDS dealer milestones aggregated from market reporting (Jan–Dec 2026); mid-2025 ORCL baseline ~35 bps.
+            </p>
+            <div class="series-chart-wrap">
+                <canvas id="cdsHistoryChart"></canvas>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-title">Macro Labor Time Series: US Nonfarm Payrolls (Dec 2025 – Nov 2026)</div>
+            <p class="chart-sub">
+                Monthly net job gains/losses (thousands, SA) with 3-month rolling trend. Official US BLS Total Nonfarm Payrolls (Seasonally Adjusted, MoM change in thousands).
+            </p>
+            <div class="series-chart-wrap">
+                <canvas id="payrollsHistoryChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSMISSION DOMINOES -->
+    <section class="panel">
+        <div class="section-head">
+            <h2>⛓️ Crash Transmission Map: The Credit-First Inversion</h2>
+            <span>Originally modeled as ROIC → CapEx → Credit; currently cracking in Credit BEFORE CapEx cuts</span>
+        </div>
+        <div class="pipeline-row">
+            
+            <div class="pipe-node" style="border-color:rgba(239, 68, 68, 0.45); background:rgba(239, 68, 68, 0.10);">
+                <div class="pipe-top">
+                    <span class="pipe-step">DOMINO 1</span>
+                    <span class="pipe-badge" style="color:#f87171; background:rgba(239, 68, 68, 0.18);">ACTIVE (RED)</span>
+                </div>
+                <div class="pipe-title">Credit & Monetization Crack</div>
+                <div class="pipe-desc">CRWV CDS 1,300–1,500 bps, ORCL >350 bps; OpenAI ARR stalled at $50B (-20% vs. Q4 goal).</div>
+            </div>
+            <div class="pipe-arrow">➔</div>
+            <div class="pipe-node" style="border-color:rgba(16, 185, 129, 0.35); background:rgba(16, 185, 129, 0.08);">
+                <div class="pipe-top">
+                    <span class="pipe-step">DOMINO 2</span>
+                    <span class="pipe-badge" style="color:#34d399; background:rgba(16, 185, 129, 0.16);">HOLDING (WATCH)</span>
+                </div>
+                <div class="pipe-title">CapEx Retrenchment</div>
+                <div class="pipe-desc">Meta-backed IG Dalton debt ($4.3B–$4.5B) cleared easily; Big-4 cuts not announced yet.</div>
+            </div>
+            <div class="pipe-arrow">➔</div>
+            <div class="pipe-node" style="border-color:rgba(16, 185, 129, 0.35); background:rgba(16, 185, 129, 0.08);">
+                <div class="pipe-top">
+                    <span class="pipe-step">DOMINO 3</span>
+                    <span class="pipe-badge" style="color:#34d399; background:rgba(16, 185, 129, 0.16);">DORMANT (GREEN)</span>
+                </div>
+                <div class="pipe-title">Chip Bullwhip EPS Shock</div>
+                <div class="pipe-desc">CoWoS/HBM4 physical orders intact; SOX -6.4% drop is P/E + NVDA 10-Q governance shock.</div>
+            </div>
+            <div class="pipe-arrow">➔</div>
+            <div class="pipe-node" style="border-color:rgba(245, 158, 11, 0.35); background:rgba(245, 158, 11, 0.08);">
+                <div class="pipe-top">
+                    <span class="pipe-step">DOMINO 4</span>
+                    <span class="pipe-badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">EARLY MACRO CRACK</span>
+                </div>
+                <div class="pipe-title">Macro & Bank Contagion</div>
+                <div class="pipe-desc">Nov payrolls flipped negative (-6,000 jobs); awaiting bank warehouse/CMBS spillover.</div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- COHORT PROGRESS + NEXT 30D WATCHLIST -->
+    <section class="bottom-grid">
+        <div class="panel">
+            <div class="section-head">
+                <h2>📉 Cohort Drawdown Progress vs. Full Bust Targets</h2>
+                <span>Blue = Current • Red Tint = 2-Mo Intraday Low • Gold Tick = Full Bust Target</span>
+            </div>
+            
+            <div class="cohort-row">
+                <div class="cohort-meta">
+                    <div>
+                        <strong>Neoclouds (CRWV)</strong>
+                        <span class="cohort-note">Dropped -12.23% Fri despite Dalton loan syndication; unsecured CDS 1,300–1,500 bps.</span>
+                    </div>
+                    <div class="cohort-nums">
+                        <span class="actual-num">Current: -54.2%</span>
+                        <span class="low-num">(Low: -64.2%)</span>
+                        <span class="target-num">vs. Full Bust Model: -75.0%</span>
+                    </div>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-low" style="width:64.2%;" title="Max Intraday Drawdown"></div>
+                    <div class="bar-actual" style="width:54.2%;" title="Current Drawdown"></div>
+                    <div class="bar-target-marker" style="left:75.0%;" title="Full Bust Target: -75.0%"></div>
+                </div>
+                <div class="bar-caption">Progress toward Full Bust Target: <strong>72%</strong></div>
+            </div>
+            
+            <div class="cohort-row">
+                <div class="cohort-meta">
+                    <div>
+                        <strong>Cohort 1: Silicon (NVDA / AMD / MU)</strong>
+                        <span class="cohort-note">NVDA -43.0% (NT 10-Q delay), AMD -31.5%, MU -34.4% (SOX -6.40% Fri).</span>
+                    </div>
+                    <div class="cohort-nums">
+                        <span class="actual-num">Current: -36.3%</span>
+                        <span class="low-num">(Low: -47.7%)</span>
+                        <span class="target-num">vs. Full Bust Model: -86.5%</span>
+                    </div>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-low" style="width:47.7%;" title="Max Intraday Drawdown"></div>
+                    <div class="bar-actual" style="width:36.3%;" title="Current Drawdown"></div>
+                    <div class="bar-target-marker" style="left:86.5%;" title="Full Bust Target: -86.5%"></div>
+                </div>
+                <div class="bar-caption">Progress toward Full Bust Target: <strong>42%</strong></div>
+            </div>
+            
+            <div class="cohort-row">
+                <div class="cohort-meta">
+                    <div>
+                        <strong>Cohort 2: Hyperscalers (GOOGL/META/MSFT/AMZN)</strong>
+                        <span class="cohort-note">GOOGL -21.6%, META -19.8%, MSFT -19.5%, AMZN -7.6% (ORCL -42.9%).</span>
+                    </div>
+                    <div class="cohort-nums">
+                        <span class="actual-num">Current: -17.1%</span>
+                        <span class="low-num">(Low: -23.3%)</span>
+                        <span class="target-num">vs. Full Bust Model: -46.9%</span>
+                    </div>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-low" style="width:23.3%;" title="Max Intraday Drawdown"></div>
+                    <div class="bar-actual" style="width:17.1%;" title="Current Drawdown"></div>
+                    <div class="bar-target-marker" style="left:46.9%;" title="Full Bust Target: -46.9%"></div>
+                </div>
+                <div class="bar-caption">Progress toward Full Bust Target: <strong>36%</strong></div>
+            </div>
+            
+            <div class="cohort-row">
+                <div class="cohort-meta">
+                    <div>
+                        <strong>S&P 500 Benchmark (^GSPC)</strong>
+                        <span class="cohort-note">Fell -1.47% Fri on OpenAI revenue miss & -6k payrolls; defensive staples cushioning.</span>
+                    </div>
+                    <div class="cohort-nums">
+                        <span class="actual-num">Current: -7.0%</span>
+                        <span class="low-num">(Low: -12.3%)</span>
+                        <span class="target-num">vs. Full Bust Model: -40.1%</span>
+                    </div>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-low" style="width:12.3%;" title="Max Intraday Drawdown"></div>
+                    <div class="bar-actual" style="width:7.0%;" title="Current Drawdown"></div>
+                    <div class="bar-target-marker" style="left:40.1%;" title="Full Bust Target: -40.1%"></div>
+                </div>
+                <div class="bar-caption">Progress toward Full Bust Target: <strong>17%</strong></div>
+            </div>
+            
+        </div>
+
+        <div class="panel">
+            <div class="section-head">
+                <h2>🔭 Next 30–90 Day Flip Catalysts</h2>
+                <span>Events that move the lights</span>
+            </div>
+            
+            <div class="watch-card">
+                <div class="watch-window">By Dec 9, 2026</div>
+                <div class="watch-title">Nvidia Q3 FY27 Form 10-Q Filing Deadline (5-Day Grace Period)</div>
+                <div class="watch-desc">Details on the disclosed 'material weaknesses' in internal financial controls & board conduct probe—any restatement or audit delay triggers sharp Silicon multiple shock.</div>
+            </div>
+            
+            <div class="watch-card">
+                <div class="watch-window">Mid-December 2026</div>
+                <div class="watch-title">December FOMC Rate Decision (Post -6k Payrolls & 3.3% Core PCE)</div>
+                <div class="watch-desc">How the Fed navigates negative November job growth against sticky inflation; hawkish hold tightens refinancing pressure on high-yield AI debt.</div>
+            </div>
+            
+            <div class="watch-card">
+                <div class="watch-window">Jan–Feb 2027 (Q4 Earnings)</div>
+                <div class="watch-title">Hyperscaler 2027 CapEx Guidance Post-OpenAI Revenue Miss</div>
+                <div class="watch-desc">Whether OpenAI's $50B ARR plateau leads Oracle, Microsoft, or peers to slow 2027 buildout pacing—turning Signpost 1 Amber/Red.</div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- SNAPSHOT HISTORY LOG -->
+    <section class="panel">
+        <div class="section-head">
+            <h2>🗓️ Monitor Checkpoint Log (Updateable Snapshot History)</h2>
+            <span>Tracks progression from October 2026 peak through subsequent evaluations</span>
+        </div>
+        <div style="overflow-x:auto;">
+            <table class="hist-table">
+                <thead>
+                    <tr>
+                        <th>Date / Checkpoint</th>
+                        <th class="num">S&amp;P 500</th>
+                        <th class="center">CapEx</th>
+                        <th class="center">Supply</th>
+                        <th class="center">Credit</th>
+                        <th class="center">Macro</th>
+                        <th class="num">Risk Index</th>
+                        <th class="num">Bust Prob.</th>
+                        <th>Key Takeaway</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr>
+                <td><strong>2026-10-06</strong><br><span class="muted">Cycle Peak</span></td>
+                <td class="num">7,844.52<br><span class="muted">(+0.0%)</span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="num"><strong>10/100</strong></td>
+                <td class="num"><strong>15%</strong></td>
+                <td>Peak multiple euphoria across Silicon & Hyperscalers; credit spreads tight.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>2026-11-05</strong><br><span class="muted">Midterm & Tech Rout</span></td>
+                <td class="num">7,354.00<br><span class="muted">(-6.3%)</span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#f59e0b; box-shadow: 0 0 8px #f59e0b;" title="AMBER"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#f59e0b; box-shadow: 0 0 8px #f59e0b;" title="AMBER"></span></td>
+                <td class="num"><strong>28/100</strong></td>
+                <td class="num"><strong>25%</strong></td>
+                <td>S&P -4.4% single-day drop; AMD -17%, NVDA -9.3%, CRWV -10% on permitting & valuation fears.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>2026-11-25</strong><br><span class="muted">Pre-Thanksgiving V-Rebound</span></td>
+                <td class="num">7,182.78<br><span class="muted">(-8.4%)</span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#ef4444; box-shadow: 0 0 8px #ef4444;" title="RED"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#f59e0b; box-shadow: 0 0 8px #f59e0b;" title="AMBER"></span></td>
+                <td class="num"><strong>39/100</strong></td>
+                <td class="num"><strong>40%</strong></td>
+                <td>NVDA Q3 blowout ($115.8B) & 2027 CapEx expansion offset by CoreWeave 1,314 bps CDS & NVDA $118B guarantee disclosure.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>2026-11-27</strong><br><span class="muted">Black Friday Relief Rally</span></td>
+                <td class="num">7,297.49<br><span class="muted">(-7.0%)</span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#ef4444; box-shadow: 0 0 8px #ef4444;" title="RED"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#f59e0b; box-shadow: 0 0 8px #f59e0b;" title="AMBER"></span></td>
+                <td class="num"><strong>38/100</strong></td>
+                <td class="num"><strong>40%</strong></td>
+                <td>Equities bounced (+1.6% SPX, +4.7% SOX) for best week since Apr 2025, but CRWV CDS (1,300–1,500 bps) & ORCL CDS (356 bps) stayed distressed.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>2026-12-06</strong><br><span class="muted">OpenAI Stall & -6k Payrolls (Dec 4 Close)</span></td>
+                <td class="num">7,297.07<br><span class="muted">(-7.0%)</span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#ef4444; box-shadow: 0 0 8px #ef4444;" title="RED"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#f59e0b; box-shadow: 0 0 8px #f59e0b;" title="AMBER"></span></td>
+                <td class="num"><strong>46/100</strong></td>
+                <td class="num"><strong>48%</strong></td>
+                <td>Meta-backed Dalton loan ($4.3B–$4.5B) drew >$10B demand, but WSJ OpenAI ARR stall ($50B, -20% vs Q4 goal), NVDA 10-Q delay & -6k US payrolls drove SOX -6.4%.</td>
+            </tr>
+            
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div>Source Data: <code>repo/data/bubble_monitor_status.json</code> • Generator: <code>repo/src/generate_monitor_infographic.py</code></div>
+        <div>To update regularly: append new telemetry &amp; snapshot to JSON, then re-run generator.</div>
+    </footer>
+
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+    const mild = [{"x": 0, "y": 0.0, "label": "Month 0"}, {"x": 3, "y": -6.0, "label": "Month 3"}, {"x": 6, "y": -12.0, "label": "Month 6"}, {"x": 9, "y": -17.0, "label": "Month 9"}, {"x": 12, "y": -20.0, "label": "Month 12"}, {"x": 15, "y": -22.0, "label": "Month 15"}, {"x": 18, "y": -23.1, "label": "Month 18"}, {"x": 20, "y": -23.1, "label": "Month 20"}];
+    const base = [{"x": 0, "y": 0.0, "label": "Month 0"}, {"x": 3, "y": -12.0, "label": "Month 3"}, {"x": 6, "y": -22.0, "label": "Month 6"}, {"x": 9, "y": -31.0, "label": "Month 9"}, {"x": 12, "y": -37.0, "label": "Month 12"}, {"x": 15, "y": -39.0, "label": "Month 15"}, {"x": 18, "y": -40.1, "label": "Month 18"}, {"x": 20, "y": -40.1, "label": "Month 20"}];
+    const systemic = [{"x": 0, "y": 0.0, "label": "Month 0"}, {"x": 3, "y": -15.0, "label": "Month 3"}, {"x": 6, "y": -27.0, "label": "Month 6"}, {"x": 9, "y": -38.0, "label": "Month 9"}, {"x": 12, "y": -45.0, "label": "Month 12"}, {"x": 15, "y": -49.0, "label": "Month 15"}, {"x": 18, "y": -51.5, "label": "Month 18"}, {"x": 20, "y": -52.2, "label": "Month 20"}];
+    const actualClose = [{"x": 0.0, "y": 0.0, "label": "Oct 6 Peak"}, {"x": 0.99, "y": -6.3, "label": "Nov 5 Rout"}, {"x": 1.64, "y": -8.4, "label": "Nov 25 Close"}, {"x": 1.71, "y": -7.0, "label": "Nov 27 Black Friday"}, {"x": 1.94, "y": -7.0, "label": "Dec 4 Close"}];
+    const actualLow = [{"x": 0.0, "y": 0.0, "label": "Oct 6 Peak Low"}, {"x": 0.99, "y": -6.3, "label": "Nov 5 Rout Low"}, {"x": 1.64, "y": -12.3, "label": "Nov 25 Close Low"}, {"x": 1.71, "y": -7.0, "label": "Nov 27 Black Friday Low"}, {"x": 1.94, "y": -7.0, "label": "Dec 4 Close Low"}];
+
+    const actualCloseRadii = actualClose.map((_, idx) => (idx === actualClose.length - 1 ? 7 : 4.5));
+    const minLowY = Math.min(...actualLow.map((p) => p.y));
+    const actualLowRadii = actualLow.map((p) => (p.y === minLowY && p.y < 0 ? 7 : 0));
+
+    new Chart(document.getElementById('actualVsModelChart'), {
+        type: 'line',
+        data: {
+            datasets: [
+                {
+                    label: 'Model Upper Bound: Mild (-23.1%)',
+                    data: mild,
+                    borderColor: 'rgba(16, 185, 129, 0.75)',
+                    borderDash: [4, 4],
+                    borderWidth: 1.8,
+                    pointRadius: 2,
+                    fill: false
+                },
+                {
+                    label: 'Model Lower Bound: Systemic (-52.2%)',
+                    data: systemic,
+                    borderColor: 'rgba(239, 68, 68, 0.55)',
+                    borderDash: [4, 4],
+                    borderWidth: 1.8,
+                    pointRadius: 2,
+                    fill: '-1',
+                    backgroundColor: 'rgba(239, 68, 68, 0.11)'
+                },
+                {
+                    label: 'Model Base Case (-40.1%)',
+                    data: base,
+                    borderColor: '#ef4444',
+                    borderWidth: 2.5,
+                    borderDash: [6, 3],
+                    pointRadius: 3,
+                    fill: false
+                },
+                {
+                    label: 'ACTUAL S&P 500 Close (-7.0% as of Dec 6, 2026 (Close Dec 4))',
+                    data: actualClose,
+                    borderColor: '#38bdf8',
+                    backgroundColor: '#38bdf8',
+                    borderWidth: 4,
+                    pointRadius: actualCloseRadii,
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    fill: false
+                },
+                {
+                    label: 'ACTUAL Cycle Intraday Low (-12.3%)',
+                    data: actualLow,
+                    borderColor: '#f59e0b',
+                    backgroundColor: '#f59e0b',
+                    borderWidth: 0,
+                    showLine: false,
+                    pointStyle: 'triangle',
+                    pointRotation: 180,
+                    pointRadius: actualLowRadii,
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'nearest',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#94a3b8',
+                        font: { size: 10.5 },
+                        boxWidth: 18,
+                        padding: 10
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: function(items) {
+                            if (!items.length) return '';
+                            const raw = items[0].raw;
+                            return raw.label + ' (Month ' + raw.x + ')';
+                        },
+                        label: function(ctx) {
+                            return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%';
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    max: 2,
+                    min: -58,
+                    grid: { color: 'rgba(30, 45, 71, 0.7)' },
+                    ticks: {
+                        color: '#94a3b8',
+                        callback: (v) => v + '%'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Drawdown from Peak (%)',
+                        color: '#94a3b8',
+                        font: { size: 11 }
+                    }
+                },
+                x: {
+                    type: 'linear',
+                    min: 0,
+                    max: 20,
+                    grid: { color: 'rgba(30, 45, 71, 0.4)' },
+                    ticks: {
+                        stepSize: 2,
+                        color: '#94a3b8',
+                        font: { size: 10.5 },
+                        callback: (v) => v === 0 ? '0 (Peak)' : 'Mo ' + v
+                    },
+                    title: {
+                        display: true,
+                        text: 'Months Elapsed from 2026-10-06 Peak',
+                        color: '#94a3b8',
+                        font: { size: 11 }
+                    }
+                }
+            }
+        }
+    });
+
+    // CDS History Chart (Dual Y-Axis, Linear 2026 Monthly X-Axis)
+    const monthNames2026 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    new Chart(document.getElementById('cdsHistoryChart'), {
+        type: 'line',
+        data: {
+            datasets: [
+                {
+                    label: 'CRWV 5Y CDS (Left Axis)',
+                    data: [{"x": 5.46, "y": 452.0, "label": "Jun 2026"}, {"x": 7.0, "y": 855.0, "label": "Jul\u2013Aug 2026 ($2.6B DDTL Repricing)"}, {"x": 9.46, "y": 1194.5, "label": "Oct 15, 2026"}, {"x": 10.79, "y": 1314.0, "label": "Nov 25, 2026 (Intraday Peak 1,534)"}, {"x": 11.1, "y": 1200.0, "label": "Early Dec 2026 (1,200\u20131,221+ Range)"}],
+                    yAxisID: 'yCrwv',
+                    borderColor: '#ef4444',
+                    backgroundColor: '#ef4444',
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    tension: 0.15
+                },
+                {
+                    label: 'ORCL 5Y CDS (Right Axis)',
+                    data: [{"x": 2.46, "y": 120.0, "label": "Mar 2026 (Post-OpenAI Commitment)"}, {"x": 4.46, "y": 150.0, "label": "May 2026"}, {"x": 7.46, "y": 215.0, "label": "Aug 2026 (S&P BBB- / Net Debt Surge)"}, {"x": 8.79, "y": 227.0, "label": "Sep 25, 2026"}, {"x": 9.46, "y": 288.0, "label": "Oct 15, 2026"}, {"x": 10.79, "y": 356.0, "label": "Nov 25, 2026"}, {"x": 11.1, "y": 384.87, "label": "Dec 4, 2026 (Record High)"}],
+                    yAxisID: 'yIg',
+                    borderColor: '#f59e0b',
+                    backgroundColor: '#f59e0b',
+                    borderWidth: 2.5,
+                    pointRadius: 3.5,
+                    tension: 0.15
+                },
+                {
+                    label: 'NVDA 5Y CDS (Right Axis)',
+                    data: [{"x": 0.79, "y": 39.0, "label": "Jan 2026 Low"}, {"x": 4.46, "y": 50.0, "label": "May 2026"}, {"x": 6.79, "y": 80.0, "label": "Late Jul 2026"}, {"x": 9.79, "y": 127.0, "label": "Late Oct 2026"}, {"x": 10.62, "y": 145.4, "label": "Nov 20, 2026"}, {"x": 10.76, "y": 142.6, "label": "Nov 24, 2026"}],
+                    yAxisID: 'yIg',
+                    borderColor: '#38bdf8',
+                    backgroundColor: '#38bdf8',
+                    borderWidth: 2.5,
+                    borderDash: [5, 3],
+                    pointRadius: 3.5,
+                    tension: 0.15
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'nearest',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 16, padding: 8 }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: (items) => items.length ? items[0].raw.label : '',
+                        label: (ctx) => ctx.dataset.label.split(' (')[0] + ': ' + ctx.parsed.y + ' bps'
+                    }
+                }
+            },
+            scales: {
+                yCrwv: {
+                    type: 'linear',
+                    position: 'left',
+                    min: 0,
+                    max: 1600,
+                    grid: { color: 'rgba(30, 45, 71, 0.65)' },
+                    ticks: { color: '#f87171', callback: (v) => v + ' bps' },
+                    title: { display: true, text: 'CRWV (bps)', color: '#f87171', font: { size: 10.5 } }
+                },
+                yIg: {
+                    type: 'linear',
+                    position: 'right',
+                    min: 0,
+                    max: 450,
+                    grid: { drawOnChartArea: false },
+                    ticks: { color: '#fbbf24', callback: (v) => v + ' bps' },
+                    title: { display: true, text: 'ORCL / NVDA (bps)', color: '#fbbf24', font: { size: 10.5 } }
+                },
+                x: {
+                    type: 'linear',
+                    min: 0,
+                    max: 11.5,
+                    grid: { color: 'rgba(30, 45, 71, 0.35)' },
+                    ticks: {
+                        stepSize: 1,
+                        color: '#94a3b8',
+                        font: { size: 10 },
+                        callback: (v) => monthNames2026[v] || ''
+                    },
+                    title: { display: true, text: '2026 Timeline (Consistent Monthly Scale)', color: '#94a3b8', font: { size: 10.5 } }
+                }
+            }
+        }
+    });
+
+    // BLS Nonfarm Payrolls Chart (Bar + 3M Moving Average)
+    const payLabels = ["Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26"];
+    const payChanges = [-17, 160, -156, 214, 148, 63, 31, -10, 186, 3, 144, -6];
+    const payAvg = [-38.7, 61.3, -4.3, 72.7, 68.7, 141.7, 80.7, 28.0, 69.0, 59.7, 111.0, 47.0];
+    new Chart(document.getElementById('payrollsHistoryChart'), {
+        type: 'bar',
+        data: {
+            labels: payLabels,
+            datasets: [
+                {
+                    label: '3-Month Rolling Avg',
+                    data: payAvg,
+                    type: 'line',
+                    borderColor: '#38bdf8',
+                    backgroundColor: '#38bdf8',
+                    borderWidth: 2.5,
+                    pointRadius: 3,
+                    tension: 0.25,
+                    order: 0
+                },
+                {
+                    label: 'Monthly Payroll Change (k)',
+                    data: payChanges,
+                    backgroundColor: payChanges.map((v) => v >= 0 ? 'rgba(16, 185, 129, 0.72)' : 'rgba(239, 68, 68, 0.85)'),
+                    borderColor: payChanges.map((v) => v >= 0 ? '#10b981' : '#ef4444'),
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    order: 1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 16, padding: 8 }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => ctx.dataset.label + ': ' + (ctx.parsed.y > 0 ? '+' : '') + ctx.parsed.y + 'k'
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    min: -200,
+                    max: 250,
+                    grid: { color: 'rgba(30, 45, 71, 0.65)' },
+                    ticks: {
+                        color: '#94a3b8',
+                        callback: (v) => (v > 0 ? '+' : '') + v + 'k'
+                    },
+                    title: { display: true, text: 'MoM Job Change (Thousands)', color: '#94a3b8', font: { size: 10.5 } }
+                },
+                x: {
+                    grid: { color: 'rgba(30, 45, 71, 0.35)' },
+                    ticks: { color: '#94a3b8', font: { size: 10 } }
+                }
+            }
+        }
+    });
+});
+</script>
+</body>
+</html>

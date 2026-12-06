@@ -310,11 +310,99 @@
             font-size: 0.88rem;
             color: #cbd5e1;
         }
+        
+        .suite-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(13, 20, 36, 0.92);
+            border: 1px solid #1e2d47;
+            border-radius: 12px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+        }
+        .suite-brand {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        .suite-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .suite-link {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid #283548;
+            transition: all 0.15s ease;
+        }
+        .suite-link:hover {
+            color: #ffffff;
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+        }
+        .suite-link.active {
+            color: #ffffff;
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+        }
+        .suite-pill-score {
+            display: inline-block;
+            margin-left: 4px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            background: rgba(245, 158, 11, 0.22);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+        .monitor-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0%, rgba(239, 68, 68, 0.10) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.42);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 18px;
+        }
+        .monitor-banner-text {
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+        .monitor-banner-cta {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 8px;
+            background: #f59e0b;
+            color: #090d16;
+            white-space: nowrap;
+        }
+        .monitor-banner-cta:hover {
+            background: #fbbf24;
+        }
+
     </style>
 </head>
 <body>
 
 <div class="container">
+    <nav class="suite-nav"><div class="suite-brand">Modeling the AI Bubble Crash</div><div class="suite-links"><a class="suite-link active" href="index.html">📊 Core Crash Model</a><a class="suite-link" href="ai_bubble_monitor.html">🚦 Live Crash Monitor<span class="suite-pill-score">46/100 • 48% Bust</span></a><a class="suite-link" href="anthropic_s1_evaluation.html">📄 Anthropic S-1 Audit</a></div></nav>
+    <div class="monitor-banner"><div class="monitor-banner-text"><strong style="color:#fbbf24;">🚦 Live Monitor (Dec 6, 2026 (Close Dec 4)):</strong> Composite Risk <strong>46/100</strong> &bull; Earnings-Bust Prob. <strong>48%</strong> &bull; 🟢 CapEx &bull; 🟢 Silicon &bull; 🔴 Credit &bull; 🟡 Macro</div><a class="monitor-banner-cta" href="ai_bubble_monitor.html">Open Live Crash Monitor &rarr;</a></div>
     <header>
         <h1>The Anatomy of an AI Bubble Burst</h1>
         <p class="subtitle">

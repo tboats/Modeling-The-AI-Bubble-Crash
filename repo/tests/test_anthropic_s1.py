@@ -103,6 +103,32 @@ def test_macro_bubble_reconciliation(s1_model):
     assert 0.35 <= macro_rec["hyperscaler_depreciation_transferred_to_anthropic_pct"] <= 0.45
 
 
+def test_s1a_november_amendment_reconciliation(s1_model):
+    """
+    Verifies the November 2, 2026 Form S-1/A (Amendment No. 1) Q3 2026 and 9M 2026 figures:
+    - Q3 2026 revenue of $16,956M ($67.82B annualized run-rate) and 9M 2026 revenue of $33,242M
+    - QoQ revenue growth deceleration from +144.2% in Q2 to +46.7% in Q3
+    - Q3 operating loss reversal to -$567M (from +$974M in Q2) due to $5.0B short-term surge compute
+    - True compute-adjusted gross margin compression from 45.1% (H1) to 41.8% (Q3) / 43.4% (9M)
+    - Aggregate S-1/A compute commitments of $895.4B ($681.6B hard non-cancelable floor)
+    """
+    s1a = s1_model.reconcile_s1a_november_amendment()
+    comm = s1_model.get_commitments_summary()
+
+    assert s1a["amendment_date"] == "2026-11-02"
+    assert s1a["q3_2026_revenue_millions"] == 16956.0
+    assert s1a["m9_2026_revenue_millions"] == 33242.0
+    assert 0.46 <= s1a["q3_2026_qoq_growth_pct"] <= 0.47
+    assert s1a["q3_2026_operating_loss_millions"] == -567.0
+    assert s1a["m9_2026_operating_loss_millions"] == -1260.0
+    assert 0.41 <= s1a["q3_2026_compute_adjusted_gm_pct"] <= 0.425
+    assert 0.43 <= s1a["m9_2026_compute_adjusted_gm_pct"] <= 0.44
+    assert s1a["m9_2026_operating_cash_flow_millions"] == 6569.0
+    assert s1a["sept_30_2026_liquid_reserves_millions"] == 131900.0
+    assert comm["s1a_november_2_2026_total_billions"] == 895.4
+    assert comm["s1a_hard_non_cancelable_billions"] == 681.6
+
+
 def test_html_reports_have_zero_backslashes():
     """
     Verifies that the compiled HTML reports contain zero stray Markdown backslashes.

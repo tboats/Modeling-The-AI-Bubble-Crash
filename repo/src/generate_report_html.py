@@ -15,9 +15,10 @@ from labor_capex_model import LaborCapexModel
 from banking_contagion_model import BankingContagionModel
 from sp500_valuation_model import SP500ValuationModel
 from anthropic_s1_model import AnthropicS1Model
+from suite_nav import SUITE_NAV_CSS, render_monitor_callout_banner, render_suite_nav
 
 
-def generate_full_html_report():
+def _build_report_html(core_href: str, docs_prefix: str) -> str:
     labor_model = LaborCapexModel()
     banking_model = BankingContagionModel()
     sp500_model = SP500ValuationModel()
@@ -348,11 +349,14 @@ def generate_full_html_report():
             font-size: 0.88rem;
             color: #cbd5e1;
         }}
+        {SUITE_NAV_CSS}
     </style>
 </head>
 <body>
 
 <div class="container">
+    {render_suite_nav("core", docs_prefix=docs_prefix, core_href=core_href)}
+    {render_monitor_callout_banner(docs_prefix=docs_prefix)}
     <header>
         <h1>The Anatomy of an AI Bubble Burst</h1>
         <p class="subtitle">
@@ -1414,17 +1418,29 @@ def generate_full_html_report():
 </body>
 </html>
 """
+    return html_content
 
+
+def generate_full_html_report():
+    """Compile core HTML report for root index, docs, and src paths with valid relative nav links."""
     dash_path = SRC_DIR / "dashboard.html"
     docs_path = SRC_DIR.parent.parent / "docs" / "ai_bubble_burst_report.html"
     docs_index_path = SRC_DIR.parent.parent / "docs" / "index.html"
     root_index_path = SRC_DIR.parent.parent / "index.html"
 
-    for path in [dash_path, docs_path, docs_index_path, root_index_path]:
+    targets = [
+        (dash_path, "dashboard.html", ""),
+        (docs_path, "ai_bubble_burst_report.html", ""),
+        (docs_index_path, "index.html", ""),
+        (root_index_path, "index.html", "docs/"),
+    ]
+    for path, core_href, docs_prefix in targets:
         with open(path, "w", encoding="utf-8") as f:
-            f.write(html_content)
+            f.write(_build_report_html(core_href=core_href, docs_prefix=docs_prefix))
 
-    print(f"Refreshed HTML report successfully at:\n- {dash_path}\n- {docs_path}\n- {docs_index_path}\n- {root_index_path}")
+    print(
+        f"Refreshed HTML report successfully at:\n- {dash_path}\n- {docs_path}\n- {docs_index_path}\n- {root_index_path}"
+    )
 
 
 if __name__ == "__main__":

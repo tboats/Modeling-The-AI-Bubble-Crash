@@ -1,0 +1,325 @@
+{
+  "metadata": {
+    "title": "AI Bubble Crash Monitor",
+    "subtitle": "Live Stoplight Tracking & Regime Risk Assessment vs. First-Principles Crash Model",
+    "as_of_date": "2026-12-06",
+    "as_of_display": "Dec 6, 2026 (Close Dec 4)",
+    "cycle_peak_date": "2026-10-06",
+    "weeks_since_peak": 8.4,
+    "months_since_peak": 1.94
+  },
+  "market_benchmark": {
+    "spx_peak_high": 7844.52,
+    "spx_peak_close": 7818.93,
+    "spx_current_close": 7297.07,
+    "spx_2mo_low": 6882.66,
+    "ndx_peak_high": 27722.75,
+    "ndx_current_close": 24186.78,
+    "ndx_2mo_low": 22513.01,
+    "core_pce_yoy_pct": 3.3,
+    "q3_gdp_annualized_pct": 4.3,
+    "nov_payrolls_k": -6,
+    "unemployment_rate_pct": 4.0
+  },
+  "regime_assessment": {
+    "overall_status": "ELEVATED WATCH",
+    "headline": "OpenAI Revenue Stall + Payrolls Contraction + NVDA 10-Q Delay",
+    "current_phase": "Stage 1.8 — Monetization Cracks & Governance Risk (Approaching Inflection)",
+    "earnings_bust_probability_pct": 48,
+    "valuation_reset_probability_pct": 52,
+    "probability_delta_3w": "+33 pts vs. Oct Peak",
+    "narrative": "While Meta-backed IG project debt ($4.3B–$4.5B Dalton deal) cleared with >$10B demand, fundamental cracks widened sharply: WSJ reported OpenAI ARR stalled at $50B (~20% below Q4 target), US Nov payrolls contracted -6k, and Nvidia delayed its 10-Q disclosing material internal control weaknesses."
+  },
+  "signposts": [
+    {
+      "id": "capex_guidance",
+      "number": 1,
+      "name": "Hyperscaler CapEx Guidance",
+      "role": "The Fundamental Spark",
+      "status": "green",
+      "status_label": "GREEN — UNCHANGED, MONETIZATION CRACK",
+      "weight": 0.35,
+      "score": 35,
+      "trend": "pressured",
+      "trend_label": "OpenAI Miss Tests ROI",
+      "key_readings": [
+        "No Big-4 2027 CapEx cuts yet (2026 tracking $720B–$740B; 2027 proj. $1.4T–$1.7T)",
+        "WSJ: OpenAI ARR stalled at ~$50B (~20% below Q4 target) on tepid GPT-6.2 demand",
+        "Directly validates our model's Labor Monetization Ceiling (-$163B/yr carrying deficit)",
+        "Oracle fell -9.44% Fri (-42.9% off peak) on heavy OpenAI backlog dependency"
+      ],
+      "flip_trigger": "Turns AMBER/RED if any Big-4 announces a 'digestion pause' or cuts 2027 CapEx growth below +10%."
+    },
+    {
+      "id": "supply_chain_bullwhip",
+      "number": 2,
+      "name": "Silicon Order Book & Bullwhip",
+      "role": "The Earnings Amplifier",
+      "status": "green",
+      "status_label": "GREEN — GOVERNANCE SHOCK, ORDERS INTACT",
+      "weight": 0.30,
+      "score": 25,
+      "trend": "volatile",
+      "trend_label": "SOX -6.4% / NVDA NT 10-Q",
+      "key_readings": [
+        "Physical TSMC CoWoS & HBM4 order books remain booked with no major deferrals reported",
+        "NVDA missed Dec 4 SEC 10-Q deadline (Form NT 10-Q due Dec 9) citing material control weaknesses",
+        "SOX tumbled -6.40% Friday; NVDA -7.81% (-43.0% off peak), AMD -8.01%, AVGO -7.82%",
+        "Board probe & Senate Banking testimony keep governance risk premium elevated"
+      ],
+      "flip_trigger": "Turns AMBER/RED if hyperscalers defer TSMC CoWoS wafers or cancel HBM4 allocations at SK Hynix/Micron."
+    },
+    {
+      "id": "credit_spreads",
+      "number": 3,
+      "name": "Credit Spreads & Neocloud Stress",
+      "role": "The Contagion Pipe",
+      "status": "red",
+      "status_label": "RED — BIFURCATED DISTRESS",
+      "weight": 0.25,
+      "score": 78,
+      "trend": "bifurcated",
+      "trend_label": "IG Clears; Unsecured Distressed",
+      "key_readings": [
+        "Positive Relief: $4.3B–$4.5B CoreWeave Dalton loan (Meta IG-backed) drew >$10B orders at ~7%–7.5%",
+        "CoreWeave equity still sank -12.23% Fri; unsecured 5Y CDS stays distressed (1,300–1,500 bps)",
+        "Oracle 5Y CDS >350 bps (~356 bps) pricing junk risk despite heavy OpenAI contract backlog",
+        "Nvidia 5Y CDS crossed 100 bps on circular-financing & $118B guarantee scrutiny"
+      ],
+      "flip_trigger": "Escalates to 95+ if bank warehouse lines freeze or IG hyperscaler debt spreads widen sharply."
+    },
+    {
+      "id": "macro_valuation",
+      "number": 4,
+      "name": "Equity De-Rating & Macro Rates",
+      "role": "The Sentiment & Liquidity Vice",
+      "status": "amber",
+      "status_label": "AMBER — GROWTH SCARE & DE-RATING",
+      "weight": 0.10,
+      "score": 65,
+      "trend": "deteriorating",
+      "trend_label": "-6k Payrolls / Sticky PCE",
+      "key_readings": [
+        "Nov BLS Payrolls contracted -6,000 jobs (vs. +86k–90k est.) with -78k prior revisions",
+        "S&P 500 -1.47% Fri to 7,297.07 (-7.0% off peak); Nasdaq -2.37% to 24,186.78 (-12.8%)",
+        "MSFT slid -3.66% Fri (-19.5% off peak) joining GOOGL (-21.6%) and META (-19.8%)",
+        "Macro policy caught between negative job growth (-6k) and sticky Core PCE (3.3% YoY)"
+      ],
+      "flip_trigger": "Turns RED if consecutive negative payrolls confirm recession or SPX breaks below 6,800 (-13.3%)."
+    }
+  ],
+  "transmission_pipeline": [
+    {
+      "step": 1,
+      "title": "Credit & Monetization Crack",
+      "status": "red",
+      "badge": "ACTIVE (RED)",
+      "summary": "CRWV CDS 1,300–1,500 bps, ORCL >350 bps; OpenAI ARR stalled at $50B (-20% vs. Q4 goal)."
+    },
+    {
+      "step": 2,
+      "title": "CapEx Retrenchment",
+      "status": "green",
+      "badge": "HOLDING (WATCH)",
+      "summary": "Meta-backed IG Dalton debt ($4.3B–$4.5B) cleared easily; Big-4 cuts not announced yet."
+    },
+    {
+      "step": 3,
+      "title": "Chip Bullwhip EPS Shock",
+      "status": "green",
+      "badge": "DORMANT (GREEN)",
+      "summary": "CoWoS/HBM4 physical orders intact; SOX -6.4% drop is P/E + NVDA 10-Q governance shock."
+    },
+    {
+      "step": 4,
+      "title": "Macro & Bank Contagion",
+      "status": "amber",
+      "badge": "EARLY MACRO CRACK",
+      "summary": "Nov payrolls flipped negative (-6,000 jobs); awaiting bank warehouse/CMBS spillover."
+    }
+  ],
+  "cohort_telemetry": [
+    {
+      "name": "Neoclouds (CRWV)",
+      "ticker": "CRWV",
+      "peak_price": 104.59,
+      "current_price": 47.94,
+      "trough_low": 37.40,
+      "actual_drawdown_pct": -54.2,
+      "intraday_low_pct": -64.2,
+      "model_full_bust_pct": -75.0,
+      "note": "Dropped -12.23% Fri despite Dalton loan syndication; unsecured CDS 1,300–1,500 bps."
+    },
+    {
+      "name": "Cohort 1: Silicon (NVDA / AMD / MU)",
+      "ticker": "NVDA / AMD / MU",
+      "actual_drawdown_pct": -36.3,
+      "intraday_low_pct": -47.7,
+      "model_full_bust_pct": -86.5,
+      "note": "NVDA -43.0% (NT 10-Q delay), AMD -31.5%, MU -34.4% (SOX -6.40% Fri)."
+    },
+    {
+      "name": "Cohort 2: Hyperscalers (GOOGL/META/MSFT/AMZN)",
+      "ticker": "Big-4 Average",
+      "actual_drawdown_pct": -17.1,
+      "intraday_low_pct": -23.3,
+      "model_full_bust_pct": -46.9,
+      "note": "GOOGL -21.6%, META -19.8%, MSFT -19.5%, AMZN -7.6% (ORCL -42.9%)."
+    },
+    {
+      "name": "S&P 500 Benchmark (^GSPC)",
+      "ticker": "^GSPC",
+      "peak_price": 7844.52,
+      "current_price": 7297.07,
+      "trough_low": 6882.66,
+      "actual_drawdown_pct": -7.0,
+      "intraday_low_pct": -12.3,
+      "model_full_bust_pct": -40.1,
+      "note": "Fell -1.47% Fri on OpenAI revenue miss & -6k payrolls; defensive staples cushioning."
+    }
+  ],
+  "trajectory_comparison": {
+    "model_months": [0, 3, 6, 9, 12, 15, 18, 20],
+    "model_mild_pct": [0.0, -6.0, -12.0, -17.0, -20.0, -22.0, -23.1, -23.1],
+    "model_base_pct": [0.0, -12.0, -22.0, -31.0, -37.0, -39.0, -40.1, -40.1],
+    "model_systemic_pct": [0.0, -15.0, -27.0, -38.0, -45.0, -49.0, -51.5, -52.2],
+    "actual_points": [
+      {"date": "2026-10-06", "label": "Oct 6 Peak", "close_pct": 0.0, "intraday_low_pct": 0.0},
+      {"date": "2026-11-05", "label": "Nov 5 Rout", "close_pct": -6.3, "intraday_low_pct": -6.3},
+      {"date": "2026-11-25", "label": "Nov 25 Close", "close_pct": -8.4, "intraday_low_pct": -12.3},
+      {"date": "2026-11-27", "label": "Nov 27 Black Friday", "close_pct": -7.0, "intraday_low_pct": -7.0},
+      {"date": "2026-12-04", "label": "Dec 4 Close", "close_pct": -7.0, "intraday_low_pct": -7.0}
+    ]
+  },
+  "history_log": [
+    {
+      "date": "2026-10-06",
+      "event": "Cycle Peak",
+      "spx_level": 7844.52,
+      "spx_drawdown_pct": 0.0,
+      "capex_light": "green",
+      "supply_light": "green",
+      "credit_light": "green",
+      "macro_light": "green",
+      "composite_score": 10,
+      "bust_prob_pct": 15,
+      "takeaway": "Peak multiple euphoria across Silicon & Hyperscalers; credit spreads tight."
+    },
+    {
+      "date": "2026-11-05",
+      "event": "Midterm & Tech Rout",
+      "spx_level": 7354.00,
+      "spx_drawdown_pct": -6.3,
+      "capex_light": "green",
+      "supply_light": "green",
+      "credit_light": "amber",
+      "macro_light": "amber",
+      "composite_score": 28,
+      "bust_prob_pct": 25,
+      "takeaway": "S&P -4.4% single-day drop; AMD -17%, NVDA -9.3%, CRWV -10% on permitting & valuation fears."
+    },
+    {
+      "date": "2026-11-25",
+      "event": "Pre-Thanksgiving V-Rebound",
+      "spx_level": 7182.78,
+      "spx_drawdown_pct": -8.4,
+      "capex_light": "green",
+      "supply_light": "green",
+      "credit_light": "red",
+      "macro_light": "amber",
+      "composite_score": 39,
+      "bust_prob_pct": 40,
+      "takeaway": "NVDA Q3 blowout ($115.8B) & 2027 CapEx expansion offset by CoreWeave 1,314 bps CDS & NVDA $118B guarantee disclosure."
+    },
+    {
+      "date": "2026-11-27",
+      "event": "Black Friday Relief Rally",
+      "spx_level": 7297.49,
+      "spx_drawdown_pct": -7.0,
+      "capex_light": "green",
+      "supply_light": "green",
+      "credit_light": "red",
+      "macro_light": "amber",
+      "composite_score": 38,
+      "bust_prob_pct": 40,
+      "takeaway": "Equities bounced (+1.6% SPX, +4.7% SOX) for best week since Apr 2025, but CRWV CDS (1,300–1,500 bps) & ORCL CDS (356 bps) stayed distressed."
+    },
+    {
+      "date": "2026-12-06",
+      "event": "OpenAI Stall & -6k Payrolls (Dec 4 Close)",
+      "spx_level": 7297.07,
+      "spx_drawdown_pct": -7.0,
+      "capex_light": "green",
+      "supply_light": "green",
+      "credit_light": "red",
+      "macro_light": "amber",
+      "composite_score": 46,
+      "bust_prob_pct": 48,
+      "takeaway": "Meta-backed Dalton loan ($4.3B–$4.5B) drew >$10B demand, but WSJ OpenAI ARR stall ($50B, -20% vs Q4 goal), NVDA 10-Q delay & -6k US payrolls drove SOX -6.4%."
+    }
+  ],
+  "next_30d_watchlist": [
+    {
+      "window": "By Dec 9, 2026",
+      "catalyst": "Nvidia Q3 FY27 Form 10-Q Filing Deadline (5-Day Grace Period)",
+      "watch_for": "Details on the disclosed 'material weaknesses' in internal financial controls & board conduct probe—any restatement or audit delay triggers sharp Silicon multiple shock."
+    },
+    {
+      "window": "Mid-December 2026",
+      "catalyst": "December FOMC Rate Decision (Post -6k Payrolls & 3.3% Core PCE)",
+      "watch_for": "How the Fed navigates negative November job growth against sticky inflation; hawkish hold tightens refinancing pressure on high-yield AI debt."
+    },
+    {
+      "window": "Jan–Feb 2027 (Q4 Earnings)",
+      "catalyst": "Hyperscaler 2027 CapEx Guidance Post-OpenAI Revenue Miss",
+      "watch_for": "Whether OpenAI's $50B ARR plateau leads Oracle, Microsoft, or peers to slow 2027 buildout pacing—turning Signpost 1 Amber/Red."
+    }
+  ],
+  "cds_history": {
+    "source_note": "OTC 5-Year CDS dealer milestones aggregated from market reporting (Jan–Dec 2026); mid-2025 ORCL baseline ~35 bps.",
+    "crwv_5y_cds_bps": [
+      {"date": "2026-06-15", "label": "Jun 2026", "bps": 452.0},
+      {"date": "2026-08-01", "label": "Jul–Aug 2026 ($2.6B DDTL Repricing)", "bps": 855.0},
+      {"date": "2026-10-15", "label": "Oct 15, 2026", "bps": 1194.5},
+      {"date": "2026-11-25", "label": "Nov 25, 2026 (Intraday Peak 1,534)", "bps": 1314.0},
+      {"date": "2026-12-04", "label": "Early Dec 2026 (1,200–1,221+ Range)", "bps": 1200.0}
+    ],
+    "orcl_5y_cds_bps": [
+      {"date": "2026-03-15", "label": "Mar 2026 (Post-OpenAI Commitment)", "bps": 120.0},
+      {"date": "2026-05-15", "label": "May 2026", "bps": 150.0},
+      {"date": "2026-08-15", "label": "Aug 2026 (S&P BBB- / Net Debt Surge)", "bps": 215.0},
+      {"date": "2026-09-25", "label": "Sep 25, 2026", "bps": 227.0},
+      {"date": "2026-10-15", "label": "Oct 15, 2026", "bps": 288.0},
+      {"date": "2026-11-25", "label": "Nov 25, 2026", "bps": 356.0},
+      {"date": "2026-12-04", "label": "Dec 4, 2026 (Record High)", "bps": 384.87}
+    ],
+    "nvda_5y_cds_bps": [
+      {"date": "2026-01-25", "label": "Jan 2026 Low", "bps": 39.0},
+      {"date": "2026-05-15", "label": "May 2026", "bps": 50.0},
+      {"date": "2026-07-25", "label": "Late Jul 2026", "bps": 80.0},
+      {"date": "2026-10-25", "label": "Late Oct 2026", "bps": 127.0},
+      {"date": "2026-11-20", "label": "Nov 20, 2026", "bps": 145.4},
+      {"date": "2026-11-24", "label": "Nov 24, 2026", "bps": 142.6}
+    ]
+  },
+  "payrolls_history": {
+    "series_id": "CES0000000001",
+    "source_note": "Official US BLS Total Nonfarm Payrolls (Seasonally Adjusted, MoM change in thousands).",
+    "monthly_mom_k": [
+      {"month": "2025-10", "label": "Oct 25", "change_k": -140},
+      {"month": "2025-11", "label": "Nov 25", "change_k": 41},
+      {"month": "2025-12", "label": "Dec 25", "change_k": -17},
+      {"month": "2026-01", "label": "Jan 26", "change_k": 160},
+      {"month": "2026-02", "label": "Feb 26", "change_k": -156},
+      {"month": "2026-03", "label": "Mar 26", "change_k": 214},
+      {"month": "2026-04", "label": "Apr 26", "change_k": 148},
+      {"month": "2026-05", "label": "May 26", "change_k": 63},
+      {"month": "2026-06", "label": "Jun 26", "change_k": 31},
+      {"month": "2026-07", "label": "Jul 26", "change_k": -10},
+      {"month": "2026-08", "label": "Aug 26", "change_k": 186},
+      {"month": "2026-09", "label": "Sep 26", "change_k": 3},
+      {"month": "2026-10", "label": "Oct 26", "change_k": 144},
+      {"month": "2026-11", "label": "Nov 26", "change_k": -6}
+    ]
+  }
+}

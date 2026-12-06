@@ -13,6 +13,7 @@ if str(SRC_DIR) not in sys.path:
 
 from anthropic_s1_model import AnthropicS1Model
 from labor_capex_model import LaborCapexModel
+from suite_nav import SUITE_NAV_CSS, render_suite_nav
 
 
 def generate_anthropic_s1_html():
@@ -384,35 +385,70 @@ def generate_anthropic_s1_html():
             color: #cbd5e1;
             line-height: 1.45;
         }}
+        {SUITE_NAV_CSS}
     </style>
 </head>
 <body>
 
 <div class="container">
+    {render_suite_nav("s1", docs_prefix="", core_href="ai_bubble_burst_report.html")}
     <header>
         <div class="nav-bar">
-            <span style="color: #94a3b8;">SEC Form S-1 Deep Dive &bull; Filed October 26, 2026 &bull; Proposed Nasdaq Ticker: <strong>ANT</strong></span>
+            <span style="color: #94a3b8;">SEC Form S-1 (Oct 26, 2026) &amp; Form S-1/A Amendment No. 1 (Nov 2, 2026) &bull; Proposed Nasdaq Ticker: <strong>ANT</strong></span>
             <a href="ai_bubble_burst_report.html">&larr; View Full Macro AI Bubble Burst Dashboard</a>
         </div>
-        <h1>Anthropic, PBC (Form S-1): Independent Feasibility &amp; Valuation Audit</h1>
+        <h1>Anthropic, PBC (Form S-1 &amp; S-1/A): Independent Feasibility &amp; Valuation Audit</h1>
         <p class="subtitle">
-            Deconstructing Anthropic's $16.29B H1 2026 Revenue, the 85.4% vs. 45.1% Gross Margin Illusion, the $688.6B Off-Balance-Sheet Take-or-Pay Compute Guillotine, and Post-IPO Financial Scenarios (2026–2030).
+            Updated for the November 2, 2026 Form S-1/A Filing: Deconstructing $33.24B 9M 2026 Revenue ($16.96B in Q3), the Q3 Operating Loss Reversal (-$567M on $5B Surge Compute), the 85.5% vs. 43.4% Gross Margin Illusion, and the $895.4B Off-Balance-Sheet Compute Guillotine.
         </p>
         <div class="meta-badges">
-            <span class="badge info">H1 2026 Revenue: $16.29B (Q2 Run-Rate: $46.22B/yr)</span>
-            <span class="badge success">Pre-IPO Liquid Cash Fortress: $131.7B</span>
-            <span class="badge warning">True Compute-Adjusted Gross Margin: 45.1% (vs. 85.4% Accounting)</span>
-            <span class="badge critical">Take-or-Pay &amp; Lease Commitments: $587.0B – $688.6B</span>
-            <span class="badge">Expected Fair Value: $1.01T (vs. $1.5T IPO Target)</span>
+            <span class="badge info">9M 2026 Revenue: $33.24B (Q3: $16.96B / $67.8B Run-Rate)</span>
+            <span class="badge success">Sept 30 Cash Fortress: $131.9B ($146.7B w/ Revolver)</span>
+            <span class="badge warning">True Compute-Adjusted GM: 43.4% in 9M / 41.8% in Q3 (vs. 85.5% GAAP)</span>
+            <span class="badge critical">S-1/A Compute Commitments: $895.4B ($681.6B Non-Cancelable)</span>
+            <span class="badge">Expected Fair Value: $1.01T (vs. $1.25T–$1.75T Target Range)</span>
         </div>
     </header>
 
     <!-- EXECUTIVE SUMMARY (TL;DR) -->
     <div class="tldr-box">
         <h2>⚡ Executive Verdict: Operational Winner, Capital-Structure Trap at $1.5T</h2>
-        <p style="font-size: 0.95rem; color: #cbd5e1;">
+        <p style="font-size: 0.95rem; color: #cbd5e1; margin-bottom: 14px;">
             Anthropic's October 26, 2026 Form S-1 proves that frontier AI labs can generate tens of billions in real enterprise revenue, anchored by <strong>Claude Code</strong> and <strong>~900% Net Revenue Retention (NRR)</strong>. However, to secure the compute and capital required for that growth, Anthropic locked itself into <strong>$587.0B to $688.6B of non-cancelable multi-year take-or-pay infrastructure obligations</strong>—turning variable software economics into massive fixed operating leverage right at the peak of the AI capital cycle.
         </p>
+
+        <!-- EXPLICIT VALUATION VERDICT & POST-IPO COURSE STATEMENT -->
+        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(249, 115, 22, 0.5); border-left: 5px solid #f97316; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px;">
+            <h3 style="color: #fdba74; font-size: 1.08rem; margin-bottom: 8px;">
+                🎯 Explicit Valuation Call &amp; Likely Post-IPO Course for <code>ANT</code>
+            </h3>
+            <p style="font-size: 0.9rem; color: #f0f4f8; line-height: 1.55; margin-bottom: 12px;">
+                <strong>Valuation Verdict — Overvalued by 32% to 44% at the $1.5T Target:</strong> At the initial $1.5T–$2.0T underwriter target, <code>ANT</code> is priced at <strong>32x to 43x Q2 annualized revenue ($46.2B)</strong> and <strong>72x to 96x true compute-adjusted gross profit ($20.8B)</strong>. Our first-principles model places <strong>intrinsic fair value at $844.7B in the Base Case (-43.7% below $1.5T)</strong> and <strong>$1,014.1B on a probability-weighted basis (-32.4%)</strong>, with severe downside to <strong>$232.4B (-84.5%)</strong> in a macro AI bubble burst. Given current late-October 2026 market reads—buy-side pushback already forcing whisper numbers down from $2.0T toward $1.35T–$1.50T, post-SpaceX mega-IPO indigestion, and anxiety over hyperscaler CapEx ROI—<strong><code>ANT</code> is highly likely to follow a classic 4-stage "Pop, Bleed, De-Rate, and Restructure" trajectory:</strong>
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 0.74rem; font-weight: 700; color: #38bdf8; text-transform: uppercase;">Phase 1: Roadshow &amp; Debut (Late 2026)</div>
+                    <div style="font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin: 3px 0;">Pricing Trim ($1.35T–$1.5T) &amp; Low-Float Pop</div>
+                    <p style="font-size: 0.81rem; color: #cbd5e1; line-height: 1.42;">Underwriters concession-price the IPO near $1.35T–$1.50T with a tight float (&lt;5%). Scarcity, retail FOMO, and index front-running spark a brief debut pop toward <strong>$1.6T–$1.7T</strong>, mirroring the summer 2026 SpaceX IPO.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 0.74rem; font-weight: 700; color: #eab308; text-transform: uppercase;">Phase 2: Indigestion (H1 2027)</div>
+                    <div style="font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin: 3px 0;">Liquidity Drain &amp; NRR Normalization ($1.1T)</div>
+                    <p style="font-size: 0.81rem; color: #cbd5e1; line-height: 1.42;">Institutional PMs sell liquid AI winners (NVDA, MSFT, META) to fund <code>ANT</code> allocations. As 900% NRR mathematically decelerates toward 180%–220% and 2027 compute commitments jump to $52B/yr, the IPO premium evaporates.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 0.74rem; font-weight: 700; color: #ef4444; text-transform: uppercase;">Phase 3: The Take-or-Pay Wall (H2 2027–2028)</div>
+                    <div style="font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin: 3px 0;">Multiple Compression to $750B–$850B (-45%)</div>
+                    <p style="font-size: 0.81rem; color: #cbd5e1; line-height: 1.42;">Lock-up expirations collide with the $86B/yr 2028 take-or-pay wall. Public markets re-rate <code>ANT</code> from 30x+ hyper-growth to 8.5x enterprise EV/Revenue, driving a <strong>-40% to -50% drawdown</strong> (or <strong>-80%+ to ~$232B</strong> in a full AI bust).</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 0.74rem; font-weight: 700; color: #10b981; text-transform: uppercase;">Phase 4: Post-Reset Recovery (2029–2030+)</div>
+                    <div style="font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin: 3px 0;">Lease Renegotiation &amp; Compounder Floor</div>
+                    <p style="font-size: 0.81rem; color: #cbd5e1; line-height: 1.42;">Protected by its $122B+ cash buffer, Anthropic avoids insolvency, forces AWS, Google, and Broadcom to stretch out take-or-pay minimums, and compounds steadily from its reset $800B base as the dominant B2B AI platform.</p>
+                </div>
+            </div>
+        </div>
+
         <div class="tldr-grid">
             <div class="tldr-item">
                 <h3>1. Two Opposite GAAP Mirages</h3>
@@ -436,35 +472,129 @@ def generate_anthropic_s1_html():
     <!-- TOP KPI CARDS -->
     <div class="kpi-grid">
         <div class="kpi-card">
-            <div class="label">Q2 2026 Annualized Run-Rate</div>
-            <div class="value blue">$46.22B</div>
-            <div class="subtext">$11.56B Q2 rev (+14x YoY in H1 2026)</div>
+            <div class="label">Q3 2026 Annualized Run-Rate (S-1/A)</div>
+            <div class="value blue">$67.82B</div>
+            <div class="subtext">$16.96B Q3 rev (+46.7% QoQ vs +144.2% in Q2)</div>
         </div>
         <div class="kpi-card">
-            <div class="label">Q2 2026 GAAP Operating Profit</div>
-            <div class="value green">+$974M</div>
-            <div class="subtext">8.4% Q2 operating margin (+$3.93B H1 OCF)</div>
+            <div class="label">Q3 Operating Profit Reversal</div>
+            <div class="value red">-$567M</div>
+            <div class="subtext">Swung from +$974M in Q2 due to $5B spot compute</div>
         </div>
         <div class="kpi-card">
             <div class="label">True Compute-Adjusted Margin</div>
-            <div class="value orange">45.1%</div>
-            <div class="subtext">vs. 85.4% accounting GM ($8.95B H1 compute)</div>
+            <div class="value orange">43.4% (9M)</div>
+            <div class="subtext">Compressed from 45.1% (H1) to 41.8% (Q3)</div>
         </div>
         <div class="kpi-card">
-            <div class="label">Pre-IPO Liquid Reserves</div>
-            <div class="value purple">$131.70B</div>
-            <div class="subtext">$112.4B cash + $19.3B short-term securities</div>
+            <div class="label">Sept 30, 2026 Liquid Reserves</div>
+            <div class="value purple">$131.90B</div>
+            <div class="subtext">$95.6B cash + $36.3B securities (+$14.8B revolver)</div>
         </div>
         <div class="kpi-card">
-            <div class="label">Total Infrastructure Commitments</div>
-            <div class="value red">$688.60B</div>
-            <div class="subtext">$587.0B June 30 baseline + subsequent events</div>
+            <div class="label">S-1/A Total Compute Commitments</div>
+            <div class="value red">$895.40B</div>
+            <div class="subtext">$681.6B hard floor + $213.8B conditional ($69.8B 1yr)</div>
         </div>
         <div class="kpi-card">
             <div class="label">Probability-Weighted Fair Value</div>
             <div class="value orange">$1,014.1B</div>
-            <div class="subtext">-32.4% downside vs. $1.5T IPO target</div>
+            <div class="subtext">-32.4% downside vs. $1.5T IPO midpoint target</div>
         </div>
+    </div>
+
+    <!-- S-1/A AMENDMENT NO. 1 (NOV 2, 2026) RE-ANALYSIS SECTION -->
+    <div class="section" style="border: 2px solid #f97316; background: linear-gradient(145deg, #161e2e 0%, #0f172a 100%);">
+        <h2>🚨 Form S-1/A Update (Filed Nov 2, 2026): Procedural Normality vs. Fundamental Shockwaves</h2>
+        <p class="desc">
+            On <strong>November 2, 2026</strong>—just seven days after its initial October 26 S-1 filing—Anthropic filed <strong>Amendment No. 1 (Form S-1/A, Reg. No. 333-299633)</strong> to incorporate unaudited Q3 2026 financial statements (nine months ended September 30, 2026). While <strong>filing an S-1/A is 100% standard and legally required under SEC Regulation S-X Rule 3-12</strong> (financial statement staleness rules ahead of a mid-November roadshow), <strong>the numbers inside Amendment No. 1 materially validate our core bear-case warnings</strong>.
+        </p>
+
+        <div class="tldr-grid" style="margin-bottom: 18px;">
+            <div class="tldr-item" style="border-left: 4px solid #38bdf8;">
+                <h3>1. Why Updating the S-1 Is Normal (Rule 3-12)</h3>
+                <p>Every IPO candidate files 2 to 4 <code>S-1/A</code> amendments before pricing. Because Q3 ended Sept 30, Goldman Sachs and Morgan Stanley could not launch the November roadshow on stale June 30 numbers. A second <code>S-1/A</code> will follow in mid-November to fill in the currently blank share count and IPO price range ahead of a pre-Thanksgiving debut.</p>
+            </div>
+            <div class="tldr-item" style="border-left: 4px solid #eab308;">
+                <h3>2. QoQ Growth Decelerated 3x (+144% &rarr; +46.7%)</h3>
+                <p>Q3 2026 revenue reached an extraordinary <strong>$16,956M ($67.8B annualized run-rate; $33,242M for 9M 2026)</strong>. Yet sequential quarterly growth slowed sharply from <strong>+131.9% (Q1) and +144.2% (Q2) down to +46.7% (Q3)</strong>—the first empirical proof that 900% NRR cannot defy the law of large numbers past a $50B+ base.</p>
+            </div>
+            <div class="tldr-item" style="border-left: 4px solid #ef4444;">
+                <h3>3. Q3 Operating Profit Reversal (+$974M &rarr; -$567M)</h3>
+                <p>Despite adding +$5.40B in sequential Q3 revenue, Anthropic swung from a <strong>+$974M operating profit in Q2 back to a -$567M operating loss in Q3</strong> (-$1,260M for 9M 2026). Why? Q3 compute expenses hit <strong>$9,863M (58.2% of revenue)</strong> as Anthropic paid <strong>~$5.0B in high-priced short-term compute</strong> to meet demand, compressing true compute-adjusted gross margin to <strong>41.8%</strong>.</p>
+            </div>
+            <div class="tldr-item" style="border-left: 4px solid #a855f7;">
+                <h3>4. Commitments Exploded to $895.4B (+$150B–$175B Variable)</h3>
+                <p>Total signed purchase commitments and uncommenced leases jumped from $688.6B in the initial S-1 to <strong>$895.4B in the S-1/A</strong> ($69.8B due in the next 12 months; $447.5B through 2030). Critically, <strong>$213.8B has conditional/termination rights</strong> before commencement, leaving a <strong>$681.6B hard non-cancelable floor</strong> (nearly identical to our original $688.6B model).</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric / Disclosure Item</th>
+                    <th class="align-right">Initial Form S-1 (Oct 26, 2026 | H1 / Q2)</th>
+                    <th class="align-right">Amended Form S-1/A (Nov 2, 2026 | 9M / Q3)</th>
+                    <th>Analytical Takeaway &amp; Impact on Thesis</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Latest Quarterly Revenue &amp; QoQ Growth</strong></td>
+                    <td class="align-right">$11,555M (Q2: +144.2% QoQ)</td>
+                    <td class="align-right" style="color: var(--accent-blue); font-weight: 700;">$16,956M (Q3: +46.7% QoQ)</td>
+                    <td>Annualized run-rate hits $67.82B, but sequential growth rate decelerated by nearly 100 percentage points.</td>
+                </tr>
+                <tr>
+                    <td><strong>Cumulative 2026 YTD Revenue</strong></td>
+                    <td class="align-right">$16,286M (6M Ended June 30)</td>
+                    <td class="align-right">$33,242M (9M Ended Sept 30)</td>
+                    <td>79.1% Usage/API ($26.3B) vs. 20.9% Subscriptions ($6.94B); puts FY2026 on track for ~$52B–$54B.</td>
+                </tr>
+                <tr>
+                    <td><strong>Quarterly GAAP Operating Income / (Loss)</strong></td>
+                    <td class="align-right" style="color: var(--accent-green); font-weight: 700;">+$974M (+8.4% Q2 Margin)</td>
+                    <td class="align-right" style="color: var(--accent-red); font-weight: 700;">-$567M (-3.3% Q3 Margin)</td>
+                    <td>Shatters the "linear software operating leverage" bull narrative; $5.0B in short-term compute wiped out Q3 profits.</td>
+                </tr>
+                <tr>
+                    <td><strong>True Compute-Adjusted Gross Margin</strong></td>
+                    <td class="align-right">45.1% ($8,945M H1 Compute)</td>
+                    <td class="align-right" style="color: var(--accent-orange); font-weight: 700;">41.8% in Q3 / 43.4% in 9M ($18,808M)</td>
+                    <td>Accounting GM stayed at 85.5% ($4,812M COGS), but R&amp;D surged to $19,240M ($9.50B in Q3 alone).</td>
+                </tr>
+                <tr>
+                    <td><strong>Quarterly Personnel &amp; SBC Expense</strong></td>
+                    <td class="align-right">$3,152M in H1 (6 Months)</td>
+                    <td class="align-right">$1,711M in Q3 ($4,863M in 9M)</td>
+                    <td>~$322k/employee in Q3 alone across ~5,300 staff ($1.1B Q3 SBC) to defend talent against hyperscaler poaching.</td>
+                </tr>
+                <tr>
+                    <td><strong>YTD GAAP Net Loss vs. Non-Cash FV Marks</strong></td>
+                    <td class="align-right">-$80,748M (-$72.4B FV Mark)</td>
+                    <td class="align-right" style="color: var(--accent-red);">-$104,038M (-$94.3B FV Mark)</td>
+                    <td>Q3 added -$23.29B in net loss driven by another -$21.9B upward mark on convertible notes/SAFEs.</td>
+                </tr>
+                <tr>
+                    <td><strong>YTD Operating Cash Flow &amp; Free Cash Flow</strong></td>
+                    <td class="align-right">+$3,929M OCF (H1)</td>
+                    <td class="align-right" style="color: var(--accent-green); font-weight: 700;">+$6,569M OCF / +$5,644M FCF (9M)</td>
+                    <td>Core operations generated +$2.64B OCF in Q3 despite GAAP operating loss (due to $1.1B non-cash SBC).</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Liquid Cash &amp; Marketable Securities</strong></td>
+                    <td class="align-right">$131.7B ($112.4B Cash + $19.3B Sec)</td>
+                    <td class="align-right" style="color: var(--accent-purple); font-weight: 700;">$131.9B ($95.6B Cash + $36.3B Sec)</td>
+                    <td>Plus $14.8B undrawn credit facility = $146.7B total liquidity pool before a rumored $80B–$100B IPO raise.</td>
+                </tr>
+                <tr style="background: rgba(239, 68, 68, 0.12); font-weight: bold;">
+                    <td><strong>Total Compute &amp; Infrastructure Commitments</strong></td>
+                    <td class="align-right">$587.0B ($688.6B w/ Post-Q2)</td>
+                    <td class="align-right" style="color: var(--accent-red); font-size: 1.02rem;">$895.4B (+$150B–$175B Variable TPU)</td>
+                    <td>$69.8B due in next 12M; $447.5B by 2030; $213.8B terminable/conditional &rarr; <strong>$681.6B hard non-cancelable floor</strong>.</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 
     <!-- INTERACTIVE TAKE-OR-PAY & VALUATION STRESS TESTER -->
@@ -1025,16 +1155,16 @@ def generate_anthropic_s1_html():
     window.addEventListener('DOMContentLoaded', () => {{
         updateAnthropicSimulator();
 
-        // Chart 1: Quarterly Revenue Trajectory
+        // Chart 1: Quarterly Revenue Trajectory (Updated with Q3 2026 S-1/A)
         new Chart(document.getElementById('quarterlyTrajectoryChart'), {{
             type: 'bar',
             data: {{
-                labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026'],
+                labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026 (+$974M OpInc)', 'Q3 2026 (-$567M OpLoss)'],
                 datasets: [
                     {{
                         label: 'Quarterly Revenue ($ Millions)',
-                        data: [376, 787, 1382, 2040, 4731, 11555],
-                        backgroundColor: ['#38bdf8', '#38bdf8', '#38bdf8', '#38bdf8', '#818cf8', '#10b981'],
+                        data: [376, 787, 1382, 2040, 4731, 11555, 16956],
+                        backgroundColor: ['#38bdf8', '#38bdf8', '#38bdf8', '#38bdf8', '#818cf8', '#10b981', '#f97316'],
                         borderRadius: 4
                     }}
                 ]

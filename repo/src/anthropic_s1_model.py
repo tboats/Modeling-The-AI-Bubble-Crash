@@ -126,14 +126,85 @@ class AnthropicS1Model:
             },
         }
 
+    def reconcile_s1a_november_amendment(self) -> Dict[str, Any]:
+        """
+        Reconciles the Form S-1/A (Amendment No. 1, filed November 2, 2026) 9M 2026 and Q3 2026
+        financial results against the initial October 26, 2026 Form S-1 (H1 2026).
+        Highlights Q3 QoQ revenue deceleration (+144.2% -> +46.7%), the Q3 swing back to a
+        -$567M operating loss driven by $5.0B in short-term surge compute, and the expansion of
+        aggregate infrastructure commitments from $688.6B to $895.4B.
+        """
+        h1_26 = self.s1_data["half_year_comparison_millions"]["H1_2026"]
+        m9_26 = self.s1_data["nine_month_s1a_update_millions"]["9M_2026"]
+        q1_26 = self.s1_data["quarterly_revenue_trajectory_millions"]["Q1_2026"]
+        q2_26 = self.s1_data["quarterly_revenue_trajectory_millions"]["Q2_2026"]
+        q3_26 = self.s1_data["quarterly_revenue_trajectory_millions"]["Q3_2026"]
+        bs_q3 = self.s1_data["balance_sheet_sept_30_2026_millions"]
+        s1a_comm = self.s1_data["compute_and_infrastructure_commitments_billions"][
+            "as_of_s1a_november_2_2026"
+        ]
+
+        q2_qoq = (q2_26["revenue"] - q1_26["revenue"]) / q1_26["revenue"]
+        q3_qoq = (q3_26["revenue"] - q2_26["revenue"]) / q2_26["revenue"]
+
+        # True compute-adjusted gross margin in H1 vs Q3 vs 9M
+        h1_comp_adj_gm = (
+            h1_26["total_revenue"]
+            - h1_26["nature_of_expense_breakdown"]["compute_and_infrastructure"]
+        ) / h1_26["total_revenue"]
+        q3_comp_adj_gm = (
+            q3_26["revenue"] - q3_26["compute_and_infrastructure"]
+        ) / q3_26["revenue"]
+        m9_comp_adj_gm = (
+            m9_26["total_revenue"]
+            - m9_26["nature_of_expense_breakdown"]["compute_and_infrastructure"]
+        ) / m9_26["total_revenue"]
+
+        m9_accounting_gm = (
+            m9_26["total_revenue"]
+            - m9_26["functional_expense_breakdown_note8"]["cost_of_revenue_inference"]
+        ) / m9_26["total_revenue"]
+
+        return {
+            "amendment_date": "2026-11-02",
+            "q3_2026_revenue_millions": q3_26["revenue"],
+            "q3_2026_annualized_run_rate_millions": q3_26["annualized_revenue_run_rate"],
+            "m9_2026_revenue_millions": m9_26["total_revenue"],
+            "q2_2026_qoq_growth_pct": round(q2_qoq, 4),
+            "q3_2026_qoq_growth_pct": round(q3_qoq, 4),
+            "qoq_deceleration_bps": round((q3_qoq - q2_qoq) * 10000, 1),
+            "q2_2026_operating_income_millions": q2_26["operating_income"],
+            "q3_2026_operating_loss_millions": q3_26["operating_income"],
+            "m9_2026_operating_loss_millions": m9_26["operating_loss"],
+            "q3_2026_short_term_surge_compute_millions": q3_26[
+                "short_term_surge_compute_spend"
+            ],
+            "h1_2026_compute_adjusted_gm_pct": round(h1_comp_adj_gm, 4),
+            "q3_2026_compute_adjusted_gm_pct": round(q3_comp_adj_gm, 4),
+            "m9_2026_compute_adjusted_gm_pct": round(m9_comp_adj_gm, 4),
+            "m9_2026_accounting_gm_pct": round(m9_accounting_gm, 4),
+            "m9_2026_gaap_net_loss_millions": m9_26["net_loss"],
+            "m9_2026_non_cash_fv_loss_millions": m9_26[
+                "non_cash_convertible_note_and_derivative_fv_loss"
+            ],
+            "m9_2026_operating_cash_flow_millions": m9_26["operating_cash_flow"],
+            "m9_2026_free_cash_flow_millions": m9_26["free_cash_flow"],
+            "sept_30_2026_liquid_reserves_millions": bs_q3["total_liquid_reserves"],
+            "sept_30_2026_total_liquidity_with_revolver_millions": bs_q3[
+                "total_liquidity_pool_including_revolver"
+            ],
+            "s1a_commitments_billions": s1a_comm,
+        }
+
     def get_commitments_summary(self) -> Dict[str, Any]:
         """
-        Aggregates June 30, 2026 baseline commitments ($587.0B) and post-June 30 subsequent
-        event counterparty obligations ($688.6B).
+        Aggregates June 30, 2026 baseline commitments ($587.0B), post-June 30 subsequent
+        event counterparty obligations ($688.6B), and the Nov 2, 2026 S-1/A updated total ($895.4B).
         """
         comm = self.s1_data["compute_and_infrastructure_commitments_billions"]
         baseline = comm["as_of_june_30_2026"]
         counterparties = comm["counterparty_breakdown_including_subsequent_events"]
+        s1a_nov2 = comm.get("as_of_s1a_november_2_2026", {})
 
         total_with_subsequent = sum(c["total_committed_billions"] for c in counterparties)
         return {
@@ -143,6 +214,21 @@ class AnthropicS1Model:
                 "uncommenced_compute_and_datacenter_leases"
             ],
             "total_including_subsequent_events_billions": round(total_with_subsequent, 2),
+            "s1a_november_2_2026_total_billions": s1a_nov2.get(
+                "total_aggregate_committed_spend_billions", 895.4
+            ),
+            "s1a_due_within_12_months_billions": s1a_nov2.get(
+                "due_within_12_months_billions", 69.8
+            ),
+            "s1a_through_2030_billions": s1a_nov2.get(
+                "incurred_through_dec_31_2030_billions", 447.5
+            ),
+            "s1a_terminable_or_conditional_billions": s1a_nov2.get(
+                "conditional_or_terminable_prior_to_commencement_billions", 213.8
+            ),
+            "s1a_hard_non_cancelable_billions": s1a_nov2.get(
+                "hard_non_cancelable_floor_billions", 681.6
+            ),
             "counterparties": counterparties,
             "annual_schedule_billions": comm["estimated_annual_take_or_pay_schedule_billions"],
         }
