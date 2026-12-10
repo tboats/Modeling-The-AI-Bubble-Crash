@@ -2,53 +2,54 @@
   "metadata": {
     "title": "AI Bubble Crash Monitor",
     "subtitle": "Live Stoplight Tracking & Regime Risk Assessment vs. First-Principles Crash Model",
-    "as_of_date": "2026-12-06",
-    "as_of_display": "Dec 6, 2026 (Close Dec 4)",
+    "as_of_date": "2026-12-09",
+    "as_of_display": "Dec 9, 2026",
     "cycle_peak_date": "2026-10-06",
-    "weeks_since_peak": 8.4,
-    "months_since_peak": 1.94
+    "weeks_since_peak": 9.1,
+    "months_since_peak": 2.1
   },
   "market_benchmark": {
     "spx_peak_high": 7844.52,
     "spx_peak_close": 7818.93,
-    "spx_current_close": 7297.07,
+    "spx_current_close": 7258.07,
     "spx_2mo_low": 6882.66,
     "ndx_peak_high": 27722.75,
-    "ndx_current_close": 24186.78,
+    "ndx_current_close": 24063.38,
     "ndx_2mo_low": 22513.01,
     "core_pce_yoy_pct": 3.3,
     "q3_gdp_annualized_pct": 4.3,
     "nov_payrolls_k": -6,
-    "unemployment_rate_pct": 4.0
+    "unemployment_rate_pct": 4.0,
+    "fed_funds_range": "4.00%–4.25%"
   },
   "regime_assessment": {
-    "overall_status": "ELEVATED WATCH",
-    "headline": "OpenAI Revenue Stall + Payrolls Contraction + NVDA 10-Q Delay",
-    "current_phase": "Stage 1.8 — Monetization Cracks & Governance Risk (Approaching Inflection)",
-    "earnings_bust_probability_pct": 48,
-    "valuation_reset_probability_pct": 52,
-    "probability_delta_3w": "+33 pts vs. Oct Peak",
-    "narrative": "While Meta-backed IG project debt ($4.3B–$4.5B Dalton deal) cleared with >$10B demand, fundamental cracks widened sharply: WSJ reported OpenAI ARR stalled at $50B (~20% below Q4 target), US Nov payrolls contracted -6k, and Nvidia delayed its 10-Q disclosing material internal control weaknesses."
+    "overall_status": "ACTIVE WARNING",
+    "headline": "Fed Hikes Into -6k Payrolls • ORCL >400 bps • Nscale Halts 1.35 GW Campus",
+    "current_phase": "Stage 2.1 — Credit-Forced Buildout Pause & Monetary Vice",
+    "earnings_bust_probability_pct": 55,
+    "valuation_reset_probability_pct": 45,
+    "probability_delta_3w": "+40 pts vs. Oct Peak",
+    "narrative": "Today brought three converging shocks: (1) FOMC hiked 12–0 to 4.00%–4.25% into -6k payrolls; (2) Oracle 5Y CDS breached 400 bps; and (3) Nscale paused construction on its $30B+, 1.35 GW West Virginia campus (Microsoft/Anthropic) after Nvidia-backed project financing stalled—validating our Credit-First Inversion thesis."
   },
   "signposts": [
     {
       "id": "capex_guidance",
       "number": 1,
-      "name": "Hyperscaler CapEx Guidance",
+      "name": "Hyperscaler CapEx & Physical Builds",
       "role": "The Fundamental Spark",
-      "status": "green",
-      "status_label": "GREEN — UNCHANGED, MONETIZATION CRACK",
+      "status": "amber",
+      "status_label": "AMBER — FIRST FLAGSHIP BUILD PAUSE",
       "weight": 0.35,
-      "score": 35,
-      "trend": "pressured",
-      "trend_label": "OpenAI Miss Tests ROI",
+      "score": 42,
+      "trend": "deteriorating",
+      "trend_label": "Nscale WV Paused / ORCL Dec 14",
       "key_readings": [
-        "No Big-4 2027 CapEx cuts yet (2026 tracking $720B–$740B; 2027 proj. $1.4T–$1.7T)",
-        "WSJ: OpenAI ARR stalled at ~$50B (~20% below Q4 target) on tepid GPT-6.2 demand",
-        "Directly validates our model's Labor Monetization Ceiling (-$163B/yr carrying deficit)",
-        "Oracle fell -9.44% Fri (-42.9% off peak) on heavy OpenAI backlog dependency"
+        "Dec 9: Nscale halted work on 2,250-acre Monarch WV campus ($45B Anthropic / 1.35 GW MSFT Vera Rubin)",
+        "MSFT slid -3.98% Wed (-18.1% off peak); ORCL near 3-yr low (-53.2% off Jun peak) ahead of Dec 14 Q2",
+        "WSJ: OpenAI ARR stalled at ~$50B (~20% below Q4 target), validating Labor Monetization Ceiling",
+        "No formal Big-4 2027 CapEx budget cut yet (2026 ~$720B–$740B), keeping score at 42 vs. full Red"
       ],
-      "flip_trigger": "Turns AMBER/RED if any Big-4 announces a 'digestion pause' or cuts 2027 CapEx growth below +10%."
+      "flip_trigger": "Turns RED (>70) if Oracle (Dec 14) or any Big-4 cuts 2027 CapEx growth or Nscale Q1 financing fails."
     },
     {
       "id": "supply_chain_bullwhip",
@@ -56,18 +57,18 @@
       "name": "Silicon Order Book & Bullwhip",
       "role": "The Earnings Amplifier",
       "status": "green",
-      "status_label": "GREEN — GOVERNANCE SHOCK, ORDERS INTACT",
+      "status_label": "GREEN — CONTROLS CRISIS, BUILD DELAYS",
       "weight": 0.30,
-      "score": 25,
-      "trend": "volatile",
-      "trend_label": "SOX -6.4% / NVDA NT 10-Q",
+      "score": 35,
+      "trend": "pressured",
+      "trend_label": "No Restatement / Vera Rubin Timing",
       "key_readings": [
-        "Physical TSMC CoWoS & HBM4 order books remain booked with no major deferrals reported",
-        "NVDA missed Dec 4 SEC 10-Q deadline (Form NT 10-Q due Dec 9) citing material control weaknesses",
-        "SOX tumbled -6.40% Friday; NVDA -7.81% (-43.0% off peak), AMD -8.01%, AVGO -7.82%",
-        "Board probe & Senate Banking testimony keep governance risk premium elevated"
+        "Dec 9 10-Q: NO GAAP financial restatement (MU +11.11% on CHIPS buybacks; NVDA +2.28%, -45.4% off peak)",
+        "PwC & NVDA withdrew reliance on FY26 ICFR ('tone at top' / hotline failures); DOJ/SEC/grand jury probes",
+        "Nscale West Virginia pause pushes back a 1.35 GW Vera Rubin GPU deployment until Q1+ 2027 funding closes",
+        "Physical TSMC CoWoS & HBM4 upstream wafer allocations remain booked without mass cancellations"
       ],
-      "flip_trigger": "Turns AMBER/RED if hyperscalers defer TSMC CoWoS wafers or cancel HBM4 allocations at SK Hynix/Micron."
+      "flip_trigger": "Turns AMBER/RED if hyperscalers defer TSMC CoWoS wafers or export-control probes restrict shipments."
     },
     {
       "id": "credit_spreads",
@@ -75,107 +76,107 @@
       "name": "Credit Spreads & Neocloud Stress",
       "role": "The Contagion Pipe",
       "status": "red",
-      "status_label": "RED — BIFURCATED DISTRESS",
+      "status_label": "RED — ORCL >400 BPS & NSCALE FREEZE",
       "weight": 0.25,
-      "score": 78,
-      "trend": "bifurcated",
-      "trend_label": "IG Clears; Unsecured Distressed",
+      "score": 88,
+      "trend": "worsening",
+      "trend_label": "NVDA Backstop Bottleneck Hit",
       "key_readings": [
-        "Positive Relief: $4.3B–$4.5B CoreWeave Dalton loan (Meta IG-backed) drew >$10B orders at ~7%–7.5%",
-        "CoreWeave equity still sank -12.23% Fri; unsecured 5Y CDS stays distressed (1,300–1,500 bps)",
-        "Oracle 5Y CDS >350 bps (~356 bps) pricing junk risk despite heavy OpenAI contract backlog",
-        "Nvidia 5Y CDS crossed 100 bps on circular-financing & $118B guarantee scrutiny"
+        "Nscale paused WV site over stalled $30B+ debt & Nvidia guarantee talks; axed $1.65B Anyscale buy & delayed IPO",
+        "Oracle 5Y CDS breached 400 bps by Dec 9 (~30% implied 5Y default prob) ahead of Dec 14 earnings",
+        "CoreWeave 5Y CDS remains distressed at 1,230–1,310+ bps (~65%–68% implied default prob)",
+        "Today's +25 bps Fed hike tightens refinancing terms across $450B projected 2027 tech debt"
       ],
-      "flip_trigger": "Escalates to 95+ if bank warehouse lines freeze or IG hyperscaler debt spreads widen sharply."
+      "flip_trigger": "Escalates to 95+ if Oracle Dec 14 earnings trigger junk-downgrade fears or bank warehouse lines freeze."
     },
     {
       "id": "macro_valuation",
       "number": 4,
       "name": "Equity De-Rating & Macro Rates",
       "role": "The Sentiment & Liquidity Vice",
-      "status": "amber",
-      "status_label": "AMBER — GROWTH SCARE & DE-RATING",
+      "status": "red",
+      "status_label": "RED — FED HIKE + HAWKISH 2027 DOTS",
       "weight": 0.10,
-      "score": 65,
+      "score": 78,
       "trend": "deteriorating",
-      "trend_label": "-6k Payrolls / Sticky PCE",
+      "trend_label": "FOMC 4.00%–4.25% (+25 bps)",
       "key_readings": [
-        "Nov BLS Payrolls contracted -6,000 jobs (vs. +86k–90k est.) with -78k prior revisions",
-        "S&P 500 -1.47% Fri to 7,297.07 (-7.0% off peak); Nasdaq -2.37% to 24,186.78 (-12.8%)",
-        "MSFT slid -3.66% Fri (-19.5% off peak) joining GOOGL (-21.6%) and META (-19.8%)",
-        "Macro policy caught between negative job growth (-6k) and sticky Core PCE (3.3% YoY)"
+        "Dec 9 FOMC voted 12–0 to HIKE +25 bps to 4.00%–4.25% (2nd hike of 2026) & signaled more 2027 hikes",
+        "Tightening directly into Nov BLS Payrolls contraction (-6,000 jobs; 3M avg cooled to +47k)",
+        "S&P 500 erased -1.4% intraday Fed drop to close flat at 7,258.07 (-7.5% off peak); MSFT -3.98% today",
+        "Higher risk-free discount rates directly compress stretched forward AI multiples"
       ],
-      "flip_trigger": "Turns RED if consecutive negative payrolls confirm recession or SPX breaks below 6,800 (-13.3%)."
+      "flip_trigger": "Already RED — stays elevated above 75 until Fed pauses/cuts or inflation cools cleanly below 2.5%."
     }
   ],
   "transmission_pipeline": [
     {
       "step": 1,
-      "title": "Credit & Monetization Crack",
+      "title": "Credit & Backstop Freeze",
       "status": "red",
-      "badge": "ACTIVE (RED)",
-      "summary": "CRWV CDS 1,300–1,500 bps, ORCL >350 bps; OpenAI ARR stalled at $50B (-20% vs. Q4 goal)."
+      "badge": "ACTIVE (2 REDS)",
+      "summary": "Fed hiked to 4.00%–4.25%; ORCL CDS >400 bps; Nscale $30B+ WV financing/NVDA backstop stalled."
     },
     {
       "step": 2,
-      "title": "CapEx Retrenchment",
-      "status": "green",
-      "badge": "HOLDING (WATCH)",
-      "summary": "Meta-backed IG Dalton debt ($4.3B–$4.5B) cleared easily; Big-4 cuts not announced yet."
+      "title": "CapEx & Build Slowdown",
+      "status": "amber",
+      "badge": "FIRST PAUSE (AMBER)",
+      "summary": "Nscale paused 1.35 GW WV build (MSFT/Anthropic); Oracle Dec 14 Q2 is next CapEx test."
     },
     {
       "step": 3,
       "title": "Chip Bullwhip EPS Shock",
       "status": "green",
-      "badge": "DORMANT (GREEN)",
-      "summary": "CoWoS/HBM4 physical orders intact; SOX -6.4% drop is P/E + NVDA 10-Q governance shock."
+      "badge": "CONTROLS / TIMING",
+      "summary": "CoWoS/HBM4 booked & no 10-Q restatement, but NVDA FY26 ICFR withdrawn + WV Rubin delayed."
     },
     {
       "step": 4,
       "title": "Macro & Bank Contagion",
       "status": "amber",
-      "badge": "EARLY MACRO CRACK",
-      "summary": "Nov payrolls flipped negative (-6,000 jobs); awaiting bank warehouse/CMBS spillover."
+      "badge": "STAGFLATION VICE",
+      "summary": "Negative Nov payrolls (-6k) + Fed 2027 hike bias threaten leveraged CRE/warehouse credit."
     }
   ],
   "cohort_telemetry": [
     {
       "name": "Neoclouds (CRWV)",
       "ticker": "CRWV",
-      "peak_price": 104.59,
-      "current_price": 47.94,
+      "peak_price": 122.00,
+      "current_price": 46.94,
       "trough_low": 37.40,
-      "actual_drawdown_pct": -54.2,
-      "intraday_low_pct": -64.2,
+      "actual_drawdown_pct": -61.5,
+      "intraday_low_pct": -69.3,
       "model_full_bust_pct": -75.0,
-      "note": "Dropped -12.23% Fri despite Dalton loan syndication; unsecured CDS 1,300–1,500 bps."
+      "note": "Closed $46.94 (+4.61% Wed); down -61.5% off Jun 17 $122 cycle peak; CDS 1,230–1,310+ bps."
     },
     {
       "name": "Cohort 1: Silicon (NVDA / AMD / MU)",
       "ticker": "NVDA / AMD / MU",
-      "actual_drawdown_pct": -36.3,
-      "intraday_low_pct": -47.7,
+      "actual_drawdown_pct": -40.0,
+      "intraday_low_pct": -49.6,
       "model_full_bust_pct": -86.5,
-      "note": "NVDA -43.0% (NT 10-Q delay), AMD -31.5%, MU -34.4% (SOX -6.40% Fri)."
+      "note": "NVDA -45.4% (10-Q no restatement), AMD -33.5%, MU -41.1% (+11.1% Wed on buybacks)."
     },
     {
       "name": "Cohort 2: Hyperscalers (GOOGL/META/MSFT/AMZN)",
       "ticker": "Big-4 Average",
-      "actual_drawdown_pct": -17.1,
-      "intraday_low_pct": -23.3,
+      "actual_drawdown_pct": -17.9,
+      "intraday_low_pct": -25.1,
       "model_full_bust_pct": -46.9,
-      "note": "GOOGL -21.6%, META -19.8%, MSFT -19.5%, AMZN -7.6% (ORCL -42.9%)."
+      "note": "GOOGL -26.5%, MSFT -18.1% (-3.98% Wed), META -16.5%, AMZN -10.3% (ORCL -53.2%)."
     },
     {
       "name": "S&P 500 Benchmark (^GSPC)",
       "ticker": "^GSPC",
       "peak_price": 7844.52,
-      "current_price": 7297.07,
+      "current_price": 7258.07,
       "trough_low": 6882.66,
-      "actual_drawdown_pct": -7.0,
+      "actual_drawdown_pct": -7.5,
       "intraday_low_pct": -12.3,
       "model_full_bust_pct": -40.1,
-      "note": "Fell -1.47% Fri on OpenAI revenue miss & -6k payrolls; defensive staples cushioning."
+      "note": "Erased -1.4% FOMC hike drop to finish flat 7,258.07 (+0.01% Wed); tracking early cone."
     }
   ],
   "trajectory_comparison": {
@@ -188,7 +189,8 @@
       {"date": "2026-11-05", "label": "Nov 5 Rout", "close_pct": -6.3, "intraday_low_pct": -6.3},
       {"date": "2026-11-25", "label": "Nov 25 Close", "close_pct": -8.4, "intraday_low_pct": -12.3},
       {"date": "2026-11-27", "label": "Nov 27 Black Friday", "close_pct": -7.0, "intraday_low_pct": -7.0},
-      {"date": "2026-12-04", "label": "Dec 4 Close", "close_pct": -7.0, "intraday_low_pct": -7.0}
+      {"date": "2026-12-04", "label": "Dec 4 Close", "close_pct": -7.0, "intraday_low_pct": -7.0},
+      {"date": "2026-12-09", "label": "Dec 9 FOMC / 10-Q", "close_pct": -7.5, "intraday_low_pct": -7.5}
     ]
   },
   "history_log": [
@@ -256,23 +258,36 @@
       "composite_score": 46,
       "bust_prob_pct": 48,
       "takeaway": "Meta-backed Dalton loan ($4.3B–$4.5B) drew >$10B demand, but WSJ OpenAI ARR stall ($50B, -20% vs Q4 goal), NVDA 10-Q delay & -6k US payrolls drove SOX -6.4%."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "FOMC Hike, ORCL >400, NVDA 10-Q & Nscale WV Pause",
+      "spx_level": 7258.07,
+      "spx_drawdown_pct": -7.5,
+      "capex_light": "amber",
+      "supply_light": "green",
+      "credit_light": "red",
+      "macro_light": "red",
+      "composite_score": 55,
+      "bust_prob_pct": 55,
+      "takeaway": "FOMC hiked +25 bps (Signpost 4 Red); ORCL CDS >400 bps; Nscale halted 1.35 GW/$30B+ WV site on stalled NVDA backstop (Signpost 1 Amber); NVDA withdrew FY26 ICFR reliance."
     }
   ],
   "next_30d_watchlist": [
     {
-      "window": "By Dec 9, 2026",
-      "catalyst": "Nvidia Q3 FY27 Form 10-Q Filing Deadline (5-Day Grace Period)",
-      "watch_for": "Details on the disclosed 'material weaknesses' in internal financial controls & board conduct probe—any restatement or audit delay triggers sharp Silicon multiple shock."
+      "window": "Mon, Dec 14, 2026 (After Close)",
+      "catalyst": "Oracle Q2 FY27 Earnings & CapEx / OpenAI Backlog Guidance",
+      "watch_for": "With ORCL 5Y CDS >400 bps and stock near 3-year lows, any CapEx pause or cash-burn widening tests Signpost 1 (Green -> Amber/Red) and junk-downgrade risk."
     },
     {
-      "window": "Mid-December 2026",
-      "catalyst": "December FOMC Rate Decision (Post -6k Payrolls & 3.3% Core PCE)",
-      "watch_for": "How the Fed navigates negative November job growth against sticky inflation; hawkish hold tightens refinancing pressure on high-yield AI debt."
+      "window": "Late Dec 2026",
+      "catalyst": "High-Grade Tech Credit & Repo Reaction to 4.00%–4.25% Fed Funds",
+      "watch_for": "Whether the hawkish 2027 FOMC dot plot widens spreads on Big-4 corporate bonds ahead of their projected $450B 2027 debt wave."
     },
     {
-      "window": "Jan–Feb 2027 (Q4 Earnings)",
-      "catalyst": "Hyperscaler 2027 CapEx Guidance Post-OpenAI Revenue Miss",
-      "watch_for": "Whether OpenAI's $50B ARR plateau leads Oracle, Microsoft, or peers to slow 2027 buildout pacing—turning Signpost 1 Amber/Red."
+      "window": "Jan 8, 2027 & Q4 Earnings",
+      "catalyst": "December US Payrolls + Big-4 2027 CapEx & TSMC CoWoS Check",
+      "watch_for": "A second negative payroll print (after Nov -6k) or any Big-4 CapEx moderation confirms the transition from valuation reset to earnings waterfall."
     }
   ],
   "cds_history": {
@@ -291,7 +306,8 @@
       {"date": "2026-09-25", "label": "Sep 25, 2026", "bps": 227.0},
       {"date": "2026-10-15", "label": "Oct 15, 2026", "bps": 288.0},
       {"date": "2026-11-25", "label": "Nov 25, 2026", "bps": 356.0},
-      {"date": "2026-12-04", "label": "Dec 4, 2026 (Record High)", "bps": 384.87}
+      {"date": "2026-12-04", "label": "Dec 4, 2026", "bps": 384.87},
+      {"date": "2026-12-09", "label": "Dec 9, 2026 (>400 bps)", "bps": 400.0}
     ],
     "nvda_5y_cds_bps": [
       {"date": "2026-01-25", "label": "Jan 2026 Low", "bps": 39.0},

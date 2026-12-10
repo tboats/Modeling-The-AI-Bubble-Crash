@@ -29,9 +29,9 @@ def test_build_cds_and_payrolls_series():
     data = load_monitor_status()
     cds = build_cds_series(data["cds_history"])
     assert len(cds["crwv"]) >= 5
-    assert len(cds["orcl"]) >= 7
+    assert len(cds["orcl"]) >= 8
     assert len(cds["nvda"]) >= 6
-    assert cds["orcl"][-1]["y"] == 384.87
+    assert cds["orcl"][-1]["y"] == 400.0
 
     payrolls = build_payrolls_series(data["payrolls_history"], window=12)
     assert len(payrolls["labels"]) == 12
@@ -52,17 +52,18 @@ def test_build_trajectory_series_uses_proportional_linear_months():
     assert 1.5 < actual_x[2] < 1.8  # Nov 25 is ~1.64 months after Oct 6
     assert 1.65 < actual_x[3] < 1.85  # Nov 27 is ~1.71 months after Oct 6
     assert 1.9 < actual_x[4] < 2.05  # Dec 4 is ~1.94 months after Oct 6
+    assert 2.05 < actual_x[5] < 2.2  # Dec 9 is ~2.10 months after Oct 6
 
 
 def test_compute_composite_score_matches_weighted_formula():
     sample = [
-        {"weight": 0.35, "score": 35},
-        {"weight": 0.30, "score": 25},
-        {"weight": 0.25, "score": 78},
-        {"weight": 0.10, "score": 65},
+        {"weight": 0.35, "score": 42},
+        {"weight": 0.30, "score": 35},
+        {"weight": 0.25, "score": 88},
+        {"weight": 0.10, "score": 78},
     ]
-    # 12.25 + 7.5 + 19.5 + 6.5 = 45.75 -> 46
-    assert compute_composite_score(sample) == 46
+    # 14.7 + 10.5 + 22.0 + 7.8 = 55.0 -> 55
+    assert compute_composite_score(sample) == 55
 
 
 def test_generate_monitor_html_contains_expected_sections_and_clean_currency():
@@ -70,8 +71,9 @@ def test_generate_monitor_html_contains_expected_sections_and_clean_currency():
     assert "AI Bubble Crash Monitor" in html
     assert "Regime Probability Split" in html
     assert "Regime Odds" not in html
-    assert "46" in html
-    assert "OpenAI ARR stalled at ~$50B" in html
+    assert "55" in html
+    assert "Nscale halted work" in html
+    assert "4.00%–4.25%" in html
     assert "actualVsModelChart" in html
     assert "cdsHistoryChart" in html
     assert "payrollsHistoryChart" in html

@@ -391,6 +391,14 @@ def generate_monitor_html(
     ndx_low_pct = ((bench["ndx_2mo_low"] / bench["ndx_peak_high"]) - 1.0) * 100.0
 
     gauge_svg = build_risk_gauge_svg(composite_score, regime["overall_status"])
+    if composite_score < 25:
+        headline_color = "#34d399"
+    elif composite_score < 50:
+        headline_color = "#fbbf24"
+    elif composite_score < 75:
+        headline_color = "#fb923c"
+    else:
+        headline_color = "#f87171"
     signpost_cards_html = render_signpost_cards(signposts)
     pipeline_html = render_pipeline_nodes(status["transmission_pipeline"])
     cohort_bars_html = render_cohort_bars(status["cohort_telemetry"])
@@ -967,9 +975,9 @@ def generate_monitor_html(
                 <div class="sub">Peak: {bench['ndx_peak_high']:,.0f} • Low: {bench['ndx_2mo_low']:,.0f} ({ndx_low_pct:.1f}%)</div>
             </div>
             <div class="mini-kpi">
-                <div class="lbl">Macro Backdrop</div>
-                <div class="val" style="color: var(--amber);">Jobs {bench.get('nov_payrolls_k', -6)}k</div>
-                <div class="sub">Core PCE {bench['core_pce_yoy_pct']:.1f}% • GDP {bench['q3_gdp_annualized_pct']:.1f}%</div>
+                <div class="lbl">Macro / Policy</div>
+                <div class="val" style="color: var(--red);">Fed {bench.get('fed_funds_range', '4.00%–4.25%')}</div>
+                <div class="sub">Jobs {bench.get('nov_payrolls_k', -6)}k • Core PCE {bench['core_pce_yoy_pct']:.1f}%</div>
             </div>
         </div>
     </header>
@@ -980,7 +988,7 @@ def generate_monitor_html(
             <div style="width:100%;">
                 <div class="panel-title">Composite Burst Risk Index</div>
                 {gauge_svg}
-                <div class="regime-headline">{regime['headline']}</div>
+                <div class="regime-headline" style="color:{headline_color};">{regime['headline']}</div>
                 <div class="regime-phase">{regime['current_phase']}</div>
             </div>
 
