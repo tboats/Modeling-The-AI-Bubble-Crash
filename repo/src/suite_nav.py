@@ -114,6 +114,8 @@ def get_monitor_summary(data_path: Path | None = None) -> Dict[str, Any]:
         "score": score,
         "bust_prob_pct": data["regime_assessment"]["earnings_bust_probability_pct"],
         "headline": data["regime_assessment"]["headline"],
+        "probability_justification": data["regime_assessment"].get("probability_justification", ""),
+        "latest_mover": data["regime_assessment"].get("latest_mover", ""),
         "lights": {sp["id"]: sp["status"] for sp in signposts},
     }
 
@@ -158,13 +160,24 @@ def render_monitor_callout_banner(docs_prefix: str = "") -> str:
         f'{dot_map.get(lights.get("credit_spreads", "red"), "⚪")} Credit &bull; '
         f'{dot_map.get(lights.get("macro_valuation", "amber"), "⚪")} Macro'
     )
+    why_html = (
+        f'<div style="font-size:0.8rem; color:#cbd5e1; margin-top:4px; line-height:1.45;">'
+        f'<strong style="color:#f87171;">Why {summary["bust_prob_pct"]}% Bust Risk:</strong> {summary["probability_justification"]} '
+        f'<span style="color:#94a3b8;">|</span> <strong style="color:#38bdf8;">Latest Mover:</strong> {summary["latest_mover"]}'
+        "</div>"
+        if summary["probability_justification"]
+        else ""
+    )
     return (
         '<div class="monitor-banner">'
+        '<div style="flex:1; min-width:260px;">'
         f'<div class="monitor-banner-text">'
         f'<strong style="color:#fbbf24;">🚦 Live Monitor ({summary["as_of_display"]}):</strong> '
         f'Composite Risk <strong>{summary["score"]}/100</strong> &bull; '
         f'Earnings-Bust Prob. <strong>{summary["bust_prob_pct"]}%</strong> &bull; '
         f'{light_strip}'
+        "</div>"
+        f"{why_html}"
         "</div>"
         f'<a class="monitor-banner-cta" href="{docs_prefix}ai_bubble_monitor.html">Open Live Crash Monitor &rarr;</a>'
         "</div>"

@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Bubble Crash Monitor — Dec 9, 2026</title>
+    <title>AI Bubble Crash Monitor — Dec 11, 2026</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
     <style>
         :root {
             --bg-canvas: #060a13;
@@ -196,8 +198,90 @@
         .chart-wrap {
             position: relative;
             flex: 1;
-            min-height: 275px;
-            max-height: 315px;
+            min-height: 225px;
+            max-height: 255px;
+        }
+        .mini-prob-section {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .mini-prob-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+        }
+        .mini-prob-title {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #fb923c;
+            font-weight: 700;
+        }
+        .mini-prob-meta {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+        }
+        .mini-prob-wrap {
+            position: relative;
+            height: 125px;
+        }
+        .rationale-strip {
+            background: linear-gradient(90deg, rgba(249, 115, 22, 0.12) 0%, rgba(56, 189, 248, 0.08) 100%);
+            border: 1px solid rgba(249, 115, 22, 0.4);
+            border-left: 4px solid #f97316;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 0.86rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+        .rationale-strip .mover-line {
+            margin-top: 4px;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+        .chart-head-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .chart-head-row .panel-title {
+            margin-bottom: 0;
+        }
+        .zoom-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .zoom-btn {
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+        .zoom-btn:hover, .zoom-btn.active {
+            background: rgba(56, 189, 248, 0.25);
+            border-color: #38bdf8;
+            color: #ffffff;
+        }
+        .zoom-btn.reset {
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            border-color: var(--border);
+        }
+        .zoom-btn.reset:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
         }
 
         /* STOPLIGHT GRID */
@@ -628,7 +712,7 @@
 </head>
 <body>
 <div class="infographic">
-    <nav class="suite-nav"><div class="suite-brand">Modeling the AI Bubble Crash</div><div class="suite-links"><a class="suite-link" href="ai_bubble_burst_report.html">📊 Core Crash Model</a><a class="suite-link active" href="ai_bubble_monitor.html">🚦 Live Crash Monitor<span class="suite-pill-score">55/100 • 55% Bust</span></a><a class="suite-link" href="anthropic_s1_evaluation.html">📄 Anthropic S-1 Audit</a></div></nav>
+    <nav class="suite-nav"><div class="suite-brand">Modeling the AI Bubble Crash</div><div class="suite-links"><a class="suite-link" href="ai_bubble_burst_report.html">📊 Core Crash Model</a><a class="suite-link active" href="ai_bubble_monitor.html">🚦 Live Crash Monitor<span class="suite-pill-score">56/100 • 56% Bust</span></a><a class="suite-link" href="anthropic_s1_evaluation.html">📄 Anthropic S-1 Audit</a></div></nav>
 
     <!-- HEADER BANNER -->
     <header class="banner">
@@ -639,26 +723,37 @@
         <div class="banner-kpis">
             <div class="mini-kpi">
                 <div class="lbl">Snapshot Date</div>
-                <div class="val">Dec 9, 2026</div>
-                <div class="sub">9.1 wks post Oct 6 peak</div>
+                <div class="val">Dec 11, 2026</div>
+                <div class="sub">9.4 wks post Oct 6 peak</div>
             </div>
             <div class="mini-kpi">
                 <div class="lbl">S&amp;P 500 (^GSPC)</div>
-                <div class="val" style="color: var(--cyan);">7,258.07 <span style="font-size:0.82rem; color:#f87171;">(-7.5%)</span></div>
+                <div class="val" style="color: var(--cyan);">7,066.17 <span style="font-size:0.82rem; color:#f87171;">(-9.9%)</span></div>
                 <div class="sub">Peak: 7,845 • Low: 6,883 (-12.3%)</div>
             </div>
             <div class="mini-kpi">
                 <div class="lbl">Nasdaq Composite</div>
-                <div class="val" style="color: var(--amber);">24,063 <span style="font-size:0.82rem; color:#f87171;">(-13.2%)</span></div>
+                <div class="val" style="color: var(--amber);">23,588 <span style="font-size:0.82rem; color:#f87171;">(-14.9%)</span></div>
                 <div class="sub">Peak: 27,723 • Low: 22,513 (-18.8%)</div>
             </div>
             <div class="mini-kpi">
                 <div class="lbl">Macro / Policy</div>
                 <div class="val" style="color: var(--red);">Fed 4.00%–4.25%</div>
-                <div class="sub">Jobs -6k • Core PCE 3.3%</div>
+                <div class="sub">CPI 3.7% • Jobs -6k</div>
             </div>
         </div>
     </header>
+
+    <!-- TOP BUST RISK JUSTIFICATION & LATEST MOVER -->
+    <div class="rationale-strip">
+        <div>
+            <strong style="color:#fb923c;">Why 56% Earnings Bust Probability:</strong>
+            An earnings-driven bust is now slightly more likely than not (56%) because credit stress (ORCL CDS >400 bps) and 4.00%–4.25% Fed tightening are forcing leveraged neoclouds to slash builds, while hyperscaler custom-XPU resilience (AVGO $125B guide) keeps odds from jumping higher.
+        </div>
+        <div class="mover-line">
+            <strong style="color:#38bdf8;">Latest Mover:</strong> Dec 11 (+1 pt to 56%): Bloomberg cut 2027–30 neocloud CapEx 40%–50% & 3.7% CPI hit SPX (-9.9% off peak), partially offset by Broadcom's +8.7% XPU surge.
+        </div>
+    </div>
 
     <!-- HERO ROW: COMPOSITE GAUGE + ACTUAL VS MODEL TRAJECTORY -->
     <section class="hero-grid">
@@ -674,41 +769,60 @@
         <text x="143" y="23" fill="#64748b" font-size="10" font-weight="600">50</text>
         <text x="219" y="53" fill="#64748b" font-size="10" font-weight="600">75</text>
         <text x="252" y="148" fill="#64748b" font-size="10" font-weight="600">100</text>
-        <polygon points="162.8,51.0 161.6,23.5 172.5,25.2" fill="#ffffff"/>
-        <circle cx="165.0" cy="37.2" r="9" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"/>
-        <text x="150" y="114" text-anchor="middle" fill="#fb923c" font-size="38" font-weight="800" style="font-variant-numeric: tabular-nums;">55<tspan font-size="16" fill="#64748b">/100</tspan></text>
+        <polygon points="165.4,51.5 165.0,23.9 175.8,26.0" fill="#ffffff"/>
+        <circle cx="168.0" cy="37.7" r="9" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"/>
+        <text x="150" y="114" text-anchor="middle" fill="#fb923c" font-size="38" font-weight="800" style="font-variant-numeric: tabular-nums;">56<tspan font-size="16" fill="#64748b">/100</tspan></text>
         <text x="150" y="146" text-anchor="middle" fill="#fb923c" font-size="11.5" font-weight="700" letter-spacing="0.09em">ACTIVE WARNING</text>
     </svg>
     
-                <div class="regime-headline" style="color:#fb923c;">Fed Hikes Into -6k Payrolls • ORCL >400 bps • Nscale Halts 1.35 GW Campus</div>
-                <div class="regime-phase">Stage 2.1 — Credit-Forced Buildout Pause & Monetary Vice</div>
+                <div class="regime-headline" style="color:#fb923c;">S&P -9.9% on 3.7% CPI & Neocloud CapEx Cuts; AVGO $125B Holds Silicon</div>
+                <div class="regime-phase">Stage 2.2 — Two-Track Fracture (Neocloud Bust vs. Hyperscaler XPU)</div>
             </div>
 
             <div class="prob-split-box">
                 <div class="prob-header">
                     <span><strong>Regime Probability Split</strong></span>
-                    <span style="color:#fbbf24;">+40 pts vs. Oct Peak</span>
+                    <span style="color:#fbbf24;">+41 pts vs. Oct Peak</span>
                 </div>
                 <div class="prob-bar">
-                    <div class="prob-reset" style="width:45%;"></div>
-                    <div class="prob-bust" style="width:55%;"></div>
+                    <div class="prob-reset" style="width:44%;"></div>
+                    <div class="prob-bust" style="width:56%;"></div>
                 </div>
                 <div class="prob-legend">
-                    <span><strong style="color:#38bdf8;">45%</strong> Valuation Reset (&lt;25% drop)</span>
-                    <span><strong style="color:#f87171;">55%</strong> Earnings Bust (-30% to -52%)</span>
+                    <span><strong style="color:#38bdf8;">44%</strong> Valuation Reset (&lt;25% drop)</span>
+                    <span><strong style="color:#f87171;">56%</strong> Earnings Bust (-30% to -52%)</span>
                 </div>
             </div>
 
-            <p class="narrative-box">Today brought three converging shocks: (1) FOMC hiked 12–0 to 4.00%–4.25% into -6k payrolls; (2) Oracle 5Y CDS breached 400 bps; and (3) Nscale paused construction on its $30B+, 1.35 GW West Virginia campus (Microsoft/Anthropic) after Nvidia-backed project financing stalled—validating our Credit-First Inversion thesis.</p>
+            <p class="narrative-box">Markets split sharply into two tracks: Bloomberg cut 2027–2030 neocloud CapEx forecasts 40%–50% after Nscale's pause, sending CRWV (-7.2%), NBIS (-6.6%), and APLD (-8.4%) plunging as Nov CPI (3.7%) stoked Jan Fed hike fears (SPX -9.9%). Yet Broadcom surged +8.7% on a raised $125B FY27 AI guide, keeping upstream hyperscaler silicon green.</p>
         </div>
 
         <div class="panel chart-panel">
-            <div class="panel-title">Where Are We Now? Actual S&amp;P 500 vs. Modeled Crash Corridor</div>
+            <div class="chart-head-row">
+                <div class="panel-title">Where Are We Now? Actual S&amp;P 500 vs. Modeled Crash Corridor</div>
+                <div class="zoom-controls">
+                    <button type="button" class="zoom-btn" onclick="zoomTrajectory(0, 4, -22, 1, this)">Zoom: Mo 0–4 (Bounds)</button>
+                    <button type="button" class="zoom-btn" onclick="zoomTrajectory(0, 12, -48, 2, this)">Mo 0–12</button>
+                    <button type="button" class="zoom-btn reset active" onclick="zoomTrajectory(0, 20, -58, 2, this)">Full 20M</button>
+                </div>
+            </div>
             <p class="chart-sub">
-                Actual S&amp;P 500 trajectory from the Oct 6, 2026 peak (7,845) overlaid onto our modeled 20-month crash cone (-23.1% Mild to -52.2% Systemic, centered at -40.1% Base).
+                Actual S&amp;P 500 trajectory from the Oct 6, 2026 peak (7,845) vs. modeled crash cone (-23.1% Mild to -52.2% Systemic). <em>Drag to zoom any region or use buttons; double-click to reset.</em>
             </p>
             <div class="chart-wrap">
                 <canvas id="actualVsModelChart"></canvas>
+            </div>
+            <div class="mini-prob-section">
+                <div class="mini-prob-head">
+                    <span class="mini-prob-title">Earnings-Driven Bust Probability Over Time</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="mini-prob-meta">Oct 6: 15% &rarr; Current: <strong style="color:#f87171;">56%</strong> (Dashed = 50%)</span>
+                        <button type="button" class="zoom-btn reset" onclick="resetChartZoom('bust')">Reset</button>
+                    </div>
+                </div>
+                <div class="mini-prob-wrap">
+                    <canvas id="bustProbChart"></canvas>
+                </div>
             </div>
         </div>
     </section>
@@ -739,17 +853,17 @@
                         </div>
                         <div class="sp-score-box">
                             <span class="sp-pill" style="background:rgba(245, 158, 11, 0.16); color:#fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">
-                                AMBER — FIRST FLAGSHIP BUILD PAUSE
+                                AMBER — NEOCLOUD CAPEX SLASHED 40%–50%
                             </span>
-                            <div class="sp-subscore">Stress Score: <strong style="color:#fbbf24;">42/100</strong></div>
+                            <div class="sp-subscore">Stress Score: <strong style="color:#fbbf24;">48/100</strong></div>
                         </div>
                     </div>
                     <div class="mini-meter-track">
-                        <div class="mini-meter-fill" style="width:42%; background:#f59e0b;"></div>
+                        <div class="mini-meter-fill" style="width:48%; background:#f59e0b;"></div>
                     </div>
-                    <ul class="sp-bullets"><li>Dec 9: Nscale halted work on 2,250-acre Monarch WV campus ($45B Anthropic / 1.35 GW MSFT Vera Rubin)</li><li>MSFT slid -3.98% Wed (-18.1% off peak); ORCL near 3-yr low (-53.2% off Jun peak) ahead of Dec 14 Q2</li><li>WSJ: OpenAI ARR stalled at ~$50B (~20% below Q4 target), validating Labor Monetization Ceiling</li><li>No formal Big-4 2027 CapEx budget cut yet (2026 ~$720B–$740B), keeping score at 42 vs. full Red</li></ul>
+                    <ul class="sp-bullets"><li>Bloomberg Intelligence cut 2027–2030 neocloud CapEx forecasts 40%–50% (Nscale, Crusoe, Lambda)</li><li>Nscale paused $45B WV Anthropic/MSFT site; APLD -78.4%, NBIS -71.9%, CRWV -66.6% off Jun peaks</li><li>Counter-balance: Meta ($135B–$145B '26 CapEx) rallied +5.85% Fri as Muse hit #1 EU app</li><li>Next decisive test: Oracle Q2 FY27 earnings on Mon Dec 14 after OpenAI's $50B ARR stall</li></ul>
                     <div class="flip-trigger">
-                        <strong>Flip Trigger:</strong> Turns RED (>70) if Oracle (Dec 14) or any Big-4 cuts 2027 CapEx growth or Nscale Q1 financing fails.
+                        <strong>Flip Trigger:</strong> Turns RED (>70) if Oracle (Dec 14) or any Big-4 cuts 2027 CapEx growth below +10%.
                     </div>
                 </div>
             </div>
@@ -772,17 +886,17 @@
                         </div>
                         <div class="sp-score-box">
                             <span class="sp-pill" style="background:rgba(16, 185, 129, 0.16); color:#34d399; border: 1px solid rgba(16, 185, 129, 0.35);">
-                                GREEN — CONTROLS CRISIS, BUILD DELAYS
+                                GREEN — AVGO $125B XPU & COWOS INTACT
                             </span>
-                            <div class="sp-subscore">Stress Score: <strong style="color:#34d399;">35/100</strong></div>
+                            <div class="sp-subscore">Stress Score: <strong style="color:#34d399;">30/100</strong></div>
                         </div>
                     </div>
                     <div class="mini-meter-track">
-                        <div class="mini-meter-fill" style="width:35%; background:#10b981;"></div>
+                        <div class="mini-meter-fill" style="width:30%; background:#10b981;"></div>
                     </div>
-                    <ul class="sp-bullets"><li>Dec 9 10-Q: NO GAAP financial restatement (MU +11.11% on CHIPS buybacks; NVDA +2.28%, -45.4% off peak)</li><li>PwC & NVDA withdrew reliance on FY26 ICFR ('tone at top' / hotline failures); DOJ/SEC/grand jury probes</li><li>Nscale West Virginia pause pushes back a 1.35 GW Vera Rubin GPU deployment until Q1+ 2027 funding closes</li><li>Physical TSMC CoWoS & HBM4 upstream wafer allocations remain booked without mass cancellations</li></ul>
+                    <ul class="sp-bullets"><li>Broadcom (+8.72% Fri) Q4 AI rev surged +245% YoY to $22.3B; raised FY27 AI guide to $125B</li><li>CEO Hock Tan: custom XPU demand still outpaces supply; Micron jumped +6.62% Fri on HBM4 tightness</li><li>TSMC CoWoS-L capacity remains heavily constrained for Nvidia Rubin (3x+ reticle) & Big-4 XPUs</li><li>Offset: NVDA (-47.6% off peak) still faces FY26 ICFR withdrawal & SEC/DOJ/grand jury probes</li></ul>
                     <div class="flip-trigger">
-                        <strong>Flip Trigger:</strong> Turns AMBER/RED if hyperscalers defer TSMC CoWoS wafers or export-control probes restrict shipments.
+                        <strong>Flip Trigger:</strong> Turns AMBER/RED if hyperscalers defer TSMC CoWoS wafers or Broadcom/Nvidia XPUs see push-outs.
                     </div>
                 </div>
             </div>
@@ -805,15 +919,15 @@
                         </div>
                         <div class="sp-score-box">
                             <span class="sp-pill" style="background:rgba(239, 68, 68, 0.18); color:#f87171; border: 1px solid rgba(239, 68, 68, 0.45);">
-                                RED — ORCL >400 BPS & NSCALE FREEZE
+                                RED — ORCL >400 BPS & NEOCLOUD CRUNCH
                             </span>
-                            <div class="sp-subscore">Stress Score: <strong style="color:#f87171;">88/100</strong></div>
+                            <div class="sp-subscore">Stress Score: <strong style="color:#f87171;">89/100</strong></div>
                         </div>
                     </div>
                     <div class="mini-meter-track">
-                        <div class="mini-meter-fill" style="width:88%; background:#ef4444;"></div>
+                        <div class="mini-meter-fill" style="width:89%; background:#ef4444;"></div>
                     </div>
-                    <ul class="sp-bullets"><li>Nscale paused WV site over stalled $30B+ debt & Nvidia guarantee talks; axed $1.65B Anyscale buy & delayed IPO</li><li>Oracle 5Y CDS breached 400 bps by Dec 9 (~30% implied 5Y default prob) ahead of Dec 14 earnings</li><li>CoreWeave 5Y CDS remains distressed at 1,230–1,310+ bps (~65%–68% implied default prob)</li><li>Today's +25 bps Fed hike tightens refinancing terms across $450B projected 2027 tech debt</li></ul>
+                    <ul class="sp-bullets"><li>Oracle 5Y CDS >400 bps & long-term USD bond yields pushed past 8% ahead of Dec 14 earnings</li><li>CoreWeave ($846M Q3 quarterly interest) priced $3.0B dilutive equity/warrants w/ Jane St.; CDS 1,200–1,300+</li><li>Applied Digital closed $1.49B 8.500% secured 2031 notes; Nscale scrapped $1.65B Anyscale buy & IPO</li><li>DXY surged to 21-mo high (105.71) after Fed hike, tightening global dollar liquidity</li></ul>
                     <div class="flip-trigger">
                         <strong>Flip Trigger:</strong> Escalates to 95+ if Oracle Dec 14 earnings trigger junk-downgrade fears or bank warehouse lines freeze.
                     </div>
@@ -838,17 +952,17 @@
                         </div>
                         <div class="sp-score-box">
                             <span class="sp-pill" style="background:rgba(239, 68, 68, 0.18); color:#f87171; border: 1px solid rgba(239, 68, 68, 0.45);">
-                                RED — FED HIKE + HAWKISH 2027 DOTS
+                                RED — 3.7% CPI + SPX -9.9% OFF PEAK
                             </span>
-                            <div class="sp-subscore">Stress Score: <strong style="color:#f87171;">78/100</strong></div>
+                            <div class="sp-subscore">Stress Score: <strong style="color:#f87171;">84/100</strong></div>
                         </div>
                     </div>
                     <div class="mini-meter-track">
-                        <div class="mini-meter-fill" style="width:78%; background:#ef4444;"></div>
+                        <div class="mini-meter-fill" style="width:84%; background:#ef4444;"></div>
                     </div>
-                    <ul class="sp-bullets"><li>Dec 9 FOMC voted 12–0 to HIKE +25 bps to 4.00%–4.25% (2nd hike of 2026) & signaled more 2027 hikes</li><li>Tightening directly into Nov BLS Payrolls contraction (-6,000 jobs; 3M avg cooled to +47k)</li><li>S&P 500 erased -1.4% intraday Fed drop to close flat at 7,258.07 (-7.5% off peak); MSFT -3.98% today</li><li>Higher risk-free discount rates directly compress stretched forward AI multiples</li></ul>
+                    <ul class="sp-bullets"><li>Dec 10 Nov CPI printed 3.7% YoY (2.9% Core CPI), stoking odds of a 3rd Fed hike as early as Jan 2027</li><li>S&P 500 plunged -2.91% Thu to 7,046.57; stabilized Fri at 7,066.17 (-9.9% off peak, near -10% correction)</li><li>Fed Chair Warsh's 12–0 hike to 4.00%–4.25% & >=2 2027 hikes collide directly with -6k Nov payrolls</li><li>Nasdaq Composite at 23,587.96 (-14.9% off peak); MSFT -21.3%, GOOGL -30.1%</li></ul>
                     <div class="flip-trigger">
-                        <strong>Flip Trigger:</strong> Already RED — stays elevated above 75 until Fed pauses/cuts or inflation cools cleanly below 2.5%.
+                        <strong>Flip Trigger:</strong> Already RED — stays >75 until inflation breaks below 2.5% or Fed halts tightening.
                     </div>
                 </div>
             </div>
@@ -859,18 +973,24 @@
     <!-- CREDIT CDS & MACRO PAYROLLS TIME SERIES -->
     <section class="series-grid">
         <div class="panel">
-            <div class="panel-title">Credit Stress Time Series: 5-Year CDS Spreads (Jan–Dec 2026)</div>
+            <div class="chart-head-row">
+                <div class="panel-title">Credit Stress Time Series: 5-Year CDS Spreads (Jan–Dec 2026)</div>
+                <button type="button" class="zoom-btn reset" onclick="resetChartZoom('cds')">Reset Zoom</button>
+            </div>
             <p class="chart-sub">
-                Dual scale: Left axis = CoreWeave (high-yield neocloud distress); Right axis = Oracle &amp; Nvidia (IG tech widening). OTC 5-Year CDS dealer milestones aggregated from market reporting (Jan–Dec 2026); mid-2025 ORCL baseline ~35 bps.
+                Dual scale: Left = CRWV; Right = ORCL &amp; NVDA. Drag to zoom; double-click to reset. OTC 5-Year CDS dealer milestones aggregated from market reporting (Jan–Dec 2026); mid-2025 ORCL baseline ~35 bps.
             </p>
             <div class="series-chart-wrap">
                 <canvas id="cdsHistoryChart"></canvas>
             </div>
         </div>
         <div class="panel">
-            <div class="panel-title">Macro Labor Time Series: US Nonfarm Payrolls (Dec 2025 – Nov 2026)</div>
+            <div class="chart-head-row">
+                <div class="panel-title">Macro Labor Time Series: US Nonfarm Payrolls (Dec 2025 – Nov 2026)</div>
+                <button type="button" class="zoom-btn reset" onclick="resetChartZoom('payrolls')">Reset Zoom</button>
+            </div>
             <p class="chart-sub">
-                Monthly net job gains/losses (thousands, SA) with 3-month rolling trend. Official US BLS Total Nonfarm Payrolls (Seasonally Adjusted, MoM change in thousands).
+                Monthly net job gains/losses (k, SA) &amp; 3M rolling trend. Drag to zoom; double-click to reset.
             </p>
             <div class="series-chart-wrap">
                 <canvas id="payrollsHistoryChart"></canvas>
@@ -891,35 +1011,35 @@
                     <span class="pipe-step">DOMINO 1</span>
                     <span class="pipe-badge" style="color:#f87171; background:rgba(239, 68, 68, 0.18);">ACTIVE (2 REDS)</span>
                 </div>
-                <div class="pipe-title">Credit & Backstop Freeze</div>
-                <div class="pipe-desc">Fed hiked to 4.00%–4.25%; ORCL CDS >400 bps; Nscale $30B+ WV financing/NVDA backstop stalled.</div>
+                <div class="pipe-title">Credit & Rate Tightening</div>
+                <div class="pipe-desc">Fed at 4.00%–4.25% + 3.7% CPI; ORCL >400 bps & 8%+ bonds; CRWV/APLD high-cost funding crunch.</div>
             </div>
             <div class="pipe-arrow">➔</div>
             <div class="pipe-node" style="border-color:rgba(245, 158, 11, 0.35); background:rgba(245, 158, 11, 0.08);">
                 <div class="pipe-top">
                     <span class="pipe-step">DOMINO 2</span>
-                    <span class="pipe-badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">FIRST PAUSE (AMBER)</span>
+                    <span class="pipe-badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">NEOCLOUDS CUT -45%</span>
                 </div>
-                <div class="pipe-title">CapEx & Build Slowdown</div>
-                <div class="pipe-desc">Nscale paused 1.35 GW WV build (MSFT/Anthropic); Oracle Dec 14 Q2 is next CapEx test.</div>
+                <div class="pipe-title">Two-Track CapEx Split</div>
+                <div class="pipe-desc">Bloomberg slashed 2027–30 neocloud CapEx 40%–50%; Big-4 (META) intact pending ORCL Dec 14.</div>
             </div>
             <div class="pipe-arrow">➔</div>
             <div class="pipe-node" style="border-color:rgba(16, 185, 129, 0.35); background:rgba(16, 185, 129, 0.08);">
                 <div class="pipe-top">
                     <span class="pipe-step">DOMINO 3</span>
-                    <span class="pipe-badge" style="color:#34d399; background:rgba(16, 185, 129, 0.16);">CONTROLS / TIMING</span>
+                    <span class="pipe-badge" style="color:#34d399; background:rgba(16, 185, 129, 0.16);">AVGO $125B HOLDING</span>
                 </div>
                 <div class="pipe-title">Chip Bullwhip EPS Shock</div>
-                <div class="pipe-desc">CoWoS/HBM4 booked & no 10-Q restatement, but NVDA FY26 ICFR withdrawn + WV Rubin delayed.</div>
+                <div class="pipe-desc">AVGO +8.7% & MU +6.6% prove hyperscaler XPU/HBM4 orders haven't cracked despite NVDA probes.</div>
             </div>
             <div class="pipe-arrow">➔</div>
             <div class="pipe-node" style="border-color:rgba(245, 158, 11, 0.35); background:rgba(245, 158, 11, 0.08);">
                 <div class="pipe-top">
                     <span class="pipe-step">DOMINO 4</span>
-                    <span class="pipe-badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">STAGFLATION VICE</span>
+                    <span class="pipe-badge" style="color:#fbbf24; background:rgba(245, 158, 11, 0.16);">SPX -9.9% / -6K JOBS</span>
                 </div>
                 <div class="pipe-title">Macro & Bank Contagion</div>
-                <div class="pipe-desc">Negative Nov payrolls (-6k) + Fed 2027 hike bias threaten leveraged CRE/warehouse credit.</div>
+                <div class="pipe-desc">S&P 500 on -10% correction doorstep as sticky 3.7% CPI + Jan hike risk meet -6k payrolls.</div>
             </div>
             
         </div>
@@ -936,81 +1056,81 @@
             <div class="cohort-row">
                 <div class="cohort-meta">
                     <div>
-                        <strong>Neoclouds (CRWV)</strong>
-                        <span class="cohort-note">Closed $46.94 (+4.61% Wed); down -61.5% off Jun 17 $122 cycle peak; CDS 1,230–1,310+ bps.</span>
+                        <strong>Neoclouds (CRWV / NBIS / APLD)</strong>
+                        <span class="cohort-note">CRWV -66.6% ($40.75), NBIS -71.9% ($84.29), APLD -78.4% ($10.66) after Nscale/Bloomberg CapEx cuts.</span>
                     </div>
                     <div class="cohort-nums">
-                        <span class="actual-num">Current: -61.5%</span>
-                        <span class="low-num">(Low: -69.3%)</span>
+                        <span class="actual-num">Current: -72.3%</span>
+                        <span class="low-num">(Low: -74.2%)</span>
                         <span class="target-num">vs. Full Bust Model: -75.0%</span>
                     </div>
                 </div>
                 <div class="bar-track">
-                    <div class="bar-low" style="width:69.3%;" title="Max Intraday Drawdown"></div>
-                    <div class="bar-actual" style="width:61.5%;" title="Current Drawdown"></div>
+                    <div class="bar-low" style="width:74.2%;" title="Max Intraday Drawdown"></div>
+                    <div class="bar-actual" style="width:72.3%;" title="Current Drawdown"></div>
                     <div class="bar-target-marker" style="left:75.0%;" title="Full Bust Target: -75.0%"></div>
                 </div>
-                <div class="bar-caption">Progress toward Full Bust Target: <strong>82%</strong></div>
+                <div class="bar-caption">Progress toward Full Bust Target: <strong>96%</strong></div>
             </div>
             
             <div class="cohort-row">
                 <div class="cohort-meta">
                     <div>
-                        <strong>Cohort 1: Silicon (NVDA / AMD / MU)</strong>
-                        <span class="cohort-note">NVDA -45.4% (10-Q no restatement), AMD -33.5%, MU -41.1% (+11.1% Wed on buybacks).</span>
+                        <strong>Cohort 1: Silicon (NVDA / AMD / MU / AVGO)</strong>
+                        <span class="cohort-note">Split tape: AVGO -18.9% (+8.7% Fri) & MU -39.7% (+6.6%) cushioned NVDA -47.6% & AMD -36.2%.</span>
                     </div>
                     <div class="cohort-nums">
-                        <span class="actual-num">Current: -40.0%</span>
-                        <span class="low-num">(Low: -49.6%)</span>
+                        <span class="actual-num">Current: -35.6%</span>
+                        <span class="low-num">(Low: -46.3%)</span>
                         <span class="target-num">vs. Full Bust Model: -86.5%</span>
                     </div>
                 </div>
                 <div class="bar-track">
-                    <div class="bar-low" style="width:49.6%;" title="Max Intraday Drawdown"></div>
-                    <div class="bar-actual" style="width:40.0%;" title="Current Drawdown"></div>
+                    <div class="bar-low" style="width:46.3%;" title="Max Intraday Drawdown"></div>
+                    <div class="bar-actual" style="width:35.6%;" title="Current Drawdown"></div>
                     <div class="bar-target-marker" style="left:86.5%;" title="Full Bust Target: -86.5%"></div>
                 </div>
-                <div class="bar-caption">Progress toward Full Bust Target: <strong>46%</strong></div>
+                <div class="bar-caption">Progress toward Full Bust Target: <strong>41%</strong></div>
             </div>
             
             <div class="cohort-row">
                 <div class="cohort-meta">
                     <div>
                         <strong>Cohort 2: Hyperscalers (GOOGL/META/MSFT/AMZN)</strong>
-                        <span class="cohort-note">GOOGL -26.5%, MSFT -18.1% (-3.98% Wed), META -16.5%, AMZN -10.3% (ORCL -53.2%).</span>
+                        <span class="cohort-note">META -11.9% (+5.85% Fri), AMZN -12.1%, MSFT -21.3%, GOOGL -30.1% (ORCL -50.2%).</span>
                     </div>
                     <div class="cohort-nums">
-                        <span class="actual-num">Current: -17.9%</span>
-                        <span class="low-num">(Low: -25.1%)</span>
+                        <span class="actual-num">Current: -18.9%</span>
+                        <span class="low-num">(Low: -25.6%)</span>
                         <span class="target-num">vs. Full Bust Model: -46.9%</span>
                     </div>
                 </div>
                 <div class="bar-track">
-                    <div class="bar-low" style="width:25.1%;" title="Max Intraday Drawdown"></div>
-                    <div class="bar-actual" style="width:17.9%;" title="Current Drawdown"></div>
+                    <div class="bar-low" style="width:25.6%;" title="Max Intraday Drawdown"></div>
+                    <div class="bar-actual" style="width:18.9%;" title="Current Drawdown"></div>
                     <div class="bar-target-marker" style="left:46.9%;" title="Full Bust Target: -46.9%"></div>
                 </div>
-                <div class="bar-caption">Progress toward Full Bust Target: <strong>38%</strong></div>
+                <div class="bar-caption">Progress toward Full Bust Target: <strong>40%</strong></div>
             </div>
             
             <div class="cohort-row">
                 <div class="cohort-meta">
                     <div>
                         <strong>S&P 500 Benchmark (^GSPC)</strong>
-                        <span class="cohort-note">Erased -1.4% FOMC hike drop to finish flat 7,258.07 (+0.01% Wed); tracking early cone.</span>
+                        <span class="cohort-note">Plunged -2.91% Thu on 3.7% CPI & Fed hike fallout; closed Fri at -9.9% off Oct 6 peak.</span>
                     </div>
                     <div class="cohort-nums">
-                        <span class="actual-num">Current: -7.5%</span>
+                        <span class="actual-num">Current: -9.9%</span>
                         <span class="low-num">(Low: -12.3%)</span>
                         <span class="target-num">vs. Full Bust Model: -40.1%</span>
                     </div>
                 </div>
                 <div class="bar-track">
                     <div class="bar-low" style="width:12.3%;" title="Max Intraday Drawdown"></div>
-                    <div class="bar-actual" style="width:7.5%;" title="Current Drawdown"></div>
+                    <div class="bar-actual" style="width:9.9%;" title="Current Drawdown"></div>
                     <div class="bar-target-marker" style="left:40.1%;" title="Full Bust Target: -40.1%"></div>
                 </div>
-                <div class="bar-caption">Progress toward Full Bust Target: <strong>19%</strong></div>
+                <div class="bar-caption">Progress toward Full Bust Target: <strong>25%</strong></div>
             </div>
             
         </div>
@@ -1137,6 +1257,18 @@
                 <td>FOMC hiked +25 bps (Signpost 4 Red); ORCL CDS >400 bps; Nscale halted 1.35 GW/$30B+ WV site on stalled NVDA backstop (Signpost 1 Amber); NVDA withdrew FY26 ICFR reliance.</td>
             </tr>
             
+            <tr>
+                <td><strong>2026-12-11</strong><br><span class="muted">3.7% CPI Sell-off (-9.9% SPX) & Bloomberg Neocloud Cut vs. AVGO $125B</span></td>
+                <td class="num">7,066.17<br><span class="muted">(-9.9%)</span></td>
+                <td class="center"><span class="hist-dot" style="background:#f59e0b; box-shadow: 0 0 8px #f59e0b;" title="AMBER"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#10b981; box-shadow: 0 0 8px #10b981;" title="GREEN"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#ef4444; box-shadow: 0 0 8px #ef4444;" title="RED"></span></td>
+                <td class="center"><span class="hist-dot" style="background:#ef4444; box-shadow: 0 0 8px #ef4444;" title="RED"></span></td>
+                <td class="num"><strong>56/100</strong></td>
+                <td class="num"><strong>56%</strong></td>
+                <td>Nov CPI 3.7% slammed SPX -2.91% Thu (7,066 Fri, -9.9% off peak) & Bloomberg cut neocloud CapEx 40%–50% (CRWV -7.2%, APLD -8.4%, NBIS -6.6%); AVGO (+8.7%, $125B AI guide) kept upstream silicon green.</td>
+            </tr>
+            
                 </tbody>
             </table>
         </div>
@@ -1150,18 +1282,61 @@
 </div>
 
 <script>
+const monitorCharts = {};
+const zoomConfig = {
+    zoom: {
+        drag: {
+            enabled: true,
+            backgroundColor: 'rgba(56, 189, 248, 0.14)',
+            borderColor: 'rgba(56, 189, 248, 0.7)',
+            borderWidth: 1
+        },
+        wheel: { enabled: true },
+        pinch: { enabled: true },
+        mode: 'xy'
+    }
+};
+
+function zoomTrajectory(xMin, xMax, yMin, yMax, btnEl) {
+    const chart = monitorCharts.traj;
+    if (!chart) return;
+    if (typeof chart.resetZoom === 'function') chart.resetZoom();
+    chart.options.scales.x.min = xMin;
+    chart.options.scales.x.max = xMax;
+    chart.options.scales.x.ticks.stepSize = (xMax - xMin) <= 5 ? 0.5 : 2;
+    chart.options.scales.y.min = yMin;
+    chart.options.scales.y.max = yMax;
+    chart.update();
+    if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.zoom-btn').forEach((b) => b.classList.remove('active'));
+        btnEl.classList.add('active');
+    }
+}
+
+function resetChartZoom(key) {
+    const chart = monitorCharts[key];
+    if (!chart) return;
+    if (key === 'traj') {
+        zoomTrajectory(0, 20, -58, 2, null);
+        return;
+    }
+    if (typeof chart.resetZoom === 'function') chart.resetZoom();
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     const mild = [{"x": 0, "y": 0.0, "label": "Month 0"}, {"x": 3, "y": -6.0, "label": "Month 3"}, {"x": 6, "y": -12.0, "label": "Month 6"}, {"x": 9, "y": -17.0, "label": "Month 9"}, {"x": 12, "y": -20.0, "label": "Month 12"}, {"x": 15, "y": -22.0, "label": "Month 15"}, {"x": 18, "y": -23.1, "label": "Month 18"}, {"x": 20, "y": -23.1, "label": "Month 20"}];
     const base = [{"x": 0, "y": 0.0, "label": "Month 0"}, {"x": 3, "y": -12.0, "label": "Month 3"}, {"x": 6, "y": -22.0, "label": "Month 6"}, {"x": 9, "y": -31.0, "label": "Month 9"}, {"x": 12, "y": -37.0, "label": "Month 12"}, {"x": 15, "y": -39.0, "label": "Month 15"}, {"x": 18, "y": -40.1, "label": "Month 18"}, {"x": 20, "y": -40.1, "label": "Month 20"}];
     const systemic = [{"x": 0, "y": 0.0, "label": "Month 0"}, {"x": 3, "y": -15.0, "label": "Month 3"}, {"x": 6, "y": -27.0, "label": "Month 6"}, {"x": 9, "y": -38.0, "label": "Month 9"}, {"x": 12, "y": -45.0, "label": "Month 12"}, {"x": 15, "y": -49.0, "label": "Month 15"}, {"x": 18, "y": -51.5, "label": "Month 18"}, {"x": 20, "y": -52.2, "label": "Month 20"}];
-    const actualClose = [{"x": 0.0, "y": 0.0, "label": "Oct 6 Peak"}, {"x": 0.99, "y": -6.3, "label": "Nov 5 Rout"}, {"x": 1.64, "y": -8.4, "label": "Nov 25 Close"}, {"x": 1.71, "y": -7.0, "label": "Nov 27 Black Friday"}, {"x": 1.94, "y": -7.0, "label": "Dec 4 Close"}, {"x": 2.1, "y": -7.5, "label": "Dec 9 FOMC / 10-Q"}];
-    const actualLow = [{"x": 0.0, "y": 0.0, "label": "Oct 6 Peak Low"}, {"x": 0.99, "y": -6.3, "label": "Nov 5 Rout Low"}, {"x": 1.64, "y": -12.3, "label": "Nov 25 Close Low"}, {"x": 1.71, "y": -7.0, "label": "Nov 27 Black Friday Low"}, {"x": 1.94, "y": -7.0, "label": "Dec 4 Close Low"}, {"x": 2.1, "y": -7.5, "label": "Dec 9 FOMC / 10-Q Low"}];
+    const actualClose = [{"x": 0.0, "y": 0.0, "label": "Oct 6 Peak"}, {"x": 0.99, "y": -6.3, "label": "Nov 5 Rout"}, {"x": 1.64, "y": -8.4, "label": "Nov 25 Close"}, {"x": 1.71, "y": -7.0, "label": "Nov 27 Black Friday"}, {"x": 1.94, "y": -7.0, "label": "Dec 4 Close"}, {"x": 2.1, "y": -7.5, "label": "Dec 9 FOMC / Nscale"}, {"x": 2.14, "y": -10.2, "label": "Dec 10 CPI Sell-off (-2.91%)"}, {"x": 2.17, "y": -9.9, "label": "Dec 11 Close"}];
+    const actualLow = [{"x": 0.0, "y": 0.0, "label": "Oct 6 Peak Low"}, {"x": 0.99, "y": -6.3, "label": "Nov 5 Rout Low"}, {"x": 1.64, "y": -12.3, "label": "Nov 25 Close Low"}, {"x": 1.71, "y": -7.0, "label": "Nov 27 Black Friday Low"}, {"x": 1.94, "y": -7.0, "label": "Dec 4 Close Low"}, {"x": 2.1, "y": -7.5, "label": "Dec 9 FOMC / Nscale Low"}, {"x": 2.14, "y": -10.2, "label": "Dec 10 CPI Sell-off (-2.91%) Low"}, {"x": 2.17, "y": -9.9, "label": "Dec 11 Close Low"}];
 
     const actualCloseRadii = actualClose.map((_, idx) => (idx === actualClose.length - 1 ? 7 : 4.5));
     const minLowY = Math.min(...actualLow.map((p) => p.y));
     const actualLowRadii = actualLow.map((p) => (p.y === minLowY && p.y < 0 ? 7 : 0));
 
-    new Chart(document.getElementById('actualVsModelChart'), {
+    const trajCanvas = document.getElementById('actualVsModelChart');
+    trajCanvas.addEventListener('dblclick', () => resetChartZoom('traj'));
+    monitorCharts.traj = new Chart(trajCanvas, {
         type: 'line',
         data: {
             datasets: [
@@ -1194,7 +1369,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     fill: false
                 },
                 {
-                    label: 'ACTUAL S&P 500 Close (-7.5% as of Dec 9, 2026)',
+                    label: 'ACTUAL S&P 500 Close (-9.9% as of Dec 11, 2026)',
                     data: actualClose,
                     borderColor: '#38bdf8',
                     backgroundColor: '#38bdf8',
@@ -1246,7 +1421,8 @@ window.addEventListener('DOMContentLoaded', () => {
                             return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%';
                         }
                     }
-                }
+                },
+                zoom: zoomConfig
             },
             scales: {
                 y: {
@@ -1288,7 +1464,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // CDS History Chart (Dual Y-Axis, Linear 2026 Monthly X-Axis)
     const monthNames2026 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    new Chart(document.getElementById('cdsHistoryChart'), {
+    const cdsCanvas = document.getElementById('cdsHistoryChart');
+    cdsCanvas.addEventListener('dblclick', () => resetChartZoom('cds'));
+    monitorCharts.cds = new Chart(cdsCanvas, {
         type: 'line',
         data: {
             datasets: [
@@ -1342,7 +1520,8 @@ window.addEventListener('DOMContentLoaded', () => {
                         title: (items) => items.length ? items[0].raw.label : '',
                         label: (ctx) => ctx.dataset.label.split(' (')[0] + ': ' + ctx.parsed.y + ' bps'
                     }
-                }
+                },
+                zoom: zoomConfig
             },
             scales: {
                 yCrwv: {
@@ -1384,7 +1563,9 @@ window.addEventListener('DOMContentLoaded', () => {
     const payLabels = ["Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26"];
     const payChanges = [-17, 160, -156, 214, 148, 63, 31, -10, 186, 3, 144, -6];
     const payAvg = [-38.7, 61.3, -4.3, 72.7, 68.7, 141.7, 80.7, 28.0, 69.0, 59.7, 111.0, 47.0];
-    new Chart(document.getElementById('payrollsHistoryChart'), {
+    const payCanvas = document.getElementById('payrollsHistoryChart');
+    payCanvas.addEventListener('dblclick', () => resetChartZoom('payrolls'));
+    monitorCharts.payrolls = new Chart(payCanvas, {
         type: 'bar',
         data: {
             labels: payLabels,
@@ -1427,7 +1608,8 @@ window.addEventListener('DOMContentLoaded', () => {
                     callbacks: {
                         label: (ctx) => ctx.dataset.label + ': ' + (ctx.parsed.y > 0 ? '+' : '') + ctx.parsed.y + 'k'
                     }
-                }
+                },
+                zoom: zoomConfig
             },
             scales: {
                 y: {
@@ -1443,6 +1625,91 @@ window.addEventListener('DOMContentLoaded', () => {
                 x: {
                     grid: { color: 'rgba(30, 45, 71, 0.35)' },
                     ticks: { color: '#94a3b8', font: { size: 10 } }
+                }
+            }
+        }
+    });
+
+    // Compact Hero Bust Probability Time Series (Linear Days From Cycle Peak)
+    const peakParts = [2026, 10, 6];
+    const peakUtcMs = Date.UTC(peakParts[0], peakParts[1] - 1, peakParts[2]);
+    const bustProbPts = [{"x": 0, "y": 15, "score": 10, "label": "2026-10-06 \u2022 Cycle Peak"}, {"x": 30, "y": 25, "score": 28, "label": "2026-11-05 \u2022 Midterm & Tech Rout"}, {"x": 50, "y": 40, "score": 39, "label": "2026-11-25 \u2022 Pre-Thanksgiving V-Rebound"}, {"x": 52, "y": 40, "score": 38, "label": "2026-11-27 \u2022 Black Friday Relief Rally"}, {"x": 61, "y": 48, "score": 46, "label": "2026-12-06 \u2022 OpenAI Stall & -6k Payrolls (Dec 4 Close)"}, {"x": 64, "y": 55, "score": 55, "label": "2026-12-09 \u2022 FOMC Hike, ORCL >400, NVDA 10-Q & Nscale WV Pause"}, {"x": 66, "y": 56, "score": 56, "label": "2026-12-11 \u2022 3.7% CPI Sell-off (-9.9% SPX) & Bloomberg Neocloud Cut vs. AVGO $125B"}];
+    const bustProbThreshold = [{"x": 0, "y": 50}, {"x": 75, "y": 50}];
+    const bustProbAxisMax = 75;
+    const bustCanvas = document.getElementById('bustProbChart');
+    bustCanvas.addEventListener('dblclick', () => resetChartZoom('bust'));
+    monitorCharts.bust = new Chart(bustCanvas, {
+        type: 'line',
+        data: {
+            datasets: [
+                {
+                    label: '50% Inflection',
+                    data: bustProbThreshold,
+                    borderColor: 'rgba(148, 163, 184, 0.45)',
+                    borderDash: [4, 4],
+                    borderWidth: 1.5,
+                    pointRadius: 0,
+                    fill: false
+                },
+                {
+                    label: 'Earnings-Driven Bust Probability (%)',
+                    data: bustProbPts,
+                    borderColor: '#f97316',
+                    backgroundColor: 'rgba(249, 115, 22, 0.16)',
+                    borderWidth: 3,
+                    pointRadius: bustProbPts.map((_, idx) => (idx === bustProbPts.length - 1 ? 6 : 3.5)),
+                    pointBackgroundColor: '#ef4444',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 1.5,
+                    tension: 0.15,
+                    fill: 'origin'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'nearest',
+                intersect: false
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    filter: (item) => item.datasetIndex === 1,
+                    callbacks: {
+                        title: (items) => items.length ? items[0].raw.label : '',
+                        label: (ctx) => 'Bust Prob: ' + ctx.parsed.y + '% (Risk Index: ' + ctx.raw.score + '/100)'
+                    }
+                },
+                zoom: zoomConfig
+            },
+            scales: {
+                y: {
+                    min: 0,
+                    max: 75,
+                    grid: { color: 'rgba(30, 45, 71, 0.55)' },
+                    ticks: {
+                        stepSize: 25,
+                        color: '#94a3b8',
+                        font: { size: 9.5 },
+                        callback: (v) => v + '%'
+                    }
+                },
+                x: {
+                    type: 'linear',
+                    min: 0,
+                    max: bustProbAxisMax,
+                    grid: { color: 'rgba(30, 45, 71, 0.35)' },
+                    ticks: {
+                        stepSize: 15,
+                        color: '#94a3b8',
+                        font: { size: 9.5 },
+                        callback: (v) => {
+                            const d = new Date(peakUtcMs + v * 86400000);
+                            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+                        }
+                    }
                 }
             }
         }

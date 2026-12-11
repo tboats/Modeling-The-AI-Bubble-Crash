@@ -370,6 +370,35 @@ def build_payrolls_series(payrolls_data: Dict[str, Any], window: int = 12) -> Di
     }
 
 
+def build_bust_probability_series(
+    peak_date_str: str,
+    history_log: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Convert checkpoint history log into a linear days-from-peak bust probability series."""
+    peak_dt = datetime.strptime(peak_date_str, "%Y-%m-%d")
+    points: List[Dict[str, Any]] = []
+    max_day = 60
+    for row in history_log:
+        dt = datetime.strptime(row["date"], "%Y-%m-%d")
+        days = (dt - peak_dt).days
+        max_day = max(max_day, days)
+        points.append(
+            {
+                "x": days,
+                "y": row["bust_prob_pct"],
+                "score": row["composite_score"],
+                "label": f"{row['date']} • {row['event']}",
+            }
+        )
+    # Pad right edge cleanly to next 15-day tick multiple (at least 65)
+    axis_max = max(65, ((max_day // 15) + 1) * 15)
+    return {
+        "points": points,
+        "axis_max": axis_max,
+        "threshold": [{"x": 0, "y": 50}, {"x": axis_max, "y": 50}],
+    }
+
+
 def generate_monitor_html(
     data: Dict[str, Any] | None = None,
     core_href: str = "ai_bubble_burst_report.html",
@@ -383,6 +412,7 @@ def generate_monitor_html(
     traj_series = build_trajectory_series(meta["cycle_peak_date"], status["trajectory_comparison"])
     cds_series = build_cds_series(status.get("cds_history", {}))
     payrolls_series = build_payrolls_series(status.get("payrolls_history", {}))
+    bust_prob_series = build_bust_probability_series(meta["cycle_peak_date"], status["history_log"])
 
     composite_score = compute_composite_score(signposts)
     spx_drawdown_pct = ((bench["spx_current_close"] / bench["spx_peak_high"]) - 1.0) * 100.0
@@ -412,6 +442,8 @@ def generate_monitor_html(
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{meta['title']} — {meta['as_of_display']}</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
     <style>
         :root {{
             --bg-canvas: #060a13;
@@ -603,8 +635,90 @@ def generate_monitor_html(
         .chart-wrap {{
             position: relative;
             flex: 1;
-            min-height: 275px;
-            max-height: 315px;
+            min-height: 225px;
+            max-height: 255px;
+        }}
+        .mini-prob-section {{
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }}
+        .mini-prob-head {{
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+        }}
+        .mini-prob-title {{
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #fb923c;
+            font-weight: 700;
+        }}
+        .mini-prob-meta {{
+            font-size: 0.73rem;
+            color: var(--text-muted);
+        }}
+        .mini-prob-wrap {{
+            position: relative;
+            height: 125px;
+        }}
+        .rationale-strip {{
+            background: linear-gradient(90deg, rgba(249, 115, 22, 0.12) 0%, rgba(56, 189, 248, 0.08) 100%);
+            border: 1px solid rgba(249, 115, 22, 0.4);
+            border-left: 4px solid #f97316;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 0.86rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }}
+        .rationale-strip .mover-line {{
+            margin-top: 4px;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }}
+        .chart-head-row {{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }}
+        .chart-head-row .panel-title {{
+            margin-bottom: 0;
+        }}
+        .zoom-controls {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }}
+        .zoom-btn {{
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }}
+        .zoom-btn:hover, .zoom-btn.active {{
+            background: rgba(56, 189, 248, 0.25);
+            border-color: #38bdf8;
+            color: #ffffff;
+        }}
+        .zoom-btn.reset {{
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            border-color: var(--border);
+        }}
+        .zoom-btn.reset:hover {{
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
         }}
 
         /* STOPLIGHT GRID */
@@ -977,10 +1091,21 @@ def generate_monitor_html(
             <div class="mini-kpi">
                 <div class="lbl">Macro / Policy</div>
                 <div class="val" style="color: var(--red);">Fed {bench.get('fed_funds_range', '4.00%–4.25%')}</div>
-                <div class="sub">Jobs {bench.get('nov_payrolls_k', -6)}k • Core PCE {bench['core_pce_yoy_pct']:.1f}%</div>
+                <div class="sub">CPI {bench.get('nov_cpi_yoy_pct', 3.7):.1f}% • Jobs {bench.get('nov_payrolls_k', -6)}k</div>
             </div>
         </div>
     </header>
+
+    <!-- TOP BUST RISK JUSTIFICATION & LATEST MOVER -->
+    <div class="rationale-strip">
+        <div>
+            <strong style="color:#fb923c;">Why {regime['earnings_bust_probability_pct']}% Earnings Bust Probability:</strong>
+            {regime.get('probability_justification', regime['narrative'])}
+        </div>
+        <div class="mover-line">
+            <strong style="color:#38bdf8;">Latest Mover:</strong> {regime.get('latest_mover', '')}
+        </div>
+    </div>
 
     <!-- HERO ROW: COMPOSITE GAUGE + ACTUAL VS MODEL TRAJECTORY -->
     <section class="hero-grid">
@@ -1011,12 +1136,31 @@ def generate_monitor_html(
         </div>
 
         <div class="panel chart-panel">
-            <div class="panel-title">Where Are We Now? Actual S&amp;P 500 vs. Modeled Crash Corridor</div>
+            <div class="chart-head-row">
+                <div class="panel-title">Where Are We Now? Actual S&amp;P 500 vs. Modeled Crash Corridor</div>
+                <div class="zoom-controls">
+                    <button type="button" class="zoom-btn" onclick="zoomTrajectory(0, 4, -22, 1, this)">Zoom: Mo 0–4 (Bounds)</button>
+                    <button type="button" class="zoom-btn" onclick="zoomTrajectory(0, 12, -48, 2, this)">Mo 0–12</button>
+                    <button type="button" class="zoom-btn reset active" onclick="zoomTrajectory(0, 20, -58, 2, this)">Full 20M</button>
+                </div>
+            </div>
             <p class="chart-sub">
-                Actual S&amp;P 500 trajectory from the Oct 6, 2026 peak (7,845) overlaid onto our modeled 20-month crash cone (-23.1% Mild to -52.2% Systemic, centered at -40.1% Base).
+                Actual S&amp;P 500 trajectory from the Oct 6, 2026 peak (7,845) vs. modeled crash cone (-23.1% Mild to -52.2% Systemic). <em>Drag to zoom any region or use buttons; double-click to reset.</em>
             </p>
             <div class="chart-wrap">
                 <canvas id="actualVsModelChart"></canvas>
+            </div>
+            <div class="mini-prob-section">
+                <div class="mini-prob-head">
+                    <span class="mini-prob-title">Earnings-Driven Bust Probability Over Time</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="mini-prob-meta">Oct 6: {status['history_log'][0]['bust_prob_pct']}% &rarr; Current: <strong style="color:#f87171;">{regime['earnings_bust_probability_pct']}%</strong> (Dashed = 50%)</span>
+                        <button type="button" class="zoom-btn reset" onclick="resetChartZoom('bust')">Reset</button>
+                    </div>
+                </div>
+                <div class="mini-prob-wrap">
+                    <canvas id="bustProbChart"></canvas>
+                </div>
             </div>
         </div>
     </section>
@@ -1035,18 +1179,24 @@ def generate_monitor_html(
     <!-- CREDIT CDS & MACRO PAYROLLS TIME SERIES -->
     <section class="series-grid">
         <div class="panel">
-            <div class="panel-title">Credit Stress Time Series: 5-Year CDS Spreads (Jan–Dec 2026)</div>
+            <div class="chart-head-row">
+                <div class="panel-title">Credit Stress Time Series: 5-Year CDS Spreads (Jan–Dec 2026)</div>
+                <button type="button" class="zoom-btn reset" onclick="resetChartZoom('cds')">Reset Zoom</button>
+            </div>
             <p class="chart-sub">
-                Dual scale: Left axis = CoreWeave (high-yield neocloud distress); Right axis = Oracle &amp; Nvidia (IG tech widening). {cds_series['source_note']}
+                Dual scale: Left = CRWV; Right = ORCL &amp; NVDA. Drag to zoom; double-click to reset. {cds_series['source_note']}
             </p>
             <div class="series-chart-wrap">
                 <canvas id="cdsHistoryChart"></canvas>
             </div>
         </div>
         <div class="panel">
-            <div class="panel-title">Macro Labor Time Series: US Nonfarm Payrolls (Dec 2025 – Nov 2026)</div>
+            <div class="chart-head-row">
+                <div class="panel-title">Macro Labor Time Series: US Nonfarm Payrolls (Dec 2025 – Nov 2026)</div>
+                <button type="button" class="zoom-btn reset" onclick="resetChartZoom('payrolls')">Reset Zoom</button>
+            </div>
             <p class="chart-sub">
-                Monthly net job gains/losses (thousands, SA) with 3-month rolling trend. {payrolls_series['source_note']}
+                Monthly net job gains/losses (k, SA) &amp; 3M rolling trend. Drag to zoom; double-click to reset.
             </p>
             <div class="series-chart-wrap">
                 <canvas id="payrollsHistoryChart"></canvas>
@@ -1120,6 +1270,47 @@ def generate_monitor_html(
 </div>
 
 <script>
+const monitorCharts = {{}};
+const zoomConfig = {{
+    zoom: {{
+        drag: {{
+            enabled: true,
+            backgroundColor: 'rgba(56, 189, 248, 0.14)',
+            borderColor: 'rgba(56, 189, 248, 0.7)',
+            borderWidth: 1
+        }},
+        wheel: {{ enabled: true }},
+        pinch: {{ enabled: true }},
+        mode: 'xy'
+    }}
+}};
+
+function zoomTrajectory(xMin, xMax, yMin, yMax, btnEl) {{
+    const chart = monitorCharts.traj;
+    if (!chart) return;
+    if (typeof chart.resetZoom === 'function') chart.resetZoom();
+    chart.options.scales.x.min = xMin;
+    chart.options.scales.x.max = xMax;
+    chart.options.scales.x.ticks.stepSize = (xMax - xMin) <= 5 ? 0.5 : 2;
+    chart.options.scales.y.min = yMin;
+    chart.options.scales.y.max = yMax;
+    chart.update();
+    if (btnEl) {{
+        btnEl.parentElement.querySelectorAll('.zoom-btn').forEach((b) => b.classList.remove('active'));
+        btnEl.classList.add('active');
+    }}
+}}
+
+function resetChartZoom(key) {{
+    const chart = monitorCharts[key];
+    if (!chart) return;
+    if (key === 'traj') {{
+        zoomTrajectory(0, 20, -58, 2, null);
+        return;
+    }}
+    if (typeof chart.resetZoom === 'function') chart.resetZoom();
+}}
+
 window.addEventListener('DOMContentLoaded', () => {{
     const mild = {json.dumps(traj_series['mild'])};
     const base = {json.dumps(traj_series['base'])};
@@ -1131,7 +1322,9 @@ window.addEventListener('DOMContentLoaded', () => {{
     const minLowY = Math.min(...actualLow.map((p) => p.y));
     const actualLowRadii = actualLow.map((p) => (p.y === minLowY && p.y < 0 ? 7 : 0));
 
-    new Chart(document.getElementById('actualVsModelChart'), {{
+    const trajCanvas = document.getElementById('actualVsModelChart');
+    trajCanvas.addEventListener('dblclick', () => resetChartZoom('traj'));
+    monitorCharts.traj = new Chart(trajCanvas, {{
         type: 'line',
         data: {{
             datasets: [
@@ -1216,7 +1409,8 @@ window.addEventListener('DOMContentLoaded', () => {{
                             return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%';
                         }}
                     }}
-                }}
+                }},
+                zoom: zoomConfig
             }},
             scales: {{
                 y: {{
@@ -1258,7 +1452,9 @@ window.addEventListener('DOMContentLoaded', () => {{
 
     // CDS History Chart (Dual Y-Axis, Linear 2026 Monthly X-Axis)
     const monthNames2026 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    new Chart(document.getElementById('cdsHistoryChart'), {{
+    const cdsCanvas = document.getElementById('cdsHistoryChart');
+    cdsCanvas.addEventListener('dblclick', () => resetChartZoom('cds'));
+    monitorCharts.cds = new Chart(cdsCanvas, {{
         type: 'line',
         data: {{
             datasets: [
@@ -1312,7 +1508,8 @@ window.addEventListener('DOMContentLoaded', () => {{
                         title: (items) => items.length ? items[0].raw.label : '',
                         label: (ctx) => ctx.dataset.label.split(' (')[0] + ': ' + ctx.parsed.y + ' bps'
                     }}
-                }}
+                }},
+                zoom: zoomConfig
             }},
             scales: {{
                 yCrwv: {{
@@ -1354,7 +1551,9 @@ window.addEventListener('DOMContentLoaded', () => {{
     const payLabels = {json.dumps(payrolls_series['labels'])};
     const payChanges = {json.dumps(payrolls_series['changes'])};
     const payAvg = {json.dumps(payrolls_series['rolling_3m'])};
-    new Chart(document.getElementById('payrollsHistoryChart'), {{
+    const payCanvas = document.getElementById('payrollsHistoryChart');
+    payCanvas.addEventListener('dblclick', () => resetChartZoom('payrolls'));
+    monitorCharts.payrolls = new Chart(payCanvas, {{
         type: 'bar',
         data: {{
             labels: payLabels,
@@ -1397,7 +1596,8 @@ window.addEventListener('DOMContentLoaded', () => {{
                     callbacks: {{
                         label: (ctx) => ctx.dataset.label + ': ' + (ctx.parsed.y > 0 ? '+' : '') + ctx.parsed.y + 'k'
                     }}
-                }}
+                }},
+                zoom: zoomConfig
             }},
             scales: {{
                 y: {{
@@ -1413,6 +1613,91 @@ window.addEventListener('DOMContentLoaded', () => {{
                 x: {{
                     grid: {{ color: 'rgba(30, 45, 71, 0.35)' }},
                     ticks: {{ color: '#94a3b8', font: {{ size: 10 }} }}
+                }}
+            }}
+        }}
+    }});
+
+    // Compact Hero Bust Probability Time Series (Linear Days From Cycle Peak)
+    const peakParts = {json.dumps([int(p) for p in meta['cycle_peak_date'].split('-')])};
+    const peakUtcMs = Date.UTC(peakParts[0], peakParts[1] - 1, peakParts[2]);
+    const bustProbPts = {json.dumps(bust_prob_series['points'])};
+    const bustProbThreshold = {json.dumps(bust_prob_series['threshold'])};
+    const bustProbAxisMax = {bust_prob_series['axis_max']};
+    const bustCanvas = document.getElementById('bustProbChart');
+    bustCanvas.addEventListener('dblclick', () => resetChartZoom('bust'));
+    monitorCharts.bust = new Chart(bustCanvas, {{
+        type: 'line',
+        data: {{
+            datasets: [
+                {{
+                    label: '50% Inflection',
+                    data: bustProbThreshold,
+                    borderColor: 'rgba(148, 163, 184, 0.45)',
+                    borderDash: [4, 4],
+                    borderWidth: 1.5,
+                    pointRadius: 0,
+                    fill: false
+                }},
+                {{
+                    label: 'Earnings-Driven Bust Probability (%)',
+                    data: bustProbPts,
+                    borderColor: '#f97316',
+                    backgroundColor: 'rgba(249, 115, 22, 0.16)',
+                    borderWidth: 3,
+                    pointRadius: bustProbPts.map((_, idx) => (idx === bustProbPts.length - 1 ? 6 : 3.5)),
+                    pointBackgroundColor: '#ef4444',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 1.5,
+                    tension: 0.15,
+                    fill: 'origin'
+                }}
+            ]
+        }},
+        options: {{
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {{
+                mode: 'nearest',
+                intersect: false
+            }},
+            plugins: {{
+                legend: {{ display: false }},
+                tooltip: {{
+                    filter: (item) => item.datasetIndex === 1,
+                    callbacks: {{
+                        title: (items) => items.length ? items[0].raw.label : '',
+                        label: (ctx) => 'Bust Prob: ' + ctx.parsed.y + '% (Risk Index: ' + ctx.raw.score + '/100)'
+                    }}
+                }},
+                zoom: zoomConfig
+            }},
+            scales: {{
+                y: {{
+                    min: 0,
+                    max: 75,
+                    grid: {{ color: 'rgba(30, 45, 71, 0.55)' }},
+                    ticks: {{
+                        stepSize: 25,
+                        color: '#94a3b8',
+                        font: {{ size: 9.5 }},
+                        callback: (v) => v + '%'
+                    }}
+                }},
+                x: {{
+                    type: 'linear',
+                    min: 0,
+                    max: bustProbAxisMax,
+                    grid: {{ color: 'rgba(30, 45, 71, 0.35)' }},
+                    ticks: {{
+                        stepSize: 15,
+                        color: '#94a3b8',
+                        font: {{ size: 9.5 }},
+                        callback: (v) => {{
+                            const d = new Date(peakUtcMs + v * 86400000);
+                            return d.toLocaleDateString('en-US', {{ month: 'short', day: 'numeric', timeZone: 'UTC' }});
+                        }}
+                    }}
                 }}
             }}
         }}

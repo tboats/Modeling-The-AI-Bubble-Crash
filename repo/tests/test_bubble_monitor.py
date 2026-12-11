@@ -10,6 +10,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from generate_monitor_infographic import (
+    build_bust_probability_series,
     build_cds_series,
     build_payrolls_series,
     build_trajectory_series,
@@ -53,28 +54,40 @@ def test_build_trajectory_series_uses_proportional_linear_months():
     assert 1.65 < actual_x[3] < 1.85  # Nov 27 is ~1.71 months after Oct 6
     assert 1.9 < actual_x[4] < 2.05  # Dec 4 is ~1.94 months after Oct 6
     assert 2.05 < actual_x[5] < 2.2  # Dec 9 is ~2.10 months after Oct 6
+    assert 2.10 < actual_x[7] < 2.3  # Dec 11 is ~2.17 months after Oct 6
 
 
 def test_compute_composite_score_matches_weighted_formula():
     sample = [
-        {"weight": 0.35, "score": 42},
-        {"weight": 0.30, "score": 35},
-        {"weight": 0.25, "score": 88},
-        {"weight": 0.10, "score": 78},
+        {"weight": 0.35, "score": 48},
+        {"weight": 0.30, "score": 30},
+        {"weight": 0.25, "score": 89},
+        {"weight": 0.10, "score": 84},
     ]
-    # 14.7 + 10.5 + 22.0 + 7.8 = 55.0 -> 55
-    assert compute_composite_score(sample) == 55
+    # 16.8 + 9.0 + 22.25 + 8.4 = 56.45 -> 56
+    assert compute_composite_score(sample) == 56
 
 
 def test_generate_monitor_html_contains_expected_sections_and_clean_currency():
+    data = load_monitor_status()
+    bp = build_bust_probability_series(data["metadata"]["cycle_peak_date"], data["history_log"])
+    assert bp["points"][0]["x"] == 0
+    assert bp["points"][0]["y"] == 15
+    assert bp["points"][-1]["y"] == 56
+
     html = generate_monitor_html()
     assert "AI Bubble Crash Monitor" in html
     assert "Regime Probability Split" in html
     assert "Regime Odds" not in html
-    assert "55" in html
-    assert "Nscale halted work" in html
+    assert "Why 56% Earnings Bust Probability:" in html
+    assert "Latest Mover:" in html
+    assert "zoomTrajectory" in html
+    assert "chartjs-plugin-zoom" in html
+    assert "56" in html
+    assert "Bloomberg Intelligence cut" in html
     assert "4.00%–4.25%" in html
     assert "actualVsModelChart" in html
+    assert "bustProbChart" in html
     assert "cdsHistoryChart" in html
     assert "payrollsHistoryChart" in html
     # Guard against literal escaped dollar signs leaking into rendered HTML
