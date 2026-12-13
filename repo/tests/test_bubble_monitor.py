@@ -90,5 +90,8 @@ def test_generate_monitor_html_contains_expected_sections_and_clean_currency():
     assert "bustProbChart" in html
     assert "cdsHistoryChart" in html
     assert "payrollsHistoryChart" in html
+    assert "formatAxisTick" in html
+    assert "includeBounds: false" in html
+    assert "wheel: { enabled: false }" in html
     # Guard against literal escaped dollar signs leaking into rendered HTML
     assert "\\$" not in html

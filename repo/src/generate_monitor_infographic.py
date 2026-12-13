@@ -1271,19 +1271,40 @@ def generate_monitor_html(
 
 <script>
 const monitorCharts = {{}};
-const zoomConfig = {{
-    zoom: {{
-        drag: {{
-            enabled: true,
-            backgroundColor: 'rgba(56, 189, 248, 0.14)',
-            borderColor: 'rgba(56, 189, 248, 0.7)',
-            borderWidth: 1
-        }},
-        wheel: {{ enabled: true }},
-        pinch: {{ enabled: true }},
-        mode: 'xy'
+function makeZoomConfig(limits) {{
+    return {{
+        limits: limits || {{}},
+        zoom: {{
+            drag: {{
+                enabled: true,
+                backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                borderColor: 'rgba(56, 189, 248, 0.7)',
+                borderWidth: 1
+            }},
+            wheel: {{ enabled: false }},
+            pinch: {{ enabled: true }},
+            mode: 'xy'
+        }}
+    }};
+}}
+
+function formatAxisTick(val, ticks, suffix = '', signed = false, forceInt = false) {{
+    if (typeof val !== 'number' || !Number.isFinite(val)) return '';
+    let maxDecimals = 0;
+    if (!forceInt) {{
+        let step = 1;
+        if (Array.isArray(ticks) && ticks.length >= 3) {{
+            step = Math.abs(ticks[2].value - ticks[1].value) || Math.abs(ticks[1].value - ticks[0].value) || 1;
+        }} else if (Array.isArray(ticks) && ticks.length === 2) {{
+            step = Math.abs(ticks[1].value - ticks[0].value) || 1;
+        }}
+        maxDecimals = step >= 1 ? 0 : (step >= 0.1 ? 1 : 2);
     }}
-}};
+    const rounded = Number(val.toFixed(maxDecimals));
+    const clean = Object.is(rounded, -0) ? 0 : rounded;
+    const prefix = signed && clean > 0 ? '+' : '';
+    return prefix + clean + suffix;
+}}
 
 function zoomTrajectory(xMin, xMax, yMin, yMax, btnEl) {{
     const chart = monitorCharts.traj;
@@ -1410,7 +1431,10 @@ window.addEventListener('DOMContentLoaded', () => {{
                         }}
                     }}
                 }},
-                zoom: zoomConfig
+                zoom: makeZoomConfig({{
+                    x: {{ min: 0, max: 20, minRange: 1 }},
+                    y: {{ min: -60, max: 5, minRange: 5 }}
+                }})
             }},
             scales: {{
                 y: {{
@@ -1419,7 +1443,8 @@ window.addEventListener('DOMContentLoaded', () => {{
                     grid: {{ color: 'rgba(30, 45, 71, 0.7)' }},
                     ticks: {{
                         color: '#94a3b8',
-                        callback: (v) => v + '%'
+                        includeBounds: false,
+                        callback: (v, idx, ticks) => formatAxisTick(v, ticks, '%')
                     }},
                     title: {{
                         display: true,
@@ -1437,7 +1462,12 @@ window.addEventListener('DOMContentLoaded', () => {{
                         stepSize: 2,
                         color: '#94a3b8',
                         font: {{ size: 10.5 }},
-                        callback: (v) => v === 0 ? '0 (Peak)' : 'Mo ' + v
+                        includeBounds: false,
+                        callback: (v, idx, ticks) => {{
+                            const rounded = Number(v.toFixed(1));
+                            const clean = Object.is(rounded, -0) ? 0 : rounded;
+                            return clean === 0 ? '0 (Peak)' : 'Mo ' + clean;
+                        }}
                     }},
                     title: {{
                         display: true,
@@ -1509,7 +1539,11 @@ window.addEventListener('DOMContentLoaded', () => {{
                         label: (ctx) => ctx.dataset.label.split(' (')[0] + ': ' + ctx.parsed.y + ' bps'
                     }}
                 }},
-                zoom: zoomConfig
+                zoom: makeZoomConfig({{
+                    x: {{ min: 0, max: 11.5, minRange: 1 }},
+                    yCrwv: {{ min: 0, max: 1800, minRange: 50 }},
+                    yIg: {{ min: 0, max: 550, minRange: 25 }}
+                }})
             }},
             scales: {{
                 yCrwv: {{
@@ -1518,7 +1552,11 @@ window.addEventListener('DOMContentLoaded', () => {{
                     min: 0,
                     max: 1600,
                     grid: {{ color: 'rgba(30, 45, 71, 0.65)' }},
-                    ticks: {{ color: '#f87171', callback: (v) => v + ' bps' }},
+                    ticks: {{
+                        color: '#f87171',
+                        includeBounds: false,
+                        callback: (v, idx, ticks) => formatAxisTick(v, ticks, ' bps', false, true)
+                    }},
                     title: {{ display: true, text: 'CRWV (bps)', color: '#f87171', font: {{ size: 10.5 }} }}
                 }},
                 yIg: {{
@@ -1527,7 +1565,11 @@ window.addEventListener('DOMContentLoaded', () => {{
                     min: 0,
                     max: 450,
                     grid: {{ drawOnChartArea: false }},
-                    ticks: {{ color: '#fbbf24', callback: (v) => v + ' bps' }},
+                    ticks: {{
+                        color: '#fbbf24',
+                        includeBounds: false,
+                        callback: (v, idx, ticks) => formatAxisTick(v, ticks, ' bps', false, true)
+                    }},
                     title: {{ display: true, text: 'ORCL / NVDA (bps)', color: '#fbbf24', font: {{ size: 10.5 }} }}
                 }},
                 x: {{
@@ -1539,7 +1581,19 @@ window.addEventListener('DOMContentLoaded', () => {{
                         stepSize: 1,
                         color: '#94a3b8',
                         font: {{ size: 10 }},
-                        callback: (v) => monthNames2026[v] || ''
+                        includeBounds: false,
+                        callback: (v, idx, ticks) => {{
+                            const span = ticks.length > 1 ? Math.abs(ticks[ticks.length - 1].value - ticks[0].value) : 12;
+                            if (Math.abs(v - Math.round(v)) < 0.05) {{
+                                return monthNames2026[Math.round(v)] || '';
+                            }}
+                            if (span <= 4) {{
+                                const mIdx = Math.floor(Math.max(0, Math.min(11, v + 1e-6)));
+                                const day = Math.min(31, Math.max(1, Math.round((v - mIdx) * 30.4375) + 1));
+                                return monthNames2026[mIdx] ? monthNames2026[mIdx] + ' ' + day : '';
+                            }}
+                            return '';
+                        }}
                     }},
                     title: {{ display: true, text: '2026 Timeline (Consistent Monthly Scale)', color: '#94a3b8', font: {{ size: 10.5 }} }}
                 }}
@@ -1597,7 +1651,9 @@ window.addEventListener('DOMContentLoaded', () => {{
                         label: (ctx) => ctx.dataset.label + ': ' + (ctx.parsed.y > 0 ? '+' : '') + ctx.parsed.y + 'k'
                     }}
                 }},
-                zoom: zoomConfig
+                zoom: makeZoomConfig({{
+                    y: {{ min: -300, max: 350, minRange: 20 }}
+                }})
             }},
             scales: {{
                 y: {{
@@ -1606,7 +1662,8 @@ window.addEventListener('DOMContentLoaded', () => {{
                     grid: {{ color: 'rgba(30, 45, 71, 0.65)' }},
                     ticks: {{
                         color: '#94a3b8',
-                        callback: (v) => (v > 0 ? '+' : '') + v + 'k'
+                        includeBounds: false,
+                        callback: (v, idx, ticks) => formatAxisTick(v, ticks, 'k', true, true)
                     }},
                     title: {{ display: true, text: 'MoM Job Change (Thousands)', color: '#94a3b8', font: {{ size: 10.5 }} }}
                 }},
@@ -1670,7 +1727,10 @@ window.addEventListener('DOMContentLoaded', () => {{
                         label: (ctx) => 'Bust Prob: ' + ctx.parsed.y + '% (Risk Index: ' + ctx.raw.score + '/100)'
                     }}
                 }},
-                zoom: zoomConfig
+                zoom: makeZoomConfig({{
+                    x: {{ min: 0, max: bustProbAxisMax, minRange: 5 }},
+                    y: {{ min: 0, max: 100, minRange: 10 }}
+                }})
             }},
             scales: {{
                 y: {{
@@ -1681,7 +1741,8 @@ window.addEventListener('DOMContentLoaded', () => {{
                         stepSize: 25,
                         color: '#94a3b8',
                         font: {{ size: 9.5 }},
-                        callback: (v) => v + '%'
+                        includeBounds: false,
+                        callback: (v, idx, ticks) => formatAxisTick(v, ticks, '%', false, true)
                     }}
                 }},
                 x: {{
@@ -1693,8 +1754,9 @@ window.addEventListener('DOMContentLoaded', () => {{
                         stepSize: 15,
                         color: '#94a3b8',
                         font: {{ size: 9.5 }},
+                        includeBounds: false,
                         callback: (v) => {{
-                            const d = new Date(peakUtcMs + v * 86400000);
+                            const d = new Date(peakUtcMs + Math.round(v) * 86400000);
                             return d.toLocaleDateString('en-US', {{ month: 'short', day: 'numeric', timeZone: 'UTC' }});
                         }}
                     }}

@@ -1249,6 +1249,9 @@ def _build_report_html(core_href: str, docs_prefix: str) -> str:
                         }}
                     }},
                     zoom: {{
+                        limits: {{
+                            y: {{ min: -65, max: 5, minRange: 5 }}
+                        }},
                         zoom: {{
                             drag: {{
                                 enabled: true,
@@ -1256,7 +1259,7 @@ def _build_report_html(core_href: str, docs_prefix: str) -> str:
                                 borderColor: 'rgba(56, 189, 248, 0.7)',
                                 borderWidth: 1
                             }},
-                            wheel: {{ enabled: true }},
+                            wheel: {{ enabled: false }},
                             pinch: {{ enabled: true }},
                             mode: 'xy'
                         }}
@@ -1270,7 +1273,11 @@ def _build_report_html(core_href: str, docs_prefix: str) -> str:
                         grid: {{ color: '#2e3a52' }}, 
                         ticks: {{ 
                             color: '#94a3b8',
-                            callback: function(value) {{ return value + '%'; }}
+                            includeBounds: false,
+                            callback: function(value) {{
+                                const rounded = Number(value.toFixed(1));
+                                return (Object.is(rounded, -0) ? 0 : rounded) + '%';
+                            }}
                         }} 
                     }},
                     x: {{ 
