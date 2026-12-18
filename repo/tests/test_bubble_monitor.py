@@ -32,7 +32,8 @@ def test_build_cds_and_payrolls_series():
     assert len(cds["crwv"]) >= 5
     assert len(cds["orcl"]) >= 8
     assert len(cds["nvda"]) >= 6
-    assert cds["orcl"][-1]["y"] == 400.0
+    assert cds["orcl"][-1]["y"] == 375.8
+    assert cds["crwv"][-1]["y"] == 1297.4
 
     payrolls = build_payrolls_series(data["payrolls_history"], window=12)
     assert len(payrolls["labels"]) == 12
@@ -55,6 +56,7 @@ def test_build_trajectory_series_uses_proportional_linear_months():
     assert 1.9 < actual_x[4] < 2.05  # Dec 4 is ~1.94 months after Oct 6
     assert 2.05 < actual_x[5] < 2.2  # Dec 9 is ~2.10 months after Oct 6
     assert 2.10 < actual_x[7] < 2.3  # Dec 11 is ~2.17 months after Oct 6
+    assert 2.30 < actual_x[8] < 2.45  # Dec 17 is ~2.37 months after Oct 6
 
 
 def test_compute_composite_score_matches_weighted_formula():
@@ -73,18 +75,18 @@ def test_generate_monitor_html_contains_expected_sections_and_clean_currency():
     bp = build_bust_probability_series(data["metadata"]["cycle_peak_date"], data["history_log"])
     assert bp["points"][0]["x"] == 0
     assert bp["points"][0]["y"] == 15
-    assert bp["points"][-1]["y"] == 56
+    assert bp["points"][-1]["y"] == 52
 
     html = generate_monitor_html()
     assert "AI Bubble Crash Monitor" in html
     assert "Regime Probability Split" in html
     assert "Regime Odds" not in html
-    assert "Why 56% Earnings Bust Probability:" in html
+    assert "Why 52% Earnings Bust Probability:" in html
     assert "Latest Mover:" in html
     assert "zoomTrajectory" in html
     assert "chartjs-plugin-zoom" in html
-    assert "56" in html
-    assert "Bloomberg Intelligence cut" in html
+    assert "52" in html
+    assert "Micron Q1 FY27 crushed" in html
     assert "4.00%–4.25%" in html
     assert "actualVsModelChart" in html
     assert "bustProbChart" in html

@@ -2,23 +2,25 @@
   "metadata": {
     "title": "AI Bubble Crash Monitor",
     "subtitle": "Live Stoplight Tracking & Regime Risk Assessment vs. First-Principles Crash Model",
-    "as_of_date": "2026-12-11",
-    "as_of_display": "Dec 11, 2026",
+    "as_of_date": "2026-12-17",
+    "as_of_display": "Dec 17, 2026",
     "cycle_peak_date": "2026-10-06",
-    "weeks_since_peak": 9.4,
-    "months_since_peak": 2.17
+    "weeks_since_peak": 10.3,
+    "months_since_peak": 2.37
   },
   "market_benchmark": {
     "spx_peak_high": 7844.52,
     "spx_peak_close": 7818.93,
-    "spx_current_close": 7066.17,
+    "spx_current_close": 7196.60,
     "spx_2mo_low": 6882.66,
     "ndx_peak_high": 27722.75,
-    "ndx_current_close": 23587.96,
+    "ndx_current_close": 24420.18,
     "ndx_2mo_low": 22513.01,
     "core_pce_yoy_pct": 3.3,
     "nov_cpi_yoy_pct": 3.7,
     "nov_core_cpi_yoy_pct": 2.9,
+    "nov_retail_sales_mom_pct": 0.0,
+    "us_10y_yield_pct": 4.95,
     "q3_gdp_annualized_pct": 4.3,
     "nov_payrolls_k": -6,
     "unemployment_rate_pct": 4.0,
@@ -26,14 +28,14 @@
   },
   "regime_assessment": {
     "overall_status": "ACTIVE WARNING",
-    "headline": "S&P -9.9% on 3.7% CPI & Neocloud CapEx Cuts; AVGO $125B Holds Silicon",
-    "current_phase": "Stage 2.2 — Two-Track Fracture (Neocloud Bust vs. Hyperscaler XPU)",
-    "earnings_bust_probability_pct": 56,
-    "valuation_reset_probability_pct": 44,
-    "probability_delta_3w": "+41 pts vs. Oct Peak",
-    "probability_justification": "An earnings-driven bust is now slightly more likely than not (56%) because credit stress (ORCL CDS >400 bps) and 4.00%–4.25% Fed tightening are forcing leveraged neoclouds to slash builds, while hyperscaler custom-XPU resilience (AVGO $125B guide) keeps odds from jumping higher.",
-    "latest_mover": "Dec 11 (+1 pt to 56%): Bloomberg cut 2027–30 neocloud CapEx 40%–50% & 3.7% CPI hit SPX (-9.9% off peak), partially offset by Broadcom's +8.7% XPU surge.",
-    "narrative": "Markets split sharply into two tracks: Bloomberg cut 2027–2030 neocloud CapEx forecasts 40%–50% after Nscale's pause, sending CRWV (-7.2%), NBIS (-6.6%), and APLD (-8.4%) plunging as Nov CPI (3.7%) stoked Jan Fed hike fears (SPX -9.9%). Yet Broadcom surged +8.7% on a raised $125B FY27 AI guide, keeping upstream hyperscaler silicon green."
+    "headline": "MU 87% GM, Anthropic $17B & CRWV $4.35B SPV Spark +3.2% Rally; ORCL FCF -$24.4B & 10Y ~5% Cap Relief",
+    "current_phase": "Stage 2.2 — Two-Track Fracture (Silicon & IG SPVs Rally vs. HoldCo Credit Stress)",
+    "earnings_bust_probability_pct": 52,
+    "valuation_reset_probability_pct": 48,
+    "probability_delta_3w": "+37 pts vs. Oct Peak",
+    "probability_justification": "Earnings-bust odds eased slightly to 52% (-4 pts) as Micron's sold-out CY27 HBM blowout (87% GM), CoreWeave's $4.35B Meta-SPV close, and Anthropic's $17B GPU debt talks tempered near-term demand-cliff fears—yet Oracle's -$24.4B Q2 FCF, 1,297 bps CRWV CDS, and ~5% 10Y yields keep risk above 50%.",
+    "latest_mover": "Dec 17 (-4 pts to 52%): Micron 87% GM/sold-out CY27 HBM + Lutnick hearing relief & Anthropic $17B GPU debt talks fueled NVDA +11.8% & SPX +3.19% (-8.3% off peak).",
+    "narrative": "A fierce semiconductor relief rally lifted SPX +3.19% (-8.3% off peak) and NVDA +11.75% after Micron posted 87% gross margins (CY27 HBM sold out), Oracle grew IaaS +146% YoY, and CoreWeave closed a $4.35B IG SPV. Beneath the surface rally, structural strain persists: ORCL burned -$24.4B Q2 FCF, CRWV HoldCo CDS jumped to 1,297 bps, and 10Y Treasury yields neared 4.99%."
   },
   "signposts": [
     {
@@ -42,18 +44,18 @@
       "name": "Hyperscaler CapEx & Physical Builds",
       "role": "The Fundamental Spark",
       "status": "amber",
-      "status_label": "AMBER — NEOCLOUD CAPEX SLASHED 40%–50%",
+      "status_label": "AMBER — SPVS & ORCL +146% VS. -$24.4B FCF",
       "weight": 0.35,
-      "score": 48,
-      "trend": "deteriorating",
-      "trend_label": "Neoclouds Cut; Big-4 Holding",
+      "score": 46,
+      "trend": "mixed",
+      "trend_label": "Debt-Funded CapEx Holding; FCF Strained",
       "key_readings": [
-        "Bloomberg Intelligence cut 2027–2030 neocloud CapEx forecasts 40%–50% (Nscale, Crusoe, Lambda)",
-        "Nscale paused $45B WV Anthropic/MSFT site; APLD -78.4%, NBIS -71.9%, CRWV -66.6% off Jun peaks",
-        "Counter-balance: Meta ($135B–$145B '26 CapEx) rallied +5.85% Fri as Muse hit #1 EU app",
-        "Next decisive test: Oracle Q2 FY27 earnings on Mon Dec 14 after OpenAI's $50B ARR stall"
+        "Oracle Q2 FY27 IaaS surged +146% ($10.0B) & FY27 CapEx stayed $90B–$95B, but -$24.4B Q2 FCF & $638B RPO (-QoQ) flagged cash burn",
+        "Anthropic in talks w/ Goldman, Apollo & Blackstone for ~$17B ABS debt for Nvidia GPUs; CRWV closed $4.35B Meta-SPV",
+        "Neocloud cracks persist: Baird cut NBIS ($200->$110) on NJ delays; Nscale 8GW WV site paused & Bloomberg cut '27–'30 CapEx 40%–50%",
+        "Big-4 Hyperscalers track $700B–$800B '26 CapEx even as AI depreciation scales +30%–49% YoY"
       ],
-      "flip_trigger": "Turns RED (>70) if Oracle (Dec 14) or any Big-4 cuts 2027 CapEx growth below +10%."
+      "flip_trigger": "Turns RED (>70) if Big-4 Q4 calls guide 2027 CapEx growth below +10% or Anthropic/ORCL financing stalls."
     },
     {
       "id": "supply_chain_bullwhip",
@@ -61,18 +63,18 @@
       "name": "Silicon Order Book & Bullwhip",
       "role": "The Earnings Amplifier",
       "status": "green",
-      "status_label": "GREEN — AVGO $125B XPU & COWOS INTACT",
+      "status_label": "GREEN — MU 87% GM & CY27 HBM SOLD OUT",
       "weight": 0.30,
-      "score": 30,
+      "score": 24,
       "trend": "resilient",
-      "trend_label": "Custom XPU & HBM4 Tight",
+      "trend_label": "HBM4 Sold Out / Lutnick Overhang Eased",
       "key_readings": [
-        "Broadcom (+8.72% Fri) Q4 AI rev surged +245% YoY to $22.3B; raised FY27 AI guide to $125B",
-        "CEO Hock Tan: custom XPU demand still outpaces supply; Micron jumped +6.62% Fri on HBM4 tightness",
-        "TSMC CoWoS-L capacity remains heavily constrained for Nvidia Rubin (3x+ reticle) & Big-4 XPUs",
-        "Offset: NVDA (-47.6% off peak) still faces FY26 ICFR withdrawal & SEC/DOJ/grand jury probes"
+        "Micron Q1 FY27 crushed ($63.61B rev +366% YoY, 87.0% GM); guided Q2 $68.0B & confirmed CY27 HBM 100% sold out",
+        "HBM4 bit shipments set to pass HBM3E early CY27; custom HBM4E (16 Gbps) sampling w/ Nvidia",
+        "NVDA (+11.75%), AMD (+11.60%), AVGO (+7.87%), ANET (+7.62%, -0.1% off peak) surged post-Lutnick Senate hearing",
+        "TSMC Nov sales +60%+ YoY w/ CoWoS-L & N3P HBM4 base-die capacity still tightly booked"
       ],
-      "flip_trigger": "Turns AMBER/RED if hyperscalers defer TSMC CoWoS wafers or Broadcom/Nvidia XPUs see push-outs."
+      "flip_trigger": "Turns AMBER/RED if hyperscalers defer TSMC CoWoS wafers or HBM4/Rubin orders face push-outs."
     },
     {
       "id": "credit_spreads",
@@ -80,18 +82,18 @@
       "name": "Credit Spreads & Neocloud Stress",
       "role": "The Contagion Pipe",
       "status": "red",
-      "status_label": "RED — ORCL >400 BPS & NEOCLOUD CRUNCH",
+      "status_label": "RED — CRWV CDS 1,297 BPS & ORCL BONDS ~8.5%",
       "weight": 0.25,
-      "score": 89,
+      "score": 85,
       "trend": "worsening",
-      "trend_label": "ORCL Bonds >8% / Dilutive Raises",
+      "trend_label": "SPVs Clear While HoldCo Credit Stays Stressed",
       "key_readings": [
-        "Oracle 5Y CDS >400 bps & long-term USD bond yields pushed past 8% ahead of Dec 14 earnings",
-        "CoreWeave ($846M Q3 quarterly interest) priced $3.0B dilutive equity/warrants w/ Jane St.; CDS 1,200–1,300+",
-        "Applied Digital closed $1.49B 8.500% secured 2031 notes; Nscale scrapped $1.65B Anyscale buy & IPO",
-        "DXY surged to 21-mo high (105.71) after Fed hike, tightening global dollar liquidity"
+        "CRWV closed $4.35B Meta-SPV (SOFR+300 bps, ~7.4% yield), yet HoldCo 5Y CDS widened to 1,297.4 bps (unsecured bonds 15%–16%+)",
+        "ORCL 5Y CDS eased from 400 to 375.8 bps post-Q2 beat, though long USD bonds stay at 8.4%–9.0% yields",
+        "10-Year US Treasury yield pushed up to 4.93%–4.99% Dec 17, raising corporate refinancing hurdles",
+        "NVDA 5Y CDS remains elevated in 120–147 bps band amid $500B financing-platform & guarantee scrutiny"
       ],
-      "flip_trigger": "Escalates to 95+ if Oracle Dec 14 earnings trigger junk-downgrade fears or bank warehouse lines freeze."
+      "flip_trigger": "Escalates to 95+ if 10Y breaks >5.1% or CRWV Nasdaq-100 removal (Dec 21) triggers forced credit/equity unwind."
     },
     {
       "id": "macro_valuation",
@@ -99,18 +101,18 @@
       "name": "Equity De-Rating & Macro Rates",
       "role": "The Sentiment & Liquidity Vice",
       "status": "red",
-      "status_label": "RED — 3.7% CPI + SPX -9.9% OFF PEAK",
+      "status_label": "RED — 10Y NEAR 5% + FED HIKE VS. -6K JOBS",
       "weight": 0.10,
-      "score": 84,
-      "trend": "deteriorating",
-      "trend_label": "Jan Fed Hike Risk Priced",
+      "score": 78,
+      "trend": "volatile",
+      "trend_label": "Equities Bounced (-8.3%); Rates Tightening",
       "key_readings": [
-        "Dec 10 Nov CPI printed 3.7% YoY (2.9% Core CPI), stoking odds of a 3rd Fed hike as early as Jan 2027",
-        "S&P 500 plunged -2.91% Thu to 7,046.57; stabilized Fri at 7,066.17 (-9.9% off peak, near -10% correction)",
-        "Fed Chair Warsh's 12–0 hike to 4.00%–4.25% & >=2 2027 hikes collide directly with -6k Nov payrolls",
-        "Nasdaq Composite at 23,587.96 (-14.9% off peak); MSFT -21.3%, GOOGL -30.1%"
+        "S&P 500 surged +3.19% Dec 17 to 7,196.60 (-8.3% off peak); Nasdaq +4.14% to 24,420.18 (-11.9% off peak)",
+        "10Y Treasury yield climbed toward 4.99% ahead of Dec 23 Core PCE (Cleveland Fed nowcast ~3.32% YoY)",
+        "Nov Retail Sales (Dec 16) flat 0.0% MoM (+0.5% ex-gas) following Nov BLS payroll contraction (-6,000 jobs)",
+        "Fed Funds at 4.00%–4.25% post-Dec 9 hike with >=2 hikes projected for 2027 amid 3.7% Nov CPI"
       ],
-      "flip_trigger": "Already RED — stays >75 until inflation breaks below 2.5% or Fed halts tightening."
+      "flip_trigger": "Stays RED (>70) while Fed Funds >=4% + 10Y ~5% collide with softening labor (-6k payrolls)."
     }
   ],
   "transmission_pipeline": [
@@ -118,69 +120,69 @@
       "step": 1,
       "title": "Credit & Rate Tightening",
       "status": "red",
-      "badge": "ACTIVE (2 REDS)",
-      "summary": "Fed at 4.00%–4.25% + 3.7% CPI; ORCL >400 bps & 8%+ bonds; CRWV/APLD high-cost funding crunch."
+      "badge": "SPVS CLEAR / HOLDCO 1,297",
+      "summary": "CRWV SPV priced ~7.4%, but HoldCo CDS sits at 1,297 bps, ORCL bonds ~8.5%, and 10Y UST hit ~4.99%."
     },
     {
       "step": 2,
       "title": "Two-Track CapEx Split",
       "status": "amber",
-      "badge": "NEOCLOUDS CUT -45%",
-      "summary": "Bloomberg slashed 2027–30 neocloud CapEx 40%–50%; Big-4 (META) intact pending ORCL Dec 14."
+      "badge": "ORCL -$24.4B FCF / $17B ABS",
+      "summary": "ORCL IaaS +146% & Anthropic $17B ABS talks offset NBIS NJ delays & neocloud CapEx cuts."
     },
     {
       "step": 3,
       "title": "Chip Bullwhip EPS Shock",
       "status": "green",
-      "badge": "AVGO $125B HOLDING",
-      "summary": "AVGO +8.7% & MU +6.6% prove hyperscaler XPU/HBM4 orders haven't cracked despite NVDA probes."
+      "badge": "MU 87% GM / HBM SOLD OUT",
+      "summary": "MU Q1 $63.6B blowout (87% GM, CY27 HBM sold out) & NVDA +11.8% rally show intact silicon orders."
     },
     {
       "step": 4,
       "title": "Macro & Bank Contagion",
       "status": "amber",
-      "badge": "SPX -9.9% / -6K JOBS",
-      "summary": "S&P 500 on -10% correction doorstep as sticky 3.7% CPI + Jan hike risk meet -6k payrolls."
+      "badge": "SPX -8.3% / 10Y ~4.99%",
+      "summary": "Equities bounced off -10% correction, but ~5% 10Y yields & flat 0.0% retail sales tighten liquidity."
     }
   ],
   "cohort_telemetry": [
     {
       "name": "Neoclouds (CRWV / NBIS / APLD)",
       "ticker": "Neoclouds",
-      "peak_price": 122.00,
-      "current_price": 40.75,
+      "peak_price": 119.89,
+      "current_price": 51.61,
       "trough_low": 37.40,
-      "actual_drawdown_pct": -72.3,
+      "actual_drawdown_pct": -66.2,
       "intraday_low_pct": -74.2,
       "model_full_bust_pct": -75.0,
-      "note": "CRWV -66.6% ($40.75), NBIS -71.9% ($84.29), APLD -78.4% ($10.66) after Nscale/Bloomberg CapEx cuts."
+      "note": "CRWV -57.0% ($51.61, +9.4% 1D), NBIS -65.9% ($102.34, +9.6%), APLD -75.9% ($11.58) off 6M peaks."
     },
     {
       "name": "Cohort 1: Silicon (NVDA / AMD / MU / AVGO)",
       "ticker": "Semis Avg",
-      "actual_drawdown_pct": -35.6,
-      "intraday_low_pct": -46.3,
+      "actual_drawdown_pct": -26.9,
+      "intraday_low_pct": -46.8,
       "model_full_bust_pct": -86.5,
-      "note": "Split tape: AVGO -18.9% (+8.7% Fri) & MU -39.7% (+6.6%) cushioned NVDA -47.6% & AMD -36.2%."
+      "note": "Dec 17 squeeze: NVDA -43.3% (+11.8% 1D), AMD -23.0% (+11.6%), MU -31.5% (+7.2%), AVGO -9.9% (+7.9%)."
     },
     {
       "name": "Cohort 2: Hyperscalers (GOOGL/META/MSFT/AMZN)",
       "ticker": "Big-4 Average",
-      "actual_drawdown_pct": -18.9,
-      "intraday_low_pct": -25.6,
+      "actual_drawdown_pct": -16.9,
+      "intraday_low_pct": -26.5,
       "model_full_bust_pct": -46.9,
-      "note": "META -11.9% (+5.85% Fri), AMZN -12.1%, MSFT -21.3%, GOOGL -30.1% (ORCL -50.2%)."
+      "note": "META -9.7%, AMZN -9.7%, MSFT -21.3%, GOOGL -27.1% (ORCL bounced to -35.7% at $120.01)."
     },
     {
       "name": "S&P 500 Benchmark (^GSPC)",
       "ticker": "^GSPC",
       "peak_price": 7844.52,
-      "current_price": 7066.17,
+      "current_price": 7196.60,
       "trough_low": 6882.66,
-      "actual_drawdown_pct": -9.9,
+      "actual_drawdown_pct": -8.3,
       "intraday_low_pct": -12.3,
       "model_full_bust_pct": -40.1,
-      "note": "Plunged -2.91% Thu on 3.7% CPI & Fed hike fallout; closed Fri at -9.9% off Oct 6 peak."
+      "note": "Rallied +3.19% Dec 17 (+4.14% NDX) on MU & NVDA surge, lifting SPX out of -10% correction territory."
     }
   ],
   "trajectory_comparison": {
@@ -196,7 +198,8 @@
       {"date": "2026-12-04", "label": "Dec 4 Close", "close_pct": -7.0, "intraday_low_pct": -7.0},
       {"date": "2026-12-09", "label": "Dec 9 FOMC / Nscale", "close_pct": -7.5, "intraday_low_pct": -7.5},
       {"date": "2026-12-10", "label": "Dec 10 CPI Sell-off (-2.91%)", "close_pct": -10.2, "intraday_low_pct": -10.2},
-      {"date": "2026-12-11", "label": "Dec 11 Close", "close_pct": -9.9, "intraday_low_pct": -9.9}
+      {"date": "2026-12-11", "label": "Dec 11 Close", "close_pct": -9.9, "intraday_low_pct": -9.9},
+      {"date": "2026-12-17", "label": "Dec 17 MU & AI Relief Rally (+3.19%)", "close_pct": -8.3, "intraday_low_pct": -8.3}
     ]
   },
   "history_log": [
@@ -290,23 +293,36 @@
       "composite_score": 56,
       "bust_prob_pct": 56,
       "takeaway": "Nov CPI 3.7% slammed SPX -2.91% Thu (7,066 Fri, -9.9% off peak) & Bloomberg cut neocloud CapEx 40%–50% (CRWV -7.2%, APLD -8.4%, NBIS -6.6%); AVGO (+8.7%, $125B AI guide) kept upstream silicon green."
+    },
+    {
+      "date": "2026-12-17",
+      "event": "Micron 87% GM Blowout & Anthropic $17B Rally vs. ORCL -$24.4B FCF",
+      "spx_level": 7196.60,
+      "spx_drawdown_pct": -8.3,
+      "capex_light": "amber",
+      "supply_light": "green",
+      "credit_light": "red",
+      "macro_light": "red",
+      "composite_score": 52,
+      "bust_prob_pct": 52,
+      "takeaway": "MU ($63.6B rev, CY27 HBM sold out), ORCL IaaS +146%, CRWV $4.35B SPV & Anthropic $17B GPU talks sparked NVDA +11.8% / SPX +3.19%, offsetting ORCL -$24.4B FCF, CRWV 1,297 bps CDS & 4.99% 10Y."
     }
   ],
   "next_30d_watchlist": [
     {
-      "window": "Mon, Dec 14, 2026 (After Close)",
-      "catalyst": "Oracle Q2 FY27 Earnings & CapEx / OpenAI Backlog Guidance",
-      "watch_for": "With ORCL 5Y CDS >400 bps and stock near 3-year lows, any CapEx pause or cash-burn widening tests Signpost 1 (Green -> Amber/Red) and junk-downgrade risk."
+      "window": "Mon, Dec 21, 2026",
+      "catalyst": "CoreWeave Nasdaq-100 Removal & Year-End Neocloud Rebalancing",
+      "watch_for": "Forced passive equity outflows on CRWV vs. whether HoldCo CDS (1,297 bps) tightens toward its ~7.4% IG SPV cost."
     },
     {
-      "window": "Late Dec 2026",
-      "catalyst": "High-Grade Tech Credit & Repo Reaction to 4.00%–4.25% Fed Funds",
-      "watch_for": "Whether the hawkish 2027 FOMC dot plot widens spreads on Big-4 corporate bonds ahead of their projected $450B 2027 debt wave."
+      "window": "Wed, Dec 23, 2026",
+      "catalyst": "BEA November Core PCE Inflation vs. ~5.0% 10Y Treasury Yield",
+      "watch_for": "If Core PCE prints >=3.3% (matching Cleveland Fed 3.32% nowcast), 10Y >5.0% & Jan Fed hike pricing intensify valuation pressure."
     },
     {
       "window": "Jan 8, 2027 & Q4 Earnings",
       "catalyst": "December US Payrolls + Big-4 2027 CapEx & TSMC CoWoS Check",
-      "watch_for": "A second negative payroll print (after Nov -6k) or any Big-4 CapEx moderation confirms the transition from valuation reset to earnings waterfall."
+      "watch_for": "A second negative payroll print (after Nov -6k) or any Big-4 CapEx moderation amid +30%–49% depreciation escalates bust odds."
     }
   ],
   "cds_history": {
@@ -316,7 +332,9 @@
       {"date": "2026-08-01", "label": "Jul–Aug 2026 ($2.6B DDTL Repricing)", "bps": 855.0},
       {"date": "2026-10-15", "label": "Oct 15, 2026", "bps": 1194.5},
       {"date": "2026-11-25", "label": "Nov 25, 2026 (Intraday Peak 1,534)", "bps": 1314.0},
-      {"date": "2026-12-04", "label": "Early Dec 2026 (1,200–1,221+ Range)", "bps": 1200.0}
+      {"date": "2026-12-04", "label": "Early Dec 2026 (1,200–1,221+ Range)", "bps": 1200.0},
+      {"date": "2026-12-15", "label": "Dec 15, 2026 (HoldCo Swap Tape)", "bps": 1285.1},
+      {"date": "2026-12-16", "label": "Dec 16, 2026 (Post-$4.35B SPV Close)", "bps": 1297.4}
     ],
     "orcl_5y_cds_bps": [
       {"date": "2026-03-15", "label": "Mar 2026 (Post-OpenAI Commitment)", "bps": 120.0},
@@ -326,7 +344,9 @@
       {"date": "2026-10-15", "label": "Oct 15, 2026", "bps": 288.0},
       {"date": "2026-11-25", "label": "Nov 25, 2026", "bps": 356.0},
       {"date": "2026-12-04", "label": "Dec 4, 2026", "bps": 384.87},
-      {"date": "2026-12-09", "label": "Dec 9, 2026 (>400 bps)", "bps": 400.0}
+      {"date": "2026-12-09", "label": "Dec 9, 2026 (>400 bps)", "bps": 400.0},
+      {"date": "2026-12-14", "label": "Dec 14, 2026 (Pre-Earnings)", "bps": 384.0},
+      {"date": "2026-12-16", "label": "Dec 16, 2026 (Post-Q2 Earnings Beat)", "bps": 375.8}
     ],
     "nvda_5y_cds_bps": [
       {"date": "2026-01-25", "label": "Jan 2026 Low", "bps": 39.0},
