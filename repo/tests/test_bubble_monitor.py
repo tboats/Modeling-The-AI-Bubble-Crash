@@ -32,8 +32,8 @@ def test_build_cds_and_payrolls_series():
     assert len(cds["crwv"]) >= 5
     assert len(cds["orcl"]) >= 8
     assert len(cds["nvda"]) >= 6
-    assert cds["orcl"][-1]["y"] == 375.8
-    assert cds["crwv"][-1]["y"] == 1297.4
+    assert cds["orcl"][-1]["y"] == 368.0
+    assert cds["crwv"][-1]["y"] == 1170.0
 
     payrolls = build_payrolls_series(data["payrolls_history"], window=12)
     assert len(payrolls["labels"]) == 12
@@ -57,6 +57,7 @@ def test_build_trajectory_series_uses_proportional_linear_months():
     assert 2.05 < actual_x[5] < 2.2  # Dec 9 is ~2.10 months after Oct 6
     assert 2.10 < actual_x[7] < 2.3  # Dec 11 is ~2.17 months after Oct 6
     assert 2.30 < actual_x[8] < 2.45  # Dec 17 is ~2.37 months after Oct 6
+    assert 2.35 < actual_x[9] < 2.50  # Dec 18 is ~2.40 months after Oct 6
 
 
 def test_compute_composite_score_matches_weighted_formula():
@@ -86,7 +87,7 @@ def test_generate_monitor_html_contains_expected_sections_and_clean_currency():
     assert "zoomTrajectory" in html
     assert "chartjs-plugin-zoom" in html
     assert "52" in html
-    assert "Micron Q1 FY27 crushed" in html
+    assert "MU (-6.22% Fri)" in html
     assert "4.00%–4.25%" in html
     assert "actualVsModelChart" in html
     assert "bustProbChart" in html
